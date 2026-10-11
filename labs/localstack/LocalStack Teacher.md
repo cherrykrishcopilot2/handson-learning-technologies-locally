@@ -163,3 +163,7 @@ Resume the Terraform Teacher lesson. Learner checkpoints remain pending.
 - [LocalStack persistence](https://docs.localstack.cloud/aws/developer-tools/snapshots/persistence/)
 - [Official CLI installation and endpoint selection](https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/)
 - [Official CLI release 1.4.0](https://github.com/localstack/lstk/releases/tag/v1.4.0)
+
+## Selected placement follow-up (2026-10-11)
+
+The user selected keeping LocalStack outside Minikube throughout this application course. Application workloads and later Argo CD/Istio run inside the cluster. Read [Application Architecture Teacher](<../../Goal/Application Architecture Teacher.md>) for the complete technology table, connections and network boundary. [Task 013](../../tracebility-doc/TASK-013-APPLICATION-PLACEMENT-AND-CONNECTIONS.md) records this decision. The current host loopback endpoint is verified for laptop access only; a Pod-reachable route must be selected and tested before application integration.

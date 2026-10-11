@@ -14,3 +14,4 @@
 | 010 | Application-driven learning proposal | Proposal and starting route documented; learner checkpoints pending | 2026-10-11 | [Task 010](TASK-010-APPLICATION-DRIVEN-LEARNING-PROPOSAL.md) |
 | 011 | Learning diagrams and generic project names | Documentation and reference adaptation complete; learner checkpoints unchanged | 2026-10-11 | [Task 011](TASK-011-LEARNING-DIAGRAMS-AND-PROJECT-NAMES.md) |
 | 012 | LocalStack setup and portability | Storage and CLI installed; S3/DynamoDB checks passed; learner checkpoint pending | 2026-10-11 | [Task 012](TASK-012-LOCALSTACK-SETUP-AND-PORTABILITY.md) |
+| 013 | Application placement and connections | Architecture documented; application and Pod networking planned | 2026-10-11 | [Task 013](TASK-013-APPLICATION-PLACEMENT-AND-CONNECTIONS.md) |

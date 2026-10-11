@@ -106,3 +106,5 @@ No learner goal is complete merely because the agent installed software.
 Sources: [CLI guide](https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/), [official release](https://github.com/localstack/lstk/releases/tag/v1.4.0), [persistence](https://docs.localstack.cloud/aws/developer-tools/snapshots/persistence/).
 
 Next task: Not assigned.
+
+Follow-up 2026-10-11: [Task 013](TASK-013-APPLICATION-PLACEMENT-AND-CONNECTIONS.md) records the user's decision to retain external LocalStack and place application workloads inside Minikube. It updates the architecture and teaching route. Task 012's installation results remain historical evidence.

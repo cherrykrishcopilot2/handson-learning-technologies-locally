@@ -19,3 +19,7 @@ Stage 0 covers workstation tools, the existing Minikube profile, explicit cluste
 The reference materials describe patterns and historical snapshots; they are not proof of current deployed configuration. Preserve the original starter ZIP and adapt a separate working variant during the appropriate stage.
 
 This is a local learning environment. Follow the learning plan's ownership boundaries and inspect existing workloads before changing cluster resources.
+
+## Application architecture
+
+Read [Application Architecture Teacher](<Goal/Application Architecture Teacher.md>) for placement, technology roles and connection diagrams. The selected design puts the application in Minikube and LocalStack outside the cluster. [LocalStack lab](labs/localstack/README.md) records the working storage setup.

@@ -1,7 +1,7 @@
 # Order Processing Lab: learn through one application
 
 Date: 2026-10-11, Asia/Calcutta.
-Status: proposal for discussion. The current learning plan and stage checklists remain active.
+Status: application placement selected on 2026-10-11. LocalStack remains outside Minikube; application workloads run inside. Current stage checklists remain active.
 
 ## Recommendation and reason
 
@@ -35,11 +35,15 @@ Add LocalStack storage, Terraform/Terragrunt provisioning, and a worker in subse
 Later stages introduce repeatable configuration, GitOps, mesh traffic, and operations.
 This starting route is guidance. No new application code or resource operation was performed for this follow-up.
 
+## Selected placement and teaching guide
+
+Read [Application Architecture Teacher](<Application Architecture Teacher.md>) for the full technology table and request/deployment diagrams. [Task 013](../tracebility-doc/TASK-013-APPLICATION-PLACEMENT-AND-CONNECTIONS.md) records the decision. Pod-to-LocalStack connectivity is still pending verification; the current host loopback endpoint is not an application Pod endpoint.
+
 ## Target architecture
 
-This chart shows the proposed system after the later milestones are complete.
+This chart shows the selected placement after the later milestones are complete.
 It does not show the current deployed state.
-LocalStack starts as a Docker container outside Minikube.
+LocalStack remains a Docker container outside Minikube in the selected architecture.
 The current shell is PowerShell. Docker Desktop uses its WSL2 backend.
 
 ```mermaid
@@ -115,7 +119,7 @@ Add S3 for receipt files. Add SQS when background processing becomes the lesson.
 Keep payments, complex user management, and a second database outside the first application slice.
 Keycloak, PostgreSQL, and extended monitoring can remain later exercises.
 
-### Final application flow, proposed
+### Final application flow, target
 
 1. The browser sends an order to the API.
 2. The API validates the request and stores an order record.
@@ -141,7 +145,7 @@ These are proposed milestones. They do not renumber the current stage files yet.
 | 3. AWS emulation | Order records and receipt files use LocalStack | Begin with Docker-hosted LocalStack. Learn endpoints, dummy AWS credentials, DynamoDB and S3 with CLI/SDK calls. Diagnose a wrong endpoint. |
 | 4. Infrastructure as code | Recreate the application's local buckets, table, and queue | First explain plain Terraform and the AWS provider's local endpoints. Then add reusable modules and Terragrunt inputs, dependencies, and separate state. |
 | 5. Background work | A worker processes queued orders | SQS messages, acknowledgement, retry, and duplicate handling. Stop the worker, submit orders, then recover. |
-| 6. Repeatable configuration | Render and explain application configuration | Kustomize bases/overlays and Helm charts/releases/values. Use a small chart exercise; reassess LocalStack Helm deployment against account entitlement. |
+| 6. Repeatable configuration | Render and explain application configuration | Kustomize bases/overlays and Helm charts/releases/values. Use an application chart exercise. Keep LocalStack under Docker Compose outside the cluster. |
 | 7. GitOps | A committed application change reaches Kubernetes | Argo CD source, destination, sync, health, drift, and Git revert. Transfer management of app manifests deliberately. |
 | 8. Service mesh | Route traffic and compare application versions | Istio ingress, routes, sidecars, mTLS, and a canary. Demonstrate traffic routing before adding security policy. |
 | 9. Operations | Diagnose and recover the complete order path | Follow one order ID through API, queue, worker, and receipt. Recover from queue, network, rollout, and resource faults. |
@@ -181,18 +185,18 @@ Do not copy the historical WSL/order-processing-lab/8192 MiB command unchanged.
 Recheck capacity and component compatibility before changing allocations or installing later platform tools.
 Keep the current shell and explicit context unless we deliberately choose and verify a WSL migration.
 
-Start LocalStack outside Kubernetes to keep initial emulator startup separate from cluster deployment.
+Keep LocalStack outside Kubernetes to model an external AWS service dependency. Task 012 records the completed early storage setup.
 Confirm connectivity from application Pods to that container before adding AWS-backed application behavior.
 The host's localhost and a Pod's localhost refer to different network locations.
 Select and test endpoints for host CLI/Terraform and Pod SDK calls separately.
 
 Current LocalStack documentation requires an auth token and an assigned license.
 Dummy AWS API credentials do not replace the LocalStack activation token.
-The current Helm guide is marked Enterprise. Confirm entitlement before selecting that installation method.
+The selected plan does not deploy LocalStack through Helm. Helm lessons apply to Kubernetes application or platform configuration.
 Service availability and API coverage must be checked for the chosen account and pinned version.
 Local execution avoids provisioning real AWS resources; LocalStack subscription terms remain separate.
 
-## What would change after agreement
+## Later course-plan alignment
 
 - Update the learning plan's goal and ordered course around the application milestones.
 - Revise the unstarted stage checklists and teaching route. Preserve historical task IDs and execution evidence.

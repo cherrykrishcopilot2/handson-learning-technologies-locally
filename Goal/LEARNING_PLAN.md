@@ -6,6 +6,10 @@ Date: 11 October 2026. Status: planning only; no cluster start, installation, Te
 
 The review above is the original planning snapshot. Current learning progress is tracked in [stage goals](<0) goals.md>) and the [task index](<../tracebility-doc/0) task.md>). Stage 0 runtime checks were completed on 2026-10-11; its learner checkpoint remains open. See [Task 003](../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md).
 
+## Selected application placement (2026-10-11)
+
+The user selected application workloads inside Minikube and LocalStack outside the cluster in Docker. Read [Application Architecture Teacher](<Application Architecture Teacher.md>) and [Task 013](../tracebility-doc/TASK-013-APPLICATION-PLACEMENT-AND-CONNECTIONS.md) for the technology table, connections and ownership. This decision updates the application direction; the original planning observations below remain dated history. Existing stage IDs and open learner checkpoints remain unchanged. LocalStack setup passed in Task 012; application Pod connectivity and deployment remain planned.
+
 ## Goal
 
 Build a small local platform that teaches the workflow in the supplied order-portal notes: infrastructure configuration, containers, Kubernetes, GitOps, routing, identity, certificates, and operations. Start with one frontend and one backend. Expand only after their behavior is understood.
