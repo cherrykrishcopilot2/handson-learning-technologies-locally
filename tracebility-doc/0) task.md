@@ -9,3 +9,4 @@
 | 005 | Stage 1 Terraform namespace lifecycle | Runtime lifecycle complete; learner checkpoint pending | 2026-10-11 | [Task 005](TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md) |
 | 006 | Add simple code comments for learning | Complete for comments and configuration validation | 2026-10-11 | [Task 006](TASK-006-ADD-SIMPLE-CODE-COMMENTS.md) |
 | 007 | Read saved plans and explain Terraform state | Complete for readable views; learner checkpoint pending | 2026-10-11 | [Task 007](TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md) |
+| 008 | Add a guided Terraform teaching lesson | Complete for documentation; learner checkpoint pending | 2026-10-11 | [Task 008](TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md) |

@@ -13,6 +13,18 @@ This rule includes HCL, Kubernetes, Kustomize, Argo CD, scripts, and workflows.
 Use a field guide for formats that do not permit comments.
 Use a field guide for generated files rather than changing generated output.
 
+## Teaching documents
+
+Create a topic-specific teaching document when implementing each learning stage.
+Use filenames such as Terraform Teacher.md, Terragrunt Teacher.md, and Argo CD Teacher.md.
+Put the lesson beside that stage's README and code.
+Explain where to start, why the topic matters, what each file does, and how to practise.
+Use a study route, defined terms, guided file reading, predictions, expected results, recovery, and understanding checks.
+Use simple English based on ASD-STE100. Explain each code example.
+Keep README concise and link it to the teaching lesson.
+Update the lesson when related code or learning decisions change.
+Keep observed execution separate from proposed practice.
+
 ## Progress records
 
 Update the relevant stage file under Goal and its task record under tracebility-doc.

@@ -2,6 +2,12 @@
 
 [Stage goals](../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md) · [Goals index](<../../Goal/0) goals.md>) · [Task evidence](../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md)
 
+## Start with the teaching lesson
+
+Read [Terraform Teacher.md](<Terraform Teacher.md>) for a guided lesson.
+It explains the tools, each file, the operation sequence, and the learning checkpoints.
+Use this README as a compact command reference afterward.
+
 ## How to read the code
 
 The four HCL files contain explanations beside each block and setting.

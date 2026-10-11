@@ -5,6 +5,13 @@ Status: Runtime lifecycle complete; learner checkpoint pending.
 
 [Goals index](<0) goals.md>) · [Learning plan](LEARNING_PLAN.md) · [Task index](<../tracebility-doc/0) task.md>)
 
+## Start learning here
+
+Read [Terraform Teacher.md](<../labs/stage-01-terraform/Terraform Teacher.md>).
+Start with Sections 1–4, then follow its study route and predictions.
+[Task 008](../tracebility-doc/TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md) records the lesson.
+Reading the document does not complete the learner checkpoint.
+
 ## Understand
 
 - [ ] Explain provider, resource, variable, output and state.

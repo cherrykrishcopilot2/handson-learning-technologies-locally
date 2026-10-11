@@ -72,4 +72,8 @@ It is an explanation file, not a state file for Terraform.
 - Acceptance: distinguish configuration, saved proposal, stored state, and current cluster state before repeating the exercise.
 - Authorization/dependencies: the user requested readable explanations. The script requires the installed Terraform version and existing saved files.
 
-Next task: Not assigned.
+### Follow-up: 2026-10-11
+
+The inspection script and guide were committed and pushed as `d5bd99d54dd8093f9db3dffd5d85010bf25efebc`. The generated local views remain ignored. The user then requested a professional teaching lesson with a topic-specific filename. [Task 008](TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md) adds Terraform Teacher.md.
+
+Next task: 008 - Add a guided Terraform teaching lesson.

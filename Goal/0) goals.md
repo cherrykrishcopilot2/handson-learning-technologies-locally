@@ -40,6 +40,12 @@ During relevant conversations and learning sessions:
 
 This is the project convention for active work, not a background watcher. Reassess runtime health and resource capacity when resuming; earlier readiness evidence is a dated snapshot.
 
+## Teaching lessons
+
+- [Stage 1: Terraform Teacher](<../labs/stage-01-terraform/Terraform Teacher.md>) — start with Sections 1–4, then follow the study route.
+
+Add each later lesson when its stage starts. Use a topic-specific filename beside the stage code.
+
 ## Current handover
 
 Complete the Stage 0 learner checkpoint using [Task 003](../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md). The user requested starting Stage 1; its namespace lifecycle passed and the sandbox was removed. Stage 0 and Stage 1 learner checkpoints remain pending. Follow the [Stage 1 lab guide](../labs/stage-01-terraform/README.md) and [Task 005](../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md). Existing ARC failures are separate from this course's completed core readiness checks. [Task 004](../tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md) records this documentation structure.

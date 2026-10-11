@@ -56,6 +56,19 @@ Review words and grammar as well as sentence length.
 Preserve supplied reference materials as historical sources.
 Apply this rule when we create their working variants.
 
+## Teach each stage
+
+Add a topic-specific Teacher.md document beside the stage's README.
+For Stage 1, use Terraform Teacher.md.
+Future examples include Terragrunt Teacher.md and Argo CD Teacher.md.
+Start with the learning goal and the reading order.
+Explain why each concept matters before introducing its commands.
+Connect every stage file to its role.
+Guide the learner through prediction, execution, observation, and explanation.
+Include common mistakes, recovery steps, and checks of understanding.
+Link the lesson to the stage checklist and task evidence.
+Update the lesson when related code changes.
+
 ## Check the result
 
 1. Compare the executable code before and after a comment-only change.
