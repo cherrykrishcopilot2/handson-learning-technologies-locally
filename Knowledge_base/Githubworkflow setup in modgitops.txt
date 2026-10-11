@@ -1,0 +1,2729 @@
+Githubworkflow setup in modgitops repo: 
+
+Yes, Cherry. These screenshots fill in a major missing layer of the pss_cf_platform_mod_gitops repo. What you're looking at is not just “some GitHub Actions.” It is the validation + security automation surrounding your GitOps deployment process.
+
+Your existing architecture already establishes that this GitOps repo feeds Kustomize into Argo CD and ultimately Kubernetes resources. The KT also confirms the operational flow where a deployment-repo PR is validated, approved, merged, then Argo CD synchronizes the change into Kubernetes.
+
+From these screenshots, we can now sharpen that model considerably.
+
+🧩 GitHub Actions architecture in mod_gitops
+
+The repository appears roughly like this:
+
+pss_cf_platform_mod_gitops/
+│
+├── .github/
+│   │
+│   ├── config/
+│   │   └── dast-config-file.json
+│   │
+│   ├── workflows/
+│   │   ├── pr-deployment-validation.yml
+│   │   └── dast-pipeline.yml
+│   │
+│   └── CODEOWNERS
+│
+├── base/
+├── environments/
+│   ├── nonprod/
+│   └── prod/
+│
+├── k8s-policies/
+│
+└── kustomization.yaml
+
+The important distinction is:
+
+.github/workflows/
+        │
+        └── automation around GitOps
+                  │
+                  ▼
+Kustomize manifests
+                  │
+                  ▼
+                Argo CD
+                  │
+                  ▼
+                 AKS
+
+So GitHub Actions is guarding and testing the GitOps change, while Argo CD is doing the actual reconciliation/deployment.
+
+1. pr-deployment-validation.yml
+
+This is particularly important for your day-to-day work.
+
+From your screenshots, the workflow says:
+
+PR Deployment Validation
+
+Three sequential gates:
+
+Gate 1 → OPA / Conftest
+Gate 2 → Kustomize Build
+Gate 3 → kubectl Dry Run
+
+And it triggers on PRs targeting:
+
+pull_request:
+  types:
+    - opened
+    - edited
+    - reopened
+    - synchronize
+
+  branches:
+    - nonprod
+    - prod
+
+So imagine you create:
+
+feature/update-agent-image
+          │
+          │ PR
+          ▼
+       nonprod
+
+GitHub immediately starts checking your proposed Kubernetes configuration.
+
+Gate 1: OPA / Conftest
+
+The first job is:
+
+opa-policy-validation
+
+and it calls a reusable workflow from:
+
+HON-IA/
+pss_cf_mod_reusable_templates
+
+Specifically something resembling:
+
+.github/workflows/
+opa-policy-pr-validation.yml@main
+
+This is important architecturally.
+
+Your GitOps repo isn't implementing every validation itself.
+
+Instead:
+
+mod_gitops
+   │
+   │ calls
+   ▼
+Reusable Templates Repo
+   │
+   └── OPA validation implementation
+
+OPA/Conftest is essentially asking:
+
+"Do these Kubernetes manifests comply with our organization's policies?"
+
+For example, company policies might require things such as:
+
+Deployment
+    │
+    ├── resource limits?
+    ├── approved registry?
+    ├── securityContext?
+    ├── required labels?
+    ├── NetworkPolicy?
+    └── other organizational standards?
+
+Exactly which rules are enforced depends on what's inside your k8s-policies directory/reusable workflow.
+
+So don't memorize “OPA = security scanner.”
+
+Better mental model:
+
+OPA is policy-as-code.
+
+It decides whether configuration is allowed according to rules your organization has written.
+
+2. Environment selection is clever
+
+Your screenshots show logic like:
+
+${{ github.base_ref == 'prod'
+    && vars.PROD_ENVIRONMENT_WESTUS_001
+    || vars.NONPROD_ENVIRONMENT_WESTUS_001 }}
+
+This is worth understanding because you'll encounter it repeatedly.
+
+github.base_ref means the target branch of the PR.
+
+Therefore:
+
+PR → nonprod
+       │
+       ▼
+NONPROD_ENVIRONMENT_WESTUS_001
+
+
+PR → prod
+       │
+       ▼
+PROD_ENVIRONMENT_WESTUS_001
+
+So one workflow can validate multiple environments.
+
+Very neat little switchboard. 🕹️
+
+3. Gate 2: Kustomize build validation
+
+Only after OPA succeeds:
+
+kustomize-build-validation:
+    needs: opa-policy-validation
+
+That needs: is critical.
+
+It creates:
+
+OPA
+ │
+ │ success
+ ▼
+Kustomize Build
+
+Not:
+
+OPA ───────────┐
+               ├── simultaneously
+Kustomize ─────┘
+
+The workflow then calls another reusable workflow:
+
+kustomize-build-pr-validation.yml@main
+
+Its job is basically:
+
+"Can Kustomize successfully render the final Kubernetes YAML?"
+
+Remember what Kustomize does:
+
+BASE
+│
+├── Deployment
+├── Service
+├── ServiceAccount
+├── NetworkPolicy
+└── etc.
+
+        +
+
+OVERLAY
+nonprod/
+│
+├── patches
+├── image tags
+├── ConfigMaps
+└── environment values
+
+        ↓
+
+kustomize build
+
+        ↓
+
+FINAL Kubernetes manifests
+
+This is important because Argo CD ultimately needs the rendered desired state.
+
+Your earlier KT establishes that the base contains Kubernetes building blocks and the environment layer supplies environment-specific configuration.
+
+4. Gate 3: kubectl dry-run
+
+Then:
+
+dry-run-validation:
+    needs: kustomize-build-validation
+
+So now:
+
+OPA Policy
+     │
+     ▼
+Kustomize Build
+     │
+     ▼
+kubectl Dry Run
+
+The reusable workflow is something resembling:
+
+kubectl-dryrun-pr-validation.yml@main
+
+The purpose is different from Kustomize.
+
+Kustomize asks:
+"Can I generate YAML?"
+kubectl dry-run asks:
+"Does this look like valid Kubernetes configuration?"
+
+For example, Kustomize might successfully produce:
+
+apiVersion: apps/v1
+kind: Deployment
+...
+
+but Kubernetes validation could still reveal a problem with the resulting resource.
+
+So the three gates progressively tighten the screws:
+
+POLICY
+"Are we allowed to deploy this?"
+
+        ↓
+
+RENDERING
+"Can we construct this?"
+
+        ↓
+
+KUBERNETES VALIDATION
+"Would Kubernetes accept this?"
+
+That's a strong PR-validation architecture.
+
+5. Notice what PR validation does NOT do
+
+This distinction matters, Cherry.
+
+The comments explicitly indicate that the Kustomize stage is a local render, without Azure/AKS/Argo CD access.
+
+So:
+
+PR validation
+      │
+      ├── doesn't deploy Pods
+      ├── doesn't ask Argo CD to sync
+      └── doesn't modify AKS
+
+It is a gate.
+
+Think airport security rather than airplane pilot.
+
+The workflow checks your luggage. Argo CD eventually flies the plane.
+
+🛡️ 6. Then you have a completely separate security pipeline
+
+The second major workflow you've captured is:
+
+dast-pipeline.yml
+
+This is a different beast.
+
+It is manually triggered:
+
+on:
+  workflow_dispatch:
+
+with environment choices:
+
+qa
+nonprod
+prod
+
+So somebody can run:
+
+Actions
+   ↓
+DAST Pipeline
+   ↓
+Run workflow
+   ↓
+Choose environment
+   ├── qa
+   ├── nonprod
+   └── prod
+7. First DAST job: read-config
+
+The first job appears to be:
+
+read-config
+
+This reads:
+
+.github/config/dast-config-file.json
+
+The pipeline extracts configuration for the selected environment.
+
+From the screenshots, outputs include approximately:
+
+kb_subscription_id
+kb_cluster_name
+kb_resource_group
+
+ss_subscription_id
+ss_parameters
+
+nuclei_target_urls
+nuclei_severity
+nuclei_tags
+nuclei_exclude_tags
+
+zap_target_urls
+zap_scan_type
+
+images
+
+This is actually a nice design.
+
+Instead of hardcoding:
+
+cluster: abc
+url: xyz
+severity: critical
+
+inside the workflow, configuration lives separately.
+
+dast-pipeline.yml
+        │
+        ▼
+dast-config-file.json
+        │
+        ├── QA config
+        ├── NonProd config
+        └── Prod config
+8. It uses jq
+
+The workflow installs/uses tooling to parse JSON.
+
+Conceptually:
+
+jq '.nonprod.kubebench.cluster_name' dast-config-file.json
+
+Expected sort of output:
+
+aks-platform-nonprod-westus-002
+
+So jq is simply the JSON scalpel here. Tiny tool, very sharp blade.
+
+9. It also discovers images through Kustomize
+
+This part is particularly interesting.
+
+The pipeline reads something like:
+
+environments/nonprod/kustomization.yaml
+
+and extracts the image definitions.
+
+Conceptually:
+
+images:
+  - name: shell
+    newTag: abc1234
+
+  - name: keycloak
+    newTag: 26.7.0
+
+Then the workflow turns that into JSON resembling:
+
+[
+  "acr.../shell:abc1234",
+  "acr.../keycloak:26.7.0"
+]
+
+Why?
+
+Because the next security stage wants to scan each image.
+
+🐳 10. Docker Bench
+
+Next:
+
+docker-bench:
+    needs: read-config
+
+It calls:
+
+security-dockerbench-reusable.yml
+
+and receives:
+
+acr_target_images
+
+Conceptually:
+
+Kustomization
+      │
+      ▼
+Find images
+      │
+      ▼
+Image A ─────┐
+Image B ─────┼── Docker Bench
+Image C ─────┤
+Image D ─────┘
+
+Your comments even indicate this can run as a matrix across images, meaning multiple images can be checked in parallel.
+
+☸️ 11. Kube Bench
+
+At the same time:
+
+kube-bench:
+    needs: read-config
+
+It gets:
+
+Azure Subscription ID
+Cluster Name
+Resource Group
+
+So this stage is cluster-oriented rather than application-image-oriented.
+
+That's the difference:
+
+Docker Bench
+     │
+     └── container/image-side checks
+
+
+Kube Bench
+     │
+     └── Kubernetes/cluster-side security checks
+
+And according to the workflow comments, these two branches are intentionally independent.
+
+                read-config
+                    │
+           ┌────────┴────────┐
+           ▼                 ▼
+     Docker Bench        Kube Bench
+
+Parallelism saves pipeline time.
+
+12. ScoutSuite waits for both
+
+Now the dependency graph gets interesting.
+
+You have:
+
+scoutsuite:
+    needs:
+      - docker-bench
+      - kube-bench
+      - read-config
+
+Therefore:
+
+Docker Bench ────┐
+                 │
+                 ├──► ScoutSuite
+                 │
+Kube Bench ──────┘
+
+ScoutSuite also receives an Azure subscription ID and parameters from the configuration-reading job.
+
+So the security pipeline is progressively broadening from container/cluster checks into cloud security assessment.
+
+🧪 13. Nuclei
+
+Then:
+
+nuclei:
+    needs:
+      - scoutsuite
+      - read-config
+
+Inputs include:
+
+target_urls
+severity
+tags
+exclude_tags
+
+This tells us Nuclei is being used against configured target endpoints.
+
+For example conceptually:
+
+https://dev.ipsfusionhub...
+https://some-api...
+
+with configured severity/tag filters.
+
+🕷️ 14. OWASP ZAP
+
+At the same stage:
+
+owasp-zap:
+    needs:
+      - scoutsuite
+      - read-config
+
+Inputs include:
+
+target_urls
+scan_type
+
+So after ScoutSuite:
+
+                    ScoutSuite
+                       │
+               ┌───────┴───────┐
+               ▼               ▼
+             Nuclei         OWASP ZAP
+
+These can run in parallel.
+
+🔐 Your complete security dependency graph
+
+This is the cleanest thing to memorize:
+
+                    DAST PIPELINE
+                         │
+                         ▼
+                    read-config
+                         │
+              ┌──────────┴──────────┐
+              │                     │
+              ▼                     ▼
+         Docker Bench           Kube Bench
+              │                     │
+              └──────────┬──────────┘
+                         ▼
+                     ScoutSuite
+                         │
+              ┌──────────┴──────────┐
+              ▼                     ▼
+            Nuclei               OWASP ZAP
+
+So you effectively have five security tools/check families visible in this workflow:
+
+Tool	Think of it as
+Docker Bench	Container/Docker security checks
+Kube Bench	Kubernetes benchmark/security checks
+ScoutSuite	Cloud security posture assessment
+Nuclei	Template-driven endpoint vulnerability scanning
+OWASP ZAP	Web application/API dynamic security testing
+🔄 Now connect BOTH workflows
+
+This is where the architecture becomes much easier to understand.
+
+                     GitHub
+                       │
+        Developer changes GitOps configuration
+                       │
+                       ▼
+                  Pull Request
+                       │
+                       ▼
+          pr-deployment-validation.yml
+                       │
+                       ▼
+              OPA / Conftest
+                       │
+                       ▼
+              Kustomize Build
+                       │
+                       ▼
+             kubectl Dry Run
+                       │
+                       ▼
+                  PR Approval
+                       │
+                       ▼
+                     Merge
+                       │
+                       ▼
+                    Argo CD
+                       │
+                     Sync
+                       │
+                       ▼
+                     AKS
+                       │
+                       ▼
+                Running Workloads
+
+
+Separately:
+
+                dast-pipeline.yml
+                       │
+                       ▼
+                  read-config
+                       │
+             ┌─────────┴─────────┐
+             ▼                   ▼
+        Docker Bench         Kube Bench
+             └─────────┬─────────┘
+                       ▼
+                  ScoutSuite
+                       │
+               ┌───────┴───────┐
+               ▼               ▼
+             Nuclei         OWASP ZAP
+
+That separation is very important.
+
+PR workflow = Shift-left validation
+
+Before Git becomes desired state:
+
+Is this Kubernetes configuration safe, policy-compliant and structurally valid?
+
+Argo CD = Deployment/reconciliation
+
+After merge:
+
+Make the cluster match Git.
+
+DAST pipeline = Security assessment
+
+Against images, cloud/cluster infrastructure and running endpoints:
+
+Is the deployed environment exposing security weaknesses?
+
+🧠 And now connect it to your Terraform architecture
+
+This gives us a surprisingly complete picture of your project.
+
+Your IaC material establishes that Terraform/Terragrunt creates the AKS infrastructure, including the system, argocd, keycloak, and ipsfusionhub pools.
+
+Therefore:
+
+                 INFRASTRUCTURE WORLD
+
+pss_devops_modernization_iac
+              │
+         Terragrunt
+              │
+         Terraform
+              │
+              ▼
+            Azure
+              │
+              ▼
+             AKS
+              │
+ ┌────────────┼───────────────┐
+ ▼            ▼               ▼
+system      argocd        keycloak      ipsfusionhub
+
+
+                   GITOPS WORLD
+
+pss_cf_platform_mod_gitops
+              │
+              ├── K8s manifests
+              ├── Kustomize
+              ├── OPA policies
+              ├── PR validation
+              └── Security workflows
+                       │
+                       ▼
+                     Git
+                       │
+                       ▼
+                    Argo CD
+                       │
+                       ▼
+                      AKS
+                       │
+                       ▼
+                    Workloads
+
+And we already know the IaC explicitly enables Istio with an internal ingress gateway, while GitOps supplies the application-facing routing configuration.
+
+So your project is beginning to look less like a pile of YAML and more like a well-layered platform. 🧅
+
+The one sentence I'd want you to remember
+
+Terraform builds the AKS platform, GitHub Actions validates and security-checks GitOps changes, Kustomize renders the Kubernetes desired state, and Argo CD continuously reconciles that desired state into AKS.
+
+UIER
+
+Understanding: .github/workflows is the automation and security layer around your GitOps repository. It does not replace Argo CD.
+
+Implementation: pr-deployment-validation.yml performs OPA → Kustomize → kubectl dry-run, while dast-pipeline.yml orchestrates Docker Bench + Kube Bench → ScoutSuite → Nuclei + OWASP ZAP, largely through centralized reusable workflows.
+
+Execution: A PR to nonprod/prod runs validation gates. Once approved and merged, Argo CD detects the desired-state change and reconciles AKS. The DAST workflow can separately be dispatched for qa, nonprod, or prod.
+
+Results: Success means invalid/policy-breaking manifests are caught before merge, valid GitOps changes reach Argo CD, and additional security assessments can examine the environment. A policy failure stops before Kustomize; a render failure stops before dry-run; a security finding belongs to the separate DAST/security path.
+
+The next thing worth opening is .github/config/dast-config-file.json plus the reusable workflow repo. Those two will reveal exactly what each scanner is checking, what severity causes failure, which AKS cluster/subscription each environment maps to, and whether findings merely generate reports or actually block anything.
+
+Got them, Cherry. These screenshots complete an important part of the pss_cf_platform_mod_gitops picture.
+
+The .github structure is now clear:
+
+.github/
+├── config/
+│   └── dast-config-file.json
+│
+├── workflows/
+│   ├── pr-deployment-validation.yml
+│   ├── cd-argocd-promotion.yml
+│   └── dast-pipeline.yml
+│
+└── CODEOWNERS
+
+And the three workflows have very different jobs:
+
+                    pss_cf_platform_mod_gitops
+                              │
+            ┌─────────────────┼─────────────────┐
+            │                 │                 │
+            ▼                 ▼                 ▼
+      Pull Request          Merge/Push      Manual Security
+            │                 │                 │
+            ▼                 ▼                 ▼
+ pr-deployment-validation  cd-argocd-       dast-pipeline
+         .yml              promotion.yml        .yml
+            │                 │                 │
+       Validate only       Deploy via        Security
+       before merge         Argo CD            scans
+1. pr-deployment-validation.yml
+
+This is your PR safety gate. From the screenshots, it triggers for PRs targeting nonprod or prod, and it has three sequential gates:
+
+PR opened / updated
+        │
+        ▼
+Gate 1: OPA / Conftest
+        │
+        │ Kubernetes policy validation
+        ▼
+Gate 2: Kustomize Build
+        │
+        │ Render manifests
+        ▼
+Gate 3: kubectl dry-run
+        │
+        │ Validate rendered Kubernetes manifests
+        ▼
+      PR validation complete
+
+A very important detail is that this workflow delegates the real implementation to the separate reusable-template repository:
+
+HON-IA/pss_cf_mod_reusable_templates
+
+For example:
+
+uses: HON-IA/pss_cf_mod_reusable_templates/.github/workflows/opa-policy-pr-validation.yml@main
+
+Then:
+
+uses: HON-IA/pss_cf_mod_reusable_templates/.github/workflows/kustomize-build-pr-validation.yml@main
+
+and finally the kubectl dry-run reusable workflow.
+
+So this GitOps repository is partly an orchestrator, while the reusable repository contains much of the execution machinery.
+
+2. cd-argocd-promotion.yml
+
+This is the really interesting one. This is your GitOps CD pipeline.
+
+It triggers when code is pushed to:
+
+dev
+qa
+staging
+nonprod
+prod
+
+The branch determines the target environment.
+
+The workflow itself documents this lifecycle:
+
+Git Push
+   │
+   ▼
+PLAN
+argocd-validate
+   │
+   │ Detect changed services
+   │ Kustomize validation
+   │ server-side dry-run
+   │ Argo CD diff
+   ▼
+DEPLOY
+argocd-deploy
+   │
+   │ Production approval if required
+   │ Argo CD application sync
+   ▼
+POST-DEPLOY
+argocd-postdeploy
+   │
+   │ Wait for Healthy
+   │ Publish workload status
+   ▼
+        Healthy?
+       /       \
+     Yes        No
+      │          │
+      │          ▼
+      │       ROLLBACK
+      │       argocd-rollback
+      │          │
+      └────┬─────┘
+           ▼
+       TEST SUITE
+    argocd-test-suite
+
+That tells us something architecturally important:
+
+GitHub Actions is orchestrating the deployment, but Argo CD is actually synchronizing the Kubernetes applications.
+
+The pipeline isn't simply doing:
+
+GitHub Actions → kubectl apply → AKS
+
+Instead it is approximately:
+
+Developer
+   │
+   ▼
+GitHub GitOps Repo
+   │
+   ▼
+GitHub Actions
+   │
+   ├── Detect changes
+   ├── Validate manifests
+   ├── Argo CD diff
+   │
+   ▼
+Argo CD
+   │
+   ▼
+Target AKS Cluster
+   │
+   ▼
+Kubernetes workloads
+
+That answers a big piece of the question we were discussing earlier about how this repository reaches Argo CD.
+
+There is also some nice operational engineering here. The workflow scopes rollback to changed_workloads, so an unrelated workload that was already unhealthy should not automatically cause this deployment's changes to be rolled back.
+
+For production, there is also an approval environment:
+
+approval_environment: ${{ vars.PROD_APPROVAL_ENVIRONMENT || 'prod-approval' }}
+
+So production appears to have an additional GitHub Environment approval gate.
+
+3. dast-pipeline.yml
+
+This is a separate security testing pipeline, manually triggered through workflow_dispatch.
+
+You choose:
+
+qa
+nonprod
+prod
+
+It then reads:
+
+.github/config/dast-config-file.json
+
+That JSON supplies environment-specific configuration such as:
+
+AKS subscription
+AKS cluster
+resource group
+ScoutSuite parameters
+Nuclei target URLs
+Nuclei severity/tags
+OWASP ZAP target URLs
+OWASP ZAP scan type
+
+The pipeline architecture appears to be:
+
+Manual DAST Run
+       │
+       ▼
+Select environment
+qa / nonprod / prod
+       │
+       ▼
+read-config
+       │
+       ├───────────────┐
+       ▼               ▼
+ Docker Bench       Kube Bench
+       │               │
+       └──────┬────────┘
+              ▼
+          ScoutSuite
+              │
+       ┌──────┴──────┐
+       ▼             ▼
+    Nuclei        OWASP ZAP
+       │             │
+       └──────┬──────┘
+              ▼
+       Security results
+
+There is an important parallelization pattern here:
+
+             read-config
+              /      \
+             /        \
+    docker-bench    kube-bench
+             \        /
+              \      /
+             ScoutSuite
+              /      \
+             /        \
+         Nuclei     OWASP ZAP
+
+docker-bench appears to use a matrix over the container images discovered from the environment's kustomization.yaml, while kube-bench operates against the AKS cluster.
+
+So the tools roughly divide responsibilities as:
+
+Tool	What this pipeline is checking
+Docker Bench	Container/image-related security benchmark checks
+Kube Bench	Kubernetes cluster CIS-style checks
+ScoutSuite	Azure/cloud security posture
+Nuclei	Target-based vulnerability scanning
+OWASP ZAP	Web application DAST
+
+And again, the actual scanner implementations are abstracted into reusable workflows under pss_cf_mod_reusable_templates.
+
+So your GitOps CI/CD architecture is becoming quite clear
+                         DEVELOPER
+                             │
+                             ▼
+                  pss_cf_platform_mod_gitops
+                             │
+              ┌──────────────┼──────────────┐
+              │              │              │
+             PR            PUSH          MANUAL
+              │              │              │
+              ▼              ▼              ▼
+        PR Validation    ArgoCD CD       DAST Pipeline
+              │              │              │
+       OPA/Conftest      Validate       Docker Bench
+              │              │          Kube Bench
+         Kustomize        Argo Diff     ScoutSuite
+              │              │          Nuclei
+        kubectl dry-run      │          OWASP ZAP
+              │              ▼
+              │          Argo CD
+              │              │
+              │              ▼
+              │             AKS
+              │              │
+              │       Kubernetes Objects
+              │              │
+              │       Health Verification
+              │              │
+              │        ┌─────┴─────┐
+              │      Healthy    Unhealthy
+              │        │            │
+              │        │         Rollback
+              │        │            │
+              │        └─────┬──────┘
+              │              ▼
+              │          Test Suite
+              │
+              └──── Quality / policy gate
+
+One more architectural layer is now visible:
+
+pss_cf_platform_mod_gitops
+        │
+        │ calls
+        ▼
+pss_cf_mod_reusable_templates
+        │
+        ├── OPA validation
+        ├── Kustomize validation
+        ├── kubectl dry-run
+        ├── ArgoCD validate
+        ├── ArgoCD deploy
+        ├── ArgoCD post-deploy
+        ├── ArgoCD rollback
+        ├── ArgoCD test suite
+        ├── Docker Bench
+        ├── Kube Bench
+        ├── ScoutSuite
+        ├── Nuclei
+        └── OWASP ZAP
+
+So, Cherry, pss_cf_platform_mod_gitops is not where all the pipeline logic lives. It is the conductor waving the baton. The reusable-template repository contains a lot of the instruments. 🎼
+
+The next repository I would inspect to understand this system deeply is therefore pss_cf_mod_reusable_templates, especially the argocd-*.yml workflows. Those files will reveal exactly how GitHub authenticates to Argo CD, which Argo CD server it talks to, how the Application is selected, how sync is executed, and how the target AKS cluster ultimately gets reached.
+
+Yes, Cherry. These extra screenshots confirm the .github/config side of the design too.
+
+The key new finding is that dast-config-file.json is the environment-specific input/configuration layer for dast-pipeline.yml. For qa, it contains the actual AKS target details plus scanner configuration, including kubebench subscription, cluster and resource group, scoutsuite Azure subscription, Nuclei severity and target URLs, and OWASP ZAP scan type and URLs.
+
+For nonprod and prod, the same structure exists, but the screenshots show placeholder values such as REPLACE_WITH_NONPROD_SUBSCRIPTION_ID and REPLACE_WITH_PROD_CLUSTER_NAME. So based strictly on what you've shown, QA is concretely configured here, while nonprod/prod configuration in this branch is not fully populated.
+
+That gives us this relationship:
+
+.github/config/dast-config-file.json
+              │
+              │ environment-specific parameters
+              ▼
+.github/workflows/dast-pipeline.yml
+              │
+              ├── kubebench configuration
+              ├── ScoutSuite configuration
+              ├── Nuclei configuration
+              └── OWASP ZAP configuration
+              │
+              ▼
+pss_cf_mod_reusable_templates
+              │
+              ▼
+Actual security scan execution
+
+One especially useful detail: your QA configuration points kubebench at the AKS cluster named approximately:
+
+aks-platform-nonprod-westus-002
+
+That connects the GitHub workflow evidence directly with the AKS architecture we've been studying.
+
+So our current .github map is now:
+
+.github/
+│
+├── CODEOWNERS
+│
+├── config/
+│   └── dast-config-file.json
+│       ├── qa
+│       │   ├── kubebench
+│       │   ├── scoutsuite
+│       │   ├── nuclei
+│       │   └── owaspzap
+│       ├── nonprod
+│       │   └── same scanner structure
+│       └── prod
+│           └── same scanner structure
+│
+└── workflows/
+    ├── pr-deployment-validation.yml
+    │   └── PR quality/policy gates
+    │
+    ├── cd-argocd-promotion.yml
+    │   └── GitOps deployment lifecycle
+    │
+    └── dast-pipeline.yml
+        └── Security scanning
+
+And conceptually, Cherry, remember the three files with just three verbs:
+
+PR workflow = VALIDATE
+ArgoCD workflow = DEPLOY
+DAST workflow = SCAN
+
+That little trio is the skeleton key for understanding this repository. 🔑
+
+now give me the whole understanding of this github workflows in this repo so i can use it as a source in this project so. all the conversations i have regarding this topic have will have the neccessary context
+.
+
+Absolutely, Cherry. I’m going to treat this as the canonical GitHub Workflows knowledge source for pss_cf_platform_mod_gitops going forward. It consolidates what your screenshots actually show, ties it into the AKS/GitOps architecture we already established, and keeps uncertain pieces clearly marked instead of quietly inventing them.
+
+pss_cf_platform_mod_gitops GitHub Workflows: Master Context
+1. What this repository is responsible for
+
+pss_cf_platform_mod_gitops is the GitOps/deployment repository for the platform. It is not the application source-code repository and it is not the Terraform infrastructure repository.
+
+The surrounding architecture is:
+
+Application source repositories
+        │
+        │ build application
+        ▼
+Docker images
+        │
+        ▼
+Azure Container Registry
+        │
+        │ image tag referenced by
+        ▼
+pss_cf_platform_mod_gitops
+        │
+        ├── Kubernetes manifests
+        ├── Kustomize
+        ├── environment configuration
+        ├── GitHub Actions
+        └── Argo CD deployment orchestration
+                 │
+                 ▼
+              Argo CD
+                 │
+                 ▼
+                AKS
+                 │
+                 ▼
+       Kubernetes workloads
+
+The broader project evidence confirms that this GitOps repository is the Kubernetes/application layer sitting above AKS, while Terraform/Terragrunt creates the actual Azure infrastructure.
+
+The deployment repository's job is essentially:
+
+Declare which application image Kubernetes should run, with which Kubernetes resources and environment-specific configuration.
+
+That separation between application source and deployment state is already established in the KT.
+
+2. .github structure
+
+From the actual repository screenshots:
+
+pss_cf_platform_mod_gitops/
+│
+└── .github/
+    │
+    ├── CODEOWNERS
+    │
+    ├── config/
+    │   └── dast-config-file.json
+    │
+    └── workflows/
+        ├── pr-deployment-validation.yml
+        ├── cd-argocd-promotion.yml
+        └── dast-pipeline.yml
+
+These three workflow files have three distinct responsibilities:
+
+Workflow	Primary purpose	Mental verb
+pr-deployment-validation.yml	Validate proposed GitOps changes before merge	VALIDATE
+cd-argocd-promotion.yml	Deploy/promote Git state using Argo CD	DEPLOY
+dast-pipeline.yml	Run security assessments	SCAN
+
+That Validate → Deploy → Scan model is the easiest way to remember the automation architecture.
+
+3. Shared reusable workflow architecture
+
+A crucial architectural point is that these workflow files do not contain all of the implementation logic themselves.
+
+They repeatedly call workflows from:
+
+HON-IA/pss_cf_mod_reusable_templates
+
+So there are effectively two layers:
+
+pss_cf_platform_mod_gitops
+        │
+        │ orchestration / parameters / dependencies
+        ▼
+pss_cf_mod_reusable_templates
+        │
+        │ implementation
+        ├── OPA validation
+        ├── Kustomize validation
+        ├── kubectl validation
+        ├── Argo CD validation
+        ├── Argo CD deployment
+        ├── post-deployment health
+        ├── rollback
+        ├── tests
+        └── security scanners
+
+Think of mod_gitops as the flight plan and mod_reusable_templates as the aircraft machinery.
+
+This matters when troubleshooting. If a job invocation looks correct in mod_gitops, the actual problem may be inside the reusable workflow.
+
+4. Workflow 1: pr-deployment-validation.yml
+
+This is the pre-merge GitOps quality gate.
+
+Its comments explicitly describe three sequential gates:
+
+Pull Request
+     │
+     ▼
+OPA / Conftest
+     │
+     ▼
+Kustomize Build
+     │
+     ▼
+kubectl Dry Run
+Trigger
+
+The screenshot shows:
+
+on:
+  pull_request:
+    types:
+      - opened
+      - edited
+      - reopened
+      - synchronize
+
+    branches:
+      - nonprod
+      - prod
+
+Therefore this workflow reacts when a PR targeting either:
+
+nonprod
+prod
+
+is opened or modified.
+
+synchronize is particularly important. It means pushing new commits into an existing PR causes validation to run again.
+
+There is also a workflow_dispatch capability with an optional policy_subdir, allowing policy validation to be manually targeted.
+
+5. PR Gate 1: OPA / Conftest
+
+The first job is:
+
+opa-policy-validation
+
+with a display name similar to:
+
+OPA Policy Validation
+
+It calls the reusable workflow:
+
+opa-policy-pr-validation.yml@main
+
+Conceptually:
+
+Kubernetes YAML
+      │
+      ▼
+OPA / Conftest
+      │
+      ▼
+Company Kubernetes policies
+      │
+  pass/fail
+
+OPA means Open Policy Agent.
+
+The useful mental model is not simply “another security scanner.”
+
+It is:
+
+Policy-as-code.
+
+For example, organization policies could potentially validate things such as resource requirements, required labels, allowed image registries, security configuration, networking requirements or other Kubernetes standards.
+
+The screenshots do not expose every actual policy rule, so those exact controls should be verified by inspecting the policy directory/reusable workflow.
+
+6. How PR environment selection works
+
+The workflow contains logic based on:
+
+github.base_ref
+
+For a pull request, base_ref is the branch the PR is targeting.
+
+Conceptually:
+
+feature/my-change
+       │
+       │ PR
+       ▼
+    nonprod
+
+github.base_ref = nonprod
+
+or:
+
+feature/my-change
+       │
+       ▼
+      prod
+
+github.base_ref = prod
+
+The workflow uses expressions similar to:
+
+github.base_ref == 'prod'
+  && vars.PROD_ENVIRONMENT_WESTUS_001
+  || vars.NONPROD_ENVIRONMENT_WESTUS_001
+
+So the same reusable workflow is configured differently depending on the PR target.
+
+7. PR Gate 2: Kustomize build
+
+The second job is:
+
+kustomize-build-validation
+
+and contains:
+
+needs: opa-policy-validation
+
+That produces a strict dependency:
+
+OPA
+ │
+ │ must pass
+ ▼
+Kustomize
+
+It calls approximately:
+
+kustomize-build-pr-validation.yml@main
+
+This stage renders the Kubernetes desired state.
+
+Conceptually:
+
+base/
+   deployment.yaml
+   service.yaml
+   serviceaccount.yaml
+   networkpolicy.yaml
+         │
+         │
+         + environment overlay
+         │
+         ▼
+      Kustomize
+         │
+         ▼
+Complete Kubernetes manifests
+
+The existing repository knowledge confirms that Kustomize assembles the base resources and environment configuration into the desired deployment.
+
+An important comment in the workflow says this is a local render.
+
+Therefore this stage is not deploying anything into AKS.
+
+8. PR Gate 3: kubectl dry-run
+
+The final PR job is:
+
+dry-run-validation
+
+with:
+
+needs: kustomize-build-validation
+
+Therefore:
+
+OPA
+ ↓
+Kustomize Render
+ ↓
+kubectl Dry Run
+
+It calls a reusable workflow similar to:
+
+kubectl-dryrun-pr-validation.yml@main
+
+The difference between stages matters.
+
+OPA:
+"Does policy allow this?"
+
+Kustomize:
+"Can I successfully assemble this?"
+
+kubectl dry-run:
+"Does the resulting Kubernetes configuration look acceptable
+to Kubernetes without actually applying it?"
+
+So PR validation progressively tightens the net before anything reaches the deployment branch.
+
+9. Important distinction: PR validation does NOT deploy
+
+The PR validation workflow is a gate, not the deployment engine.
+
+It should be mentally separated from:
+
+Argo CD sync
+kubectl apply
+new Pods
+rolling update
+
+Its purpose is closer to:
+
+Proposed desired state
+         │
+         ▼
+       Inspect
+         │
+         ▼
+      Approve?
+
+rather than:
+
+Desired state
+     ↓
+Change cluster
+10. Workflow 2: cd-argocd-promotion.yml
+
+This is the heart of the CD/GitOps promotion lifecycle.
+
+The comments in the file describe it as an environment-promotion pipeline with five reusable stages:
+
+plan
+  ↓
+deploy
+  ↓
+post_deploy
+  ↓
+rollback when required
+  ↓
+test_suite
+
+This workflow resolves a major ambiguity from the earlier KT.
+
+We previously knew that merge led to Argo CD deployment, but did not have the precise machinery. The current repository shows that a GitHub Actions workflow explicitly orchestrates Argo CD validation and synchronization after an environment branch changes.
+
+The earlier KT's expected operational sequence was:
+
+PR
+→ Validation
+→ Approval
+→ Merge
+→ Argo CD
+→ Kubernetes
+→ Verification
+
+which matches what the actual workflow now exposes.
+
+11. CD trigger and environment branches
+
+The workflow runs on pushes to:
+
+on:
+  push:
+    branches:
+      - dev
+      - qa
+      - staging
+      - nonprod
+      - prod
+
+Therefore this one workflow supports five promotion branches:
+
+dev
+qa
+staging
+nonprod
+prod
+
+Its run-name also maps those branches into human-friendly environment names:
+
+dev      → Dev
+qa       → QA
+staging  → Staging
+nonprod  → Nonprod
+prod     → Prod
+
+So the branch is not merely Git organization.
+
+It is part of the environment-selection mechanism.
+
+12. CD Stage 1: plan
+
+The first CD stage is:
+
+plan
+
+and calls:
+
+argocd-validate.yml@main
+
+The source comments describe this roughly as:
+
+resolve + validate
+never touches the cluster
+
+Inputs visible in the screenshots include concepts such as:
+
+environment_name
+runner_name
+image_name
+git_base_sha
+git_head_sha
+branch
+
+Notably:
+
+git_base_sha = github.event.before
+git_head_sha = github.sha
+
+This allows the workflow to compare:
+
+Previous commit
+      │
+      │ Git diff
+      ▼
+Current commit
+
+and determine what changed.
+
+The comments say it detects changed services between the previous and current push.
+
+Conceptually:
+
+Git diff
+   │
+   ▼
+Which workload changed?
+   │
+   ▼
+Which Argo CD Application is affected?
+   │
+   ▼
+Validate desired state
+   │
+   ▼
+Argo CD diff
+
+The plan produces outputs including concepts such as:
+
+app
+has_changes
+changed_workloads
+
+Those outputs become extremely important downstream.
+
+13. Why has_changes matters
+
+The deployment stage contains logic equivalent to:
+
+plan successful
+AND
+has_changes == true
+
+Therefore pushing something irrelevant should not necessarily cause an Argo CD application sync.
+
+Conceptually:
+
+Push
+ │
+ ▼
+Plan
+ │
+ ├── no deployable change
+ │        ↓
+ │      Stop
+ │
+ └── deployable change
+          ↓
+        Deploy
+
+That is considerably safer than blindly syncing everything on every repository commit.
+
+14. CD Stage 2: deploy
+
+The deployment job calls:
+
+argocd-deploy.yml@main
+
+It receives:
+
+environment
+application resolved by plan
+branch
+runner details
+approval environment
+
+and importantly:
+
+prune: true
+
+prune: true means resources that have been removed from the Git desired state can also be removed during reconciliation.
+
+Conceptually:
+
+Git says:
+Deployment A exists
+Service A exists
+
+Git no longer says:
+ConfigMap B exists
+
+             ↓
+
+Argo CD sync + prune
+
+             ↓
+
+ConfigMap B can be removed
+
+So Git remains the desired-state authority.
+
+15. Production approval
+
+The deploy stage contains a production approval configuration resembling:
+
+approval_environment:
+  ${{ vars.PROD_APPROVAL_ENVIRONMENT || 'prod-approval' }}
+
+This indicates that the deployment machinery supports a GitHub Environment approval gate for production.
+
+So the model is approximately:
+
+Nonprod
+   │
+   └── deployment flow
+
+Prod
+   │
+   ▼
+Production approval environment
+   │
+   ▼
+Argo CD deployment
+
+The exact people/teams authorized to approve it are not visible in these screenshots.
+
+That would be controlled through GitHub Environment configuration and/or CODEOWNERS/repository governance.
+
+16. Where Argo CD actually fits
+
+This is one of the most important architectural corrections to keep in your project notes.
+
+Do not simplify the architecture as:
+
+GitHub Actions
+     ↓
+kubectl apply
+     ↓
+AKS
+
+What these workflows show is closer to:
+
+GitHub environment branch
+         │
+         ▼
+GitHub Actions
+         │
+         │ validate + orchestrate
+         ▼
+Argo CD Application
+         │
+         │ sync
+         ▼
+Kubernetes API / AKS
+         │
+         ▼
+Desired resources
+
+Argo CD remains the deployment/reconciliation system.
+
+GitHub Actions is the orchestrator around Argo CD.
+
+17. CD Stage 3: post_deploy
+
+After a successful deployment, the pipeline runs:
+
+post_deploy
+
+using:
+
+argocd-postdeploy.yml@main
+
+Its job is described as:
+
+wait for Healthy
++
+publish status of services/workloads
+
+The important dependency is:
+
+plan
+   ↓
+deploy
+   ↓
+post_deploy
+
+But there is a clever additional safeguard.
+
+The workflow uses:
+
+changed_workloads
+
+from the plan.
+
+The comment explains why: health and rollback decisions should focus on the workloads changed by this deployment.
+
+That prevents something like this:
+
+Service A
+already broken before my deployment
+
+Service B
+I just changed and deployed successfully
+
+from incorrectly causing:
+
+Rollback Service B
+
+simply because Service A was already degraded.
+
+That is a strong deployment-safety pattern.
+
+18. CD Stage 4: rollback
+
+The rollback job calls:
+
+argocd-rollback.yml@main
+
+and runs after:
+
+plan
+deploy
+post_deploy
+
+Its current condition in the screenshot is essentially:
+
+post_deploy completed successfully
+AND
+healthy == false
+AND
+automatic rollback enabled
+
+The screenshot currently shows an explicit boolean true in that condition with a comment indicating it can be changed to false to disable automatic rollback.
+
+Therefore automatic rollback is enabled in the version shown.
+
+The rollback is described as targeting:
+
+changed
+AND
+unhealthy
+workloads
+
+rather than blindly rolling back the entire platform.
+
+Very important.
+
+19. What does rollback restore?
+
+The workflow supplies:
+
+last_good_sha
+
+based primarily on:
+
+github.event.before
+
+The comments also say the reusable workflow can fall back to Argo CD history if that is blank/unusable.
+
+Conceptually:
+
+Commit A
+known working state
+
+Commit B
+new deployment
+     │
+     ▼
+Unhealthy
+     │
+     ▼
+Rollback affected workload
+     │
+     ▼
+Commit A / last known good revision
+
+This is GitOps rollback, not rebuilding the application image.
+
+20. Production rollback is treated differently
+
+The source comments indicate roughly:
+
+nonprod → automatic recovery
+
+prod → gated recovery
+
+So production still introduces an approval/safety boundary around rollback behavior.
+
+The exact reusable-workflow implementation still needs inspection before we document every production approval step as fact.
+
+21. CD Stage 5: test_suite
+
+The final stage calls:
+
+argocd-test-suite.yml@main
+
+The comments explicitly describe two situations where the tests run.
+
+Normal successful path:
+
+Deploy
+   ↓
+Healthy
+   ↓
+Test all deployed workloads
+
+Recovery path:
+
+Deploy
+   ↓
+Unhealthy
+   ↓
+Rollback
+   ↓
+Rollback successful
+   ↓
+Test restored workloads
+
+So the final lifecycle looks like:
+
+               PLAN
+                 │
+                 ▼
+               DEPLOY
+                 │
+                 ▼
+            POST-DEPLOY
+              HEALTH
+              /    \
+             /      \
+        Healthy    Unhealthy
+           │           │
+           │           ▼
+           │        ROLLBACK
+           │           │
+           └─────┬─────┘
+                 ▼
+             TEST SUITE
+
+A test-suite failure then fails the workflow run.
+
+22. The complete CD state machine
+
+This is worth memorizing almost exactly:
+
+Environment branch updated
+        │
+        ▼
+PLAN
+        │
+        ├── determine affected application
+        ├── determine changed workloads
+        ├── validation
+        ├── Kustomize / dry-run type checks
+        └── Argo CD diff
+        │
+        ▼
+Has deployable changes?
+      /       \
+    No         Yes
+    │           │
+   Stop         ▼
+              DEPLOY
+                │
+                ├── Prod approval where applicable
+                ├── Argo CD sync
+                └── prune removed resources
+                │
+                ▼
+            POST-DEPLOY
+                │
+                ├── wait for Healthy
+                └── assess changed workloads
+                │
+        ┌───────┴────────┐
+        ▼                ▼
+     Healthy          Unhealthy
+        │                │
+        │                ▼
+        │             ROLLBACK
+        │                │
+        │        changed unhealthy
+        │        workloads only
+        │                │
+        └────────┬───────┘
+                 ▼
+             TEST SUITE
+
+That is the most important workflow in this repo operationally.
+
+23. Workflow 3: dast-pipeline.yml
+
+This is a separate security-assessment pipeline.
+
+Unlike the CD pipeline, it does not run simply because a deployment branch received a push.
+
+The screenshots show:
+
+on:
+  workflow_dispatch:
+
+with environment choices:
+
+qa
+nonprod
+prod
+
+Therefore it is currently a manually dispatched security workflow in the configuration shown.
+
+24. DAST configuration lives separately
+
+The pipeline reads:
+
+.github/config/dast-config-file.json
+
+That file contains scanner-specific configuration per environment.
+
+Structure:
+
+dast-config-file.json
+│
+├── qa
+│   ├── kubebench
+│   ├── scoutsuite
+│   ├── nuclei
+│   └── owaspzap
+│
+├── nonprod
+│   ├── kubebench
+│   ├── scoutsuite
+│   ├── nuclei
+│   └── owaspzap
+│
+└── prod
+    ├── kubebench
+    ├── scoutsuite
+    ├── nuclei
+    └── owaspzap
+
+This is a good separation of concerns:
+
+Workflow
+   =
+How should scans run?
+
+JSON config
+   =
+What environment/targets should they scan?
+25. What is currently configured in dast-config-file.json
+
+The screenshots show that the QA section has actual environment values.
+
+It includes configuration for the cluster:
+
+aks-platform-nonprod-westus-002
+
+and resource group:
+
+rg-ips-platform-nonprod-westus-001
+
+which matches the cluster architecture already identified elsewhere in the project.
+
+The AKS infrastructure itself is known to have four node pools:
+
+system
+argocd
+keycloak
+ipsfusionhub
+
+from the IaC configuration.
+
+I am intentionally not reproducing the Azure subscription GUID from your screenshot here because there is no operational value in spreading identifiers around project notes.
+
+26. QA Nuclei targets
+
+Nuclei is configured against URLs including:
+
+https://dev.ipsfusionhub.honeywell.com/shell/
+https://dev.ipsfusionhub.honeywell.com/agent/
+https://dev.ipsfusionhub.honeywell.com/admin/
+https://dev.ipsfusionhub.honeywell.com/dashboard/
+
+The configured severities shown are:
+
+low
+medium
+high
+critical
+
+Tags and exclusion tags appear empty in the screenshot.
+
+That connects the security workflow directly to the application's shared hostname and path-based architecture.
+
+27. QA OWASP ZAP targets
+
+OWASP ZAP uses the same application areas:
+
+/shell/
+/agent/
+/admin/
+/dashboard/
+
+and the visible configuration says:
+
+scan_type = baseline
+
+So in the current configuration shown, ZAP is using a baseline scan rather than an explicitly visible aggressive/full active scan mode.
+
+28. Nonprod and prod DAST status
+
+This distinction is important.
+
+Your screenshots show values such as:
+
+REPLACE_WITH_NONPROD_SUBSCRIPTION_ID
+REPLACE_WITH_NONPROD_CLUSTER_NAME
+REPLACE_WITH_NONPROD_RESOURCE_GROUP
+REPLACE_WITH_NONPROD_TARGET_URL
+
+and equivalent placeholders for production.
+
+Therefore the source supports this conclusion:
+
+QA configuration:
+populated
+
+Nonprod configuration:
+template/placeholders visible
+
+Prod configuration:
+template/placeholders visible
+
+We should not assume nonprod/prod DAST is currently fully usable from this branch until those values are populated or supplied through some mechanism not visible in the screenshots.
+
+29. DAST read-config
+
+The first job is essentially:
+
+read-config
+
+Its job is to transform the selected environment configuration into outputs for downstream jobs.
+
+It extracts things such as:
+
+Kubebench subscription
+Kubebench cluster
+Kubebench resource group
+
+ScoutSuite subscription
+ScoutSuite parameters
+
+Nuclei URLs
+Nuclei severities
+Nuclei tags
+Nuclei excluded tags
+
+ZAP URLs
+ZAP scan type
+
+The workflow uses jq for JSON processing.
+
+So:
+
+dast-config-file.json
+       │
+       ▼
+      jq
+       │
+       ▼
+GitHub job outputs
+       │
+       ▼
+security jobs
+30. DAST image discovery
+
+The workflow also parses container images from Kustomize.
+
+It reads an environment Kustomization file and derives values approximately like:
+
+repository/image:tag
+
+These become:
+
+images
+
+output from read-config.
+
+That image list feeds the Docker security stage.
+
+There is a subtle detail in the workflow comment: the Kustomization path is fixed while the checked-out Git branch determines its actual contents, rather than the environment dropdown alone.
+
+That means two independent pieces of context exist:
+
+Selected DAST environment
+        │
+        └── security target configuration
+
+Checked-out Git branch/ref
+        │
+        └── Kustomize/image content
+
+This is a useful troubleshooting point if the wrong images are ever scanned.
+
+31. DAST execution graph
+
+From your screenshots, the dependency graph is:
+
+                    read-config
+                       │
+              ┌────────┴────────┐
+              ▼                 ▼
+        docker-bench        kube-bench
+              │                 │
+              └────────┬────────┘
+                       ▼
+                  ScoutSuite
+                       │
+              ┌────────┴────────┐
+              ▼                 ▼
+            Nuclei          OWASP ZAP
+
+This is deliberately parallel where possible.
+
+32. Docker Bench
+
+The job calls a reusable security workflow resembling:
+
+security-dockerbench-reusable.yml
+
+and receives:
+
+acr_target_images
+
+from:
+
+read-config.outputs.images
+
+Conceptually:
+
+Kustomize
+   │
+   ▼
+Image list
+   │
+   ├── image A
+   ├── image B
+   ├── image C
+   └── image D
+         │
+         ▼
+    Docker Bench
+
+The workflow comments indicate this is run across the image list, likely via matrix logic inside the reusable workflow.
+
+33. Kube Bench
+
+kube-bench operates at the AKS/Kubernetes layer.
+
+Inputs include:
+
+Azure subscription
+AKS cluster name
+resource group
+environment
+
+The distinction is:
+
+Docker Bench
+     ↓
+container/image side
+
+Kube Bench
+     ↓
+Kubernetes cluster side
+34. ScoutSuite
+
+ScoutSuite waits for both:
+
+docker-bench
+kube-bench
+
+and uses Azure-oriented configuration.
+
+Conceptually:
+
+Docker security ───┐
+                   ├── ScoutSuite
+Kubernetes security┘
+
+Its configuration includes Azure subscription information and optional service parameters.
+
+The production screenshot shows a parameter-style value involving Azure services such as storage accounts, Key Vault and network.
+
+Exact reusable-workflow behavior should still be inspected before treating that as the complete ScoutSuite scope.
+
+35. Nuclei and OWASP ZAP
+
+After ScoutSuite, two jobs run independently:
+
+            ScoutSuite
+             /      \
+            /        \
+       Nuclei       ZAP
+
+Nuclei consumes:
+
+target_urls
+severity
+tags
+exclude_tags
+
+ZAP consumes:
+
+target_urls
+scan_type
+
+So these are the application-facing dynamic security stages.
+
+36. Interesting failure behavior in DAST
+
+Several downstream jobs have conditions similar to:
+
+if: ${{ !cancelled() }}
+
+This is important.
+
+It suggests the pipeline is designed to continue collecting security results even if an earlier scanner does not succeed, as long as the run itself has not been cancelled.
+
+That differs from the deployment pipeline, where dependencies are much more explicitly success-driven.
+
+The exact failure/reporting semantics live inside the reusable security workflows, so treat that interpretation as workflow-level intent rather than proof of every scanner's result-handling behavior.
+
+37. DAST reusable workflows are currently different from CD
+
+Your screenshots show an important implementation detail.
+
+The Argo CD and PR-validation workflows reference reusable workflows using:
+
+@main
+
+The DAST security workflow screenshots show reusable workflows referenced from something like:
+
+@feature/vikrama/IA114245-1387
+
+So currently:
+
+PR/CD reusable workflows
+        ↓
+       main
+
+DAST security reusable workflows
+        ↓
+feature branch
+
+That is worth keeping in the project context because the DAST implementation may still be under active development or testing.
+
+We should not infer its release status beyond that.
+
+38. CODEOWNERS
+
+The .github root also contains:
+
+CODEOWNERS
+
+This is repository governance rather than deployment logic.
+
+Conceptually:
+
+Change certain files
+       │
+       ▼
+GitHub determines owners
+       │
+       ▼
+Required/recommended reviewers
+
+The exact ownership mappings have not been shown, so we currently know the file exists but not who owns which paths.
+
+39. GitHub variables and secrets pattern
+
+The workflows make heavy use of GitHub repository/organization variables such as:
+
+RUNNER_LABEL
+
+PROD_ENVIRONMENT_WESTUS_001
+NONPROD_ENVIRONMENT_WESTUS_001
+
+PROD_APPROVAL_ENVIRONMENT
+
+and an Argo CD-related tooling/container image variable visible in the screenshots.
+
+They also repeatedly use:
+
+secrets: inherit
+
+for reusable workflows.
+
+That means:
+
+Calling workflow
+      │
+      │ secrets: inherit
+      ▼
+Reusable workflow
+
+can consume secrets available to the caller, subject to GitHub's reusable-workflow secret rules and repository/org permissions.
+
+The actual secret names used by the Argo CD reusable workflows are not visible yet.
+
+That is why we still do not have proof of whether Argo CD authentication uses:
+
+username/password
+token
+OIDC
+Azure identity
+some internal authentication mechanism
+
+We need the reusable workflow to answer that.
+
+40. Custom/self-hosted runner
+
+The workflows use something like:
+
+vars.RUNNER_LABEL
+
+instead of clearly hardcoding:
+
+ubuntu-latest
+
+That strongly indicates the organization controls runner selection through a GitHub variable, likely pointing to an enterprise/self-hosted runner setup.
+
+The exact runner infrastructure is not visible yet.
+
+This matters because connectivity to internal services such as:
+
+private AKS
+internal Argo CD
+internal FusionHub URL
+
+may depend heavily on where that runner lives.
+
+41. The complete repository automation architecture
+
+Here is the canonical map:
+
+                       APPLICATION DEVELOPERS
+                                │
+                                ▼
+                       Source repositories
+                                │
+                         Build Docker image
+                                │
+                                ▼
+                              ACR
+                                │
+                              image
+                               tag
+                                │
+                                ▼
+                  pss_cf_platform_mod_gitops
+                                │
+                    feature/change branch
+                                │
+                                ▼
+                         Pull Request
+                                │
+                                ▼
+               pr-deployment-validation.yml
+                                │
+                    ┌───────────┴───────────┐
+                    │                       │
+                    ▼                       │
+              OPA / Conftest                │
+                    │                       │
+                    ▼                       │
+               Kustomize Build              │
+                    │                       │
+                    ▼                       │
+              kubectl dry-run               │
+                    │                       │
+                    ▼                       │
+                 PR Pass                    │
+                    │                       │
+              Review / Approval             │
+                    │                       │
+                    ▼                       │
+                   Merge                    │
+                    │                       │
+                    ▼                       │
+        dev / qa / staging / nonprod / prod│
+                    │                       │
+                    ▼                       │
+             cd-argocd-promotion.yml        │
+                    │
+                    ▼
+                  PLAN
+                    │
+             detect Git changes
+                    │
+            resolve Argo app
+                    │
+             validate + diff
+                    │
+                    ▼
+                 DEPLOY
+                    │
+              prod approval
+             when applicable
+                    │
+                    ▼
+               Argo CD Sync
+                    │
+                    ▼
+                   AKS
+                    │
+                    ▼
+             Kubernetes resources
+                    │
+                    ▼
+               POST-DEPLOY
+                    │
+                health check
+                   / \
+                  /   \
+              good     bad
+               │        │
+               │        ▼
+               │     rollback
+               │        │
+               └────┬───┘
+                    ▼
+                TEST SUITE
+
+Separately:
+
+                Manual security run
+                        │
+                        ▼
+                  DAST Pipeline
+                        │
+                    environment
+                        │
+                        ▼
+                 dast-config-file
+                        │
+                        ▼
+                    read-config
+                     /      \
+                    /        \
+          Docker Bench     Kube Bench
+                    \        /
+                     \      /
+                    ScoutSuite
+                     /      \
+                    /        \
+                Nuclei      ZAP
+42. Relationship with Terraform
+
+Do not confuse these workflows with the Terraform side.
+
+Your other repository does this:
+
+pss_devops_modernization_iac
+        │
+     Terragrunt
+        │
+     Terraform
+        │
+        ▼
+Azure infrastructure
+        │
+        ▼
+AKS cluster
+
+The GitOps repository then operates inside/on top of that platform:
+
+pss_cf_platform_mod_gitops
+        │
+      GitHub
+        │
+     Kustomize
+        │
+      Argo CD
+        │
+        ▼
+Kubernetes workloads
+
+The current infrastructure map confirms the GitOps repo controls Kubernetes resources such as Deployments, StatefulSets, Services, Gateway, VirtualService and ConfigMaps.
+
+The two repos therefore meet here:
+
+Terraform
+   ↓
+creates AKS
+
+GitOps
+   ↓
+uses AKS
+43. Real operating example: new Agent image
+
+Suppose the Agent developers create:
+
+ips-fusionhub-agent:7ac92fd
+
+and push it to ACR.
+
+You update the GitOps Kustomization:
+
+images:
+  - name: <agent-image>
+    newTag: 7ac92fd
+
+The practical lifecycle becomes:
+
+Feature branch
+      │
+      ▼
+Update image tag
+      │
+      ▼
+PR → nonprod
+      │
+      ▼
+OPA
+      │
+      ▼
+Kustomize build
+      │
+      ▼
+kubectl dry-run
+      │
+      ▼
+Reviewer approval
+      │
+      ▼
+Merge
+      │
+      ▼
+Push occurs on nonprod
+      │
+      ▼
+CD ArgoCD Promotion
+      │
+      ▼
+PLAN detects Agent changed
+      │
+      ▼
+DEPLOY syncs relevant Argo application
+      │
+      ▼
+AKS performs rollout
+      │
+      ▼
+POST-DEPLOY checks Agent health
+      │
+      ├── Healthy
+      │      ↓
+      │   Test suite
+      │
+      └── Unhealthy
+             ↓
+          Rollback Agent
+             ↓
+          Test restored Agent
+
+This improves on our original deployment ladder, where we only knew PR → approval → merge → Argo CD → Kubernetes.
+
+Now we know what happens between merge and successful deployment.
+
+44. What you should check when a deployment fails
+
+Use this sequence rather than jumping randomly between GitHub and AKS:
+
+Was the image created?
+       ↓
+Does the correct tag exist in ACR?
+       ↓
+Is that tag in the GitOps Kustomization?
+       ↓
+Did PR validation pass?
+       ↓
+Was the PR merged into the intended environment branch?
+       ↓
+Did cd-argocd-promotion start?
+       ↓
+Did PLAN find has_changes=true?
+       ↓
+Which app did PLAN resolve?
+       ↓
+Did Argo CD diff succeed?
+       ↓
+Did DEPLOY succeed?
+       ↓
+Did Argo CD sync?
+       ↓
+Did POST-DEPLOY report Healthy?
+       ↓
+If unhealthy, did rollback run?
+       ↓
+Did final tests pass?
+       ↓
+Are Pods/Services/Ingress healthy?
+
+That is now your canonical deployment troubleshooting ladder.
+
+45. Confirmed vs still unknown
+
+This distinction should remain in your project source.
+
+Area	Status
+Three GitHub workflow files	Confirmed
+PR targets nonprod and prod	Confirmed
+OPA → Kustomize → kubectl dry-run	Confirmed
+CD branches dev, qa, staging, nonprod, prod	Confirmed
+Plan → Deploy → Post Deploy → Rollback → Tests	Confirmed
+Plan detects changed workloads	Confirmed
+Deployment uses Argo CD reusable workflow	Confirmed
+Production approval environment supported	Confirmed
+Argo sync uses prune	Confirmed
+Rollback scoped to changed/unhealthy workloads	Confirmed from workflow comments/config
+DAST manually dispatched	Confirmed
+DAST environments QA/nonprod/prod	Confirmed
+Docker Bench/Kube Bench → ScoutSuite → Nuclei/ZAP	Confirmed
+QA security targets populated	Confirmed
+Nonprod/prod DAST placeholders visible	Confirmed
+Argo CD authentication mechanism	Not yet confirmed
+Exact Argo CD server endpoint used by workflow	Not yet confirmed
+Exact Application-selection algorithm	Requires reusable workflow
+Exact post-deploy health commands	Requires reusable workflow
+Exact rollback implementation	Requires reusable workflow
+Exact test cases	Requires reusable workflow
+Exact OPA policies	Requires policies/reusable workflow
+Exact GitHub runner infrastructure	Not yet confirmed
+CODEOWNERS mappings	Not yet inspected
+
+That last column is important. Those are the remaining pieces I will not invent in future conversations.
+
+46. The five concepts to keep in your head
+
+If everything else evaporates at 3 AM during an incident, keep this chain:
+
+PR validation
+        ↓
+protect Git
+
+Git environment branch
+        ↓
+defines desired state
+
+GitHub CD workflow
+        ↓
+orchestrates deployment
+
+Argo CD
+        ↓
+reconciles Kubernetes
+
+AKS
+        ↓
+runs the workload
+
+And separately:
+
+DAST pipeline
+        ↓
+evaluates security
+
+That is the architecture in its smallest useful form.
+
+Canonical one-line definition
+
+pss_cf_platform_mod_gitops is the platform's GitOps deployment repository: PR workflows validate Kubernetes changes using policy, Kustomize and dry-run gates; environment-branch pushes trigger an Argo CD promotion workflow that plans changes, synchronizes affected applications, verifies health, performs scoped rollback when required and executes post-deployment tests; a separate manually triggered DAST workflow orchestrates container, Kubernetes, Azure and web-security assessments using shared reusable workflows.
+
+I’ll use this model as the baseline context whenever you ask about the GitHub workflows, GitOps deployment, PR validation, Argo CD promotion, rollback, DAST, Kustomize or the workflow-to-AKS relationship in this project.
+
+UIER
+
+Understanding: There are three automation lanes: Validate, Deploy, Scan.
+
+Implementation: The repo itself mainly orchestrates reusable workflows from pss_cf_mod_reusable_templates, while environment configuration comes from Git branches, GitHub variables/secrets, Kustomize files and dast-config-file.json.
+
+Execution: PRs are validated first. A merge/push into an environment branch runs the Argo CD promotion lifecycle. Security scanning is independently dispatched through DAST.
+
+Results: A successful change travels from validated Git desired state → Argo CD sync → healthy AKS workloads → test suite. An unhealthy changed workload can enter the scoped rollback path, while DAST provides a separate security assessment plane.

@@ -1,0 +1,657 @@
+Cluster/ aks-platform-nonprod-westus-002
+
+
+
+Yes, Cherry. These screenshots fill in the **cluster-level GitOps ingress configuration** for `aks-platform-nonprod-westus-002`. This is especially important for your SSL certificate task because we can now see **exactly where the TLS certificate is referenced**.
+
+## Cluster GitOps structure
+
+The screenshots show this path:
+
+```text
+pss_cf_platform_mod_gitops/
+└── clusters/
+    └── aks-platform-nonprod-westus-002/
+        └── nonprod-ingress/
+            ├── kustomization.yaml
+            ├── platform-ingress-gateway.yaml
+            └── platform-ingress-vs.yaml
+```
+
+`kustomization.yaml` ties the two Istio resources together:
+
+```yaml
+resources:
+  - ./platform-ingress-gateway.yaml
+  - ./platform-ingress-vs.yaml
+```
+
+So think of these as two halves of the front door:
+
+```text
+Gateway
+   ↓
+Accept traffic
+
+VirtualService
+   ↓
+Decide where traffic goes
+```
+
+---
+
+# 1. `platform-ingress-gateway.yaml`
+
+This is now the most important file for understanding your SSL task.
+
+The screenshots show roughly:
+
+```yaml
+apiVersion: networking.istio.io/v1beta1
+kind: Gateway
+
+metadata:
+  name: platform-ingress-gateway
+  namespace: platform-ingress
+
+spec:
+  selector:
+    istio: aks-istio-ingressgateway-internal
+
+  servers:
+    - port:
+        number: 443
+        name: https
+        protocol: HTTPS
+
+      tls:
+        mode: SIMPLE
+        credentialName: tls-dev-ipsfusionhub-honeywell-com
+        minProtocolVersion: TLSV1_2
+        maxProtocolVersion: TLSV1_3
+
+      hosts:
+        - dev.ipsfusionhub.honeywell.com
+```
+
+And there's also port 80:
+
+```yaml
+- port:
+    number: 80
+    name: http
+    protocol: HTTP
+
+  tls:
+    httpsRedirect: true
+
+  hosts:
+    - dev.ipsfusionhub.honeywell.com
+```
+
+This gives us the actual certificate relationship.
+
+## 🔐 Certificate flow
+
+```text
+Azure Key Vault
+      │
+      │ certificate synchronization
+      ▼
+Kubernetes TLS Secret
+tls-dev-ipsfusionhub-honeywell-com
+      │
+      ▼
+Istio Gateway
+credentialName:
+tls-dev-ipsfusionhub-honeywell-com
+      │
+      ▼
+HTTPS :443
+      │
+      ▼
+dev.ipsfusionhub.honeywell.com
+```
+
+That `credentialName` is the critical line:
+
+```yaml
+credentialName: tls-dev-ipsfusionhub-honeywell-com
+```
+
+It tells the Istio ingress gateway:
+
+> "For HTTPS connections to this hostname, use the TLS certificate represented by this Kubernetes credential."
+
+So if you're eventually asked to troubleshoot the SSL certificate, **this line belongs very high on your investigation map**.
+
+---
+
+# 2. The actual hostname
+
+We can now confirm the application hostname from the screenshots:
+
+```text
+dev.ipsfusionhub.honeywell.com
+```
+
+The Gateway listens for:
+
+```text
+https://dev.ipsfusionhub.honeywell.com
+```
+
+Port:
+
+```text
+443
+```
+
+TLS versions:
+
+```text
+Minimum: TLS 1.2
+Maximum: TLS 1.3
+```
+
+And HTTP:
+
+```text
+http://dev.ipsfusionhub.honeywell.com
+```
+
+is redirected to HTTPS.
+
+Conceptually:
+
+```text
+HTTP :80
+   │
+   └──────────────► HTTPS :443
+                         │
+                         ▼
+                 TLS certificate
+```
+
+---
+
+# 3. Important namespace distinction
+
+Here's a subtle but very important part.
+
+The Gateway object itself says:
+
+```yaml
+namespace: platform-ingress
+```
+
+But the comment says the AKS-managed Istio gateway / TLS certificate secret lives in:
+
+```text
+aks-istio-ingress
+```
+
+And the selector is:
+
+```yaml
+selector:
+  istio: aks-istio-ingressgateway-internal
+```
+
+So we need to distinguish:
+
+```text
+platform-ingress
+│
+└── Istio Gateway configuration
+
+aks-istio-ingress
+│
+├── AKS-managed Istio ingress gateway workload
+└── TLS certificate secret
+```
+
+That's a much clearer picture than we had earlier.
+
+---
+
+# 4. `platform-ingress-vs.yaml`
+
+Now comes the traffic router.
+
+The screenshots show:
+
+```yaml
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+
+metadata:
+  name: platform-ingress-vs
+  namespace: platform-ingress
+
+spec:
+  hosts:
+    - dev.ipsfusionhub.honeywell.com
+
+  gateways:
+    - platform-ingress/platform-ingress-gateway
+```
+
+So:
+
+```text
+Gateway
+platform-ingress-gateway
+          │
+          ▼
+VirtualService
+platform-ingress-vs
+          │
+          ▼
+Path matching
+```
+
+The VirtualService doesn't primarily care about certificates.
+
+Its job is:
+
+> "The Gateway accepted the request. Now where should I send it?"
+
+---
+
+# 5. Argo CD route
+
+One route shown is:
+
+```text
+/argocd
+```
+
+Destination:
+
+```text
+argocd-server.argocd.svc.cluster.local
+```
+
+Port:
+
+```text
+80
+```
+
+Therefore:
+
+```text
+https://dev.ipsfusionhub.honeywell.com/argocd
+                    │
+                    ▼
+              Istio Gateway
+                    │
+                    ▼
+             VirtualService
+                    │
+             prefix /argocd
+                    │
+                    ▼
+       argocd-server.argocd.svc.cluster.local:80
+```
+
+Notice something interesting.
+
+External traffic is HTTPS:
+
+```text
+443 HTTPS
+```
+
+but the backend destination is:
+
+```text
+80 HTTP
+```
+
+That's because **TLS is terminated at the Istio ingress gateway**.
+
+This explains a big piece of your architecture.
+
+---
+
+# 6. Keycloak route
+
+The screenshots confirm:
+
+```yaml
+match:
+  - uri:
+      prefix: /keycloak
+
+route:
+  - destination:
+      host: keycloak.keycloak.svc.cluster.local
+      port:
+        number: 80
+```
+
+So:
+
+```text
+https://dev.ipsfusionhub.honeywell.com/keycloak
+                         │
+                         ▼
+                    Istio Gateway
+                         │
+                         ▼
+                   VirtualService
+                         │
+                         ▼
+              /keycloak path match
+                         │
+                         ▼
+          keycloak.keycloak.svc.cluster.local:80
+                         │
+                         ▼
+                   Keycloak Service
+                         │
+                         ▼
+                    Keycloak Pod
+```
+
+Now your earlier Keycloak YAML fits neatly into the architecture.
+
+---
+
+# 7. Shell routes
+
+The screenshots show the root URL being redirected:
+
+```text
+/
+ ↓
+/shell/
+```
+
+And:
+
+```text
+/shell
+ ↓ redirect
+/shell/
+```
+
+Then:
+
+```text
+/shell/
+ ↓
+ips-fusionhub-shell.frontend.svc.cluster.local:80
+```
+
+So visiting:
+
+```text
+https://dev.ipsfusionhub.honeywell.com/
+```
+
+eventually lands on the **FusionHub Shell frontend**.
+
+The Shell API has a separate route:
+
+```text
+/shell-api/
+```
+
+with a rewrite:
+
+```text
+/shell-api/...
+      ↓
+rewrite URI to /
+      ↓
+ips-fusionhub-shell-api.frontend.svc.cluster.local:80
+```
+
+That's classic path-based routing.
+
+---
+
+# 8. Admin routing
+
+The screenshots show:
+
+```text
+/admin
+   ↓ redirect
+/admin/
+```
+
+Then:
+
+```text
+/admin/
+   ↓
+ips-fusionhub-admin-mfe.frontend.svc.cluster.local:80
+```
+
+API:
+
+```text
+/admin-api/
+   ↓
+rewrite /
+   ↓
+ips-fusionhub-admin-api.frontend.svc.cluster.local:80
+```
+
+So:
+
+```text
+/admin/       → Admin frontend
+/admin-api/   → Admin backend API
+```
+
+---
+
+# 9. Agent routing
+
+Same pattern:
+
+```text
+/agent
+   ↓ redirect
+/agent/
+```
+
+Frontend:
+
+```text
+/agent/
+   ↓
+ips-fusionhub-agent-mfe.frontend.svc.cluster.local:80
+```
+
+API:
+
+```text
+/agent-api/
+   ↓
+rewrite /
+   ↓
+ips-fusionhub-agent-api.frontend.svc.cluster.local:80
+```
+
+---
+
+# 10. Dashboard routing
+
+And again:
+
+```text
+/dashboard
+   ↓ redirect
+/dashboard/
+```
+
+Frontend:
+
+```text
+/dashboard/
+   ↓
+ips-fusionhub-dashboard-mfe.frontend.svc.cluster.local:80
+```
+
+API:
+
+```text
+/dashboard-api/
+   ↓
+rewrite /
+   ↓
+ips-fusionhub-dashboard-api.frontend.svc.cluster.local:80
+```
+
+---
+
+# 🗺️ Your complete ingress map
+
+Now we can reconstruct this part of the architecture:
+
+```text
+                   dev.ipsfusionhub.honeywell.com
+                               │
+                            HTTPS
+                             :443
+                               │
+                               ▼
+                     AKS Managed Istio
+                     Internal Ingress
+                               │
+                       TLS TERMINATION
+                               │
+          tls-dev-ipsfusionhub-honeywell-com
+                               │
+                               ▼
+                  platform-ingress-gateway
+                               │
+                               ▼
+                    platform-ingress-vs
+                               │
+        ┌──────────┬───────────┼──────────┬─────────────┐
+        │          │           │          │             │
+        ▼          ▼           ▼          ▼             ▼
+    /argocd    /keycloak    /shell     /admin        /agent
+        │          │           │          │             │
+        ▼          ▼           ▼          ▼             ▼
+     Argo CD    Keycloak    Shell MFE   Admin MFE     Agent MFE
+
+                               │
+             ┌─────────────────┼─────────────────┐
+             │                 │                 │
+             ▼                 ▼                 ▼
+        /shell-api/       /admin-api/       /agent-api/
+             │                 │                 │
+             ▼                 ▼                 ▼
+         Shell API         Admin API         Agent API
+
+                               │
+                               ▼
+                         /dashboard/
+                               │
+                               ▼
+                        Dashboard MFE
+
+                         /dashboard-api/
+                               │
+                               ▼
+                        Dashboard API
+```
+
+All of those public paths share **one hostname and one ingress Gateway**.
+
+That is why the comment calls it the:
+
+```text
+shared platform edge Gateway
+```
+
+---
+
+# 🔥 And now your SSL task makes much more sense
+
+Suppose someone tells you tomorrow:
+
+> "Cherry, the certificate for IPS FusionHub is expiring. Renew it."
+
+You should mentally see:
+
+```text
+Certificate
+     │
+     ▼
+Azure Key Vault
+     │
+     │ sync workflow
+     ▼
+Kubernetes TLS Secret
+     │
+     ▼
+tls-dev-ipsfusionhub-honeywell-com
+     │
+     │ referenced by
+     ▼
+platform-ingress-gateway.yaml
+     │
+credentialName
+     ▼
+AKS Managed Istio Ingress Gateway
+     │
+TLS termination
+     ▼
+VirtualService
+     │
+     ├── Argo CD
+     ├── Keycloak
+     ├── Shell
+     ├── Admin
+     ├── Agent
+     └── Dashboard
+```
+
+One certificate at the front door therefore protects the HTTPS connection before traffic splits into all these different application routes.
+
+That's the architectural "click" here. 🔐
+
+## One thing we still need to inspect
+
+We now know the **consumer** of the certificate:
+
+```yaml
+credentialName: tls-dev-ipsfusionhub-honeywell-com
+```
+
+We already know from the KT that Key Vault and the synchronization workflow are involved.
+
+The missing bridge worth examining next is:
+
+```text
+Key Vault certificate
+        ↓
+???
+        ↓
+tls-dev-ipsfusionhub-honeywell-com
+        ↓
+aks-istio-ingress
+```
+
+Specifically, we want the **certificate-sync workflow / SecretProviderClass or equivalent configuration** that creates or updates that TLS Secret.
+
+Once we inspect that, we'll have the certificate lifecycle **end-to-end**, rather than just knowing where the certificate eventually gets used.
+
+### UIER
+
+**Understanding:** `platform-ingress-gateway.yaml` is the HTTPS front door, while `platform-ingress-vs.yaml` is the path router.
+
+**Implementation:** The Gateway uses `credentialName: tls-dev-ipsfusionhub-honeywell-com` for `dev.ipsfusionhub.honeywell.com`, with TLS 1.2 through 1.3.
+
+**Execution:** HTTPS reaches the Istio ingress, TLS terminates there, and the VirtualService routes `/keycloak`, `/shell`, `/admin`, `/agent`, `/dashboard` and API paths to their Kubernetes Services.
+
+**Results:** We now know both **where the SSL certificate is consumed** and **how traffic fans out after TLS termination**. The remaining piece to capture is exactly how the Key Vault certificate becomes the Kubernetes TLS Secret.

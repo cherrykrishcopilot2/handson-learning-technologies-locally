@@ -1,0 +1,34 @@
+# Local credentials and workstation-specific configuration.
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.pfx
+*.p12
+.kube/
+.aws/
+
+# Generated infrastructure state and provider caches.
+**/.terraform/
+**/.terragrunt-cache/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Keep provider lock files tracked for reproducible dependency selection.
+# .terraform.lock.hcl is intentionally not ignored.
+
+# Generated application dependencies and local editor/OS files.
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Supplied Knowledge_base materials and the original ZIP are intentionally tracked.

@@ -1,0 +1,2191 @@
+Terraform setup: Terragrunt file : 
+
+Absolutely, Cherry. This is a major missing infrastructure layer from our earlier KT. These screenshots show the actual Terragrunt configuration used to provision/configure aks-platform-nonprod-westus-002, rather than the GitOps manifests that deploy applications into it.
+
+The cleanest way to understand your platform now is:
+
+Infrastructure IaC
+pss_devops_modernization_iac
+        │
+        │ Terragrunt + Terraform
+        ▼
+Azure
+        │
+        ▼
+AKS Cluster
+aks-platform-nonprod-westus-002
+        │
+        ├── system node pool
+        ├── argocd node pool
+        ├── keycloak node pool
+        └── ipsfusionhub node pool
+        │
+        ▼
+Kubernetes
+        │
+        │ GitOps
+        ▼
+pss_cf_platform_mod_gitops
+        │
+        ▼
+Argo CD
+        │
+        ▼
+Applications
+
+This gives us a very useful distinction:
+
+Terragrunt/Terraform builds the house. Argo CD/GitOps arranges everything living inside the house. 🏗️
+
+What this repository is
+
+Your screenshot shows the private repo:
+
+pss_devops_modernization_iac
+
+with roughly:
+
+pss_devops_modernization_iac/
+│
+├── .github/
+├── ACR-002/
+├── ACR/
+├── AKS-002/
+├── AKS/
+├── Databases-002/
+│   └── PostgresSQL/
+├── Databricks/
+├── KeyVault/
+├── Managed-Identity/
+├── Storageaccount/
+├── scripts/
+│
+├── common.hcl
+├── context.hcl
+├── env.hcl
+├── project.hcl
+└── root.hcl
+
+So this isn't an AKS-only repository. It appears to be the environment-level infrastructure repository containing configuration for several Azure resource types.
+
+For your cluster, we're looking specifically at:
+
+AKS-002/
+└── terragrunt.hcl
+How terragrunt.hcl works here
+
+At the top, you have:
+
+include "root" {
+  path = find_in_parent_folders("root.hcl")
+}
+
+include "common" {
+  path   = find_in_parent_folders("common.hcl")
+  expose = true
+}
+
+This is classic Terragrunt inheritance.
+
+Instead of repeating subscription, region, networking, module repository and other shared information inside every resource folder, the child configuration inherits it.
+
+Think:
+
+root.hcl
+   │
+   ├── global Terraform/Terragrunt behavior
+   │
+   ▼
+common.hcl
+   │
+   ├── common Azure/environment information
+   │
+   ▼
+AKS-002/terragrunt.hcl
+   │
+   └── settings specifically for AKS-002
+
+That is one of the main reasons teams use Terragrunt around Terraform.
+
+Where the actual Terraform code comes from
+
+This line is extremely important:
+
+terraform {
+  source = "${include.common.locals.iac_modules_repo}//Containers/AKS?ref=${include.common.locals.module_ref}"
+}
+
+This tells us something architecturally important.
+
+The actual AKS Terraform module does not appear to live directly inside this AKS-002 folder.
+
+Instead:
+
+AKS-002/terragrunt.hcl
+       │
+       │ supplies configuration
+       ▼
+External/shared IaC modules repository
+       │
+       └── Containers/AKS
+                │
+                ▼
+        Terraform AKS module
+                │
+                ▼
+             Azure
+
+So there are effectively two IaC layers:
+
+Reusable Terraform module
+"What does an AKS cluster look like?"
+
+             +
+
+Terragrunt configuration
+"What should THIS AKS cluster look like?"
+
+             ↓
+
+aks-platform-nonprod-westus-002
+
+That's an excellent pattern to recognize during KT.
+
+Cluster identity
+
+Your Terragrunt configuration shows:
+
+resource_prefix = "aks-platform"
+env             = "nonprod"
+instance        = "002"
+
+Which contributes to the resulting resource naming:
+
+aks-platform-nonprod-westus-002
+
+It also shows:
+
+aks_version = "1.34.4"
+sku_tier    = "Free"
+identity_type = "UserAssigned"
+
+and a user-assigned managed identity:
+
+pss-cf-platform-nonprod-westus-002
+
+with its identity resource group shown as:
+
+rg-ips-platform-nonprod-westus-001
+
+So your AKS cluster isn't relying solely on a system-assigned identity. The IaC explicitly configures a user-assigned managed identity.
+
+Private AKS configuration
+
+The screenshots show:
+
+private_cluster_enabled             = true
+private_dns_zone_id                 = "None"
+private_cluster_public_fqdn_enabled = true
+
+The most important one conceptually is:
+
+private_cluster_enabled = true
+
+So this is designed as a private AKS cluster.
+
+That fits nicely with what we already learned from the GitOps README, where the application entry point is an internal Istio ingress, not a public application load balancer.
+
+Don't mix up these two concepts though:
+
+AKS API exposure
+        │
+        └── private_cluster_enabled
+
+Application exposure
+        │
+        └── Istio internal ingress
+
+They're related to security architecture, but they solve different problems.
+
+Networking
+
+The configuration shows:
+
+network_profile = {
+    network_plugin    = "azure"
+    service_cidr      = "10.0.0.0/16"
+    dns_service_ip    = "10.0.0.10"
+    load_balancer_sku = "standard"
+    outbound_type     = "userDefinedRouting"
+    network_policy    = "azure"
+}
+
+This is a very valuable block.
+
+Your AKS networking is therefore configured around:
+
+Azure network plugin
+        +
+Azure Network Policy
+        +
+Standard Load Balancer
+        +
+User Defined Routing
+
+userDefinedRouting is particularly interesting because it means AKS isn't simply choosing its normal managed outbound path. The surrounding Azure networking/route tables are expected to control outbound routing.
+
+The node subnet itself is inherited:
+
+vnet_name             = include.common.locals.vnet_name
+subnet_name           = include.common.locals.svc_subnet_name
+subnet_resource_group = include.common.locals.vnet_resource_group_name
+
+So again:
+
+common.hcl
+    │
+    └── VNet/subnet details
+             │
+             ▼
+AKS-002/terragrunt.hcl
+             │
+             ▼
+AKS nodes attached to existing network
+The four node pools are confirmed in IaC
+
+This is one of the strongest connections between the screenshots and your Azure Portal KT.
+
+Your Terragrunt configuration contains:
+
+default_node_pool
+        │
+        └── system
+
+additional_node_pools
+        │
+        ├── argocd
+        ├── keycloak
+        └── ipsfusionhub
+
+Which produces:
+
+aks-platform-nonprod-westus-002
+│
+├── system
+├── argocd
+├── keycloak
+└── ipsfusionhub
+
+That matches the four node pools we identified from the actual cluster material.
+
+system pool
+
+The screenshot shows approximately:
+
+default_node_pool = {
+    name                = "system"
+    node_count          = 1
+    min_count           = 1
+    max_count           = 1
+    vm_size             = "Standard_D4s_v3"
+    enable_auto_scaling = false
+    os_disk_size_gb     = 128
+    os_disk_type        = "Managed"
+    os_sku              = "Ubuntu"
+    scale_down_mode     = "Delete"
+    orchestrator_version = "1.34.4"
+}
+
+So:
+
+system
+│
+├── 1 node
+├── Standard_D4s_v3
+├── Ubuntu
+├── 128 GB OS disk
+└── autoscaling OFF
+
+This is the cluster's default/system pool.
+
+argocd pool
+
+From the screenshots:
+
+"argocd" = {
+    name                 = "argocd"
+    vm_size              = "Standard_D4s_v3"
+    node_count           = 1
+    auto_scaling_enabled = true
+    min_count            = 1
+    max_count            = 2
+    mode                 = "User"
+
+    node_taints = [
+        "dedicated=argocd:NoSchedule"
+    ]
+
+    max_pods = 30
+}
+
+Now we can confirm something we previously couldn't.
+
+argocd pool
+│
+├── User pool
+├── Standard_D4s_v3
+├── current/configured node count: 1
+├── autoscaling: ON
+├── min: 1
+├── max: 2
+└── taint:
+    dedicated=argocd:NoSchedule
+
+So this is genuinely a dedicated Argo CD workload pool.
+
+keycloak pool
+
+The screenshot shows:
+
+"keycloak" = {
+    name                 = "keycloak"
+    vm_size              = "Standard_D4s_v3"
+    node_count           = 1
+    auto_scaling_enabled = false
+    min_count            = 1
+    max_count            = 1
+    mode                 = "User"
+
+    node_taints = [
+        "dedicated=keycloak:NoSchedule"
+    ]
+
+    max_pods = 20
+}
+
+So:
+
+keycloak
+│
+├── 1 node
+├── autoscaling OFF
+├── Standard_D4s_v3
+├── max pods: 20
+└── dedicated=keycloak:NoSchedule
+
+And this directly connects to the Kubernetes Keycloak manifest we already studied:
+
+nodeSelector:
+  agentpool: keycloak
+
+plus its toleration.
+
+Therefore the whole scheduling relationship is now visible:
+
+TERRAGRUNT
+node pool = keycloak
+taint = dedicated=keycloak:NoSchedule
+        │
+        ▼
+AZURE AKS
+keycloak node
+        │
+        ▼
+KUBERNETES
+Keycloak Pod
+        │
+        ├── nodeSelector: agentpool=keycloak
+        └── toleration: dedicated=keycloak
+
+That is IaC and application configuration shaking hands. 🤝
+
+ipsfusionhub pool
+
+This one shows:
+
+"ipsfusionhub" = {
+    name                 = "ipsfusionhub"
+    vm_size              = "Standard_D4s_v3"
+    node_count           = 1
+    auto_scaling_enabled = true
+    min_count            = 1
+    max_count            = 3
+    mode                 = "User"
+
+    node_taints = []
+
+    max_pods = 15
+}
+
+So:
+
+ipsfusionhub
+│
+├── Standard_D4s_v3
+├── autoscaling ON
+├── min nodes: 1
+├── max nodes: 3
+├── max pods/node: 15
+└── no custom taints
+
+And Kubernetes application manifests use:
+
+nodeSelector:
+  agentpool: ipsfusionhub
+
+So your FusionHub applications are steered toward this pool.
+
+Node labels are also IaC
+
+Another screenshot shows:
+
+node_labels = {
+    system = {
+        environment = "nonprod"
+        team        = "devops"
+    }
+
+    argocd = {
+        environment = "nonprod"
+        team        = "devops"
+    }
+
+    keycloak = {
+        environment = "nonprod"
+        team        = "devops"
+    }
+
+    ipsfusionhub = {
+        environment = "nonprod"
+        team        = "devops"
+    }
+}
+
+That explains the labels you saw in Azure.
+
+They're not someone manually clicking around in Portal.
+
+They're declared in IaC:
+
+Git
+ ↓
+Terragrunt
+ ↓
+Terraform module
+ ↓
+Azure AKS
+ ↓
+Node pools
+ ↓
+Node labels
+
+That's exactly what you want from infrastructure-as-code.
+
+Istio is configured at the infrastructure layer too
+
+Near the bottom:
+
+service_mesh_profile = {
+    mode                             = "Istio"
+    istio_revisions                  = ["asm-1-29"]
+    external_ingress_gateway_enabled = false
+    internal_ingress_gateway_enabled = true
+}
+
+This is a huge architectural connection.
+
+Terragrunt tells AKS:
+
+Enable Istio service mesh
+             │
+             ├── External ingress: NO
+             │
+             └── Internal ingress: YES
+
+Then your GitOps repository creates the application-facing Istio configuration:
+
+Terraform/Terragrunt
+       ↓
+Enable AKS Istio
+       ↓
+Internal Istio ingress exists
+       ↓
+
+GitOps
+       ↓
+Gateway
+       ↓
+VirtualService
+       ↓
+Application routing
+
+And your existing cluster documentation confirms that this shared internal Istio gateway terminates TLS and routes the platform applications.
+
+This separation is worth memorizing:
+
+IaC
+"Give me Istio"
+
+GitOps
+"Configure how Istio should route my applications"
+Security and cluster features
+
+The bottom of the file also shows:
+
+role_based_access_control_enabled = true
+
+azure_ad_rbac = {
+    tenant_id          = "..."
+    azure_rbac_enabled = true
+}
+
+azure_policy_enabled = true
+local_account_disabled = true
+enable_linux_profile = true
+enable_windows_profile = false
+run_command_enabled = true
+image_cleaner_enabled = false
+workload_identity_enabled = false
+
+There is also:
+
+key_vault_secrets_provider_config = {
+    secret_rotation_enabled  = true
+    secret_rotation_interval = "2m"
+}
+
+That last block is especially interesting for your certificate/Key Vault learning.
+
+It tells us that the AKS Key Vault secrets provider capability is configured with secret rotation enabled at a 2-minute interval.
+
+But be careful here, Cherry:
+
+that does not automatically prove that your ingress TLS certificate uses this mechanism.
+
+Your GitOps README specifically documents the TLS certificate as being synchronized using the separate shared workflow:
+
+Sync Key Vault Secrets To Kubernetes
+
+which creates/updates:
+
+tls-dev-ipsfusionhub-honeywell-com
+
+in:
+
+aks-istio-ingress
+
+So currently we should model them as two potentially separate secret-management mechanisms until we inspect the Terraform module and workflow implementation.
+
+🧠 Your architecture has now become much clearer
+
+You actually have two major repositories controlling two different layers:
+
+┌──────────────────────────────────────────┐
+│       INFRASTRUCTURE REPOSITORY          │
+│                                          │
+│ pss_devops_modernization_iac             │
+│                                          │
+│ Terragrunt                               │
+│      ↓                                   │
+│ Terraform modules                        │
+│      ↓                                   │
+│ Azure                                    │
+│      ↓                                   │
+│ AKS                                      │
+│      ↓                                   │
+│ Node pools / networking / Istio / RBAC   │
+└────────────────────┬─────────────────────┘
+                     │
+                     ▼
+             AKS infrastructure
+                     │
+                     ▼
+┌──────────────────────────────────────────┐
+│             GITOPS REPOSITORY            │
+│                                          │
+│ pss_cf_platform_mod_gitops               │
+│                                          │
+│ Kustomize                                │
+│      ↓                                   │
+│ Argo CD                                  │
+│      ↓                                   │
+│ Kubernetes resources                     │
+│      ↓                                   │
+│ Deployments / StatefulSets / Services    │
+│ Gateway / VirtualService / ConfigMaps    │
+└──────────────────────────────────────────┘
+
+The existing system map already captures the GitOps/application half.
+
+Now you've found the IaC half underneath it.
+
+Your full mental model
+                  GITHUB
+                     │
+        ┌────────────┴─────────────┐
+        │                          │
+        ▼                          ▼
+Infrastructure Repo           GitOps Repo
+pss_devops_...                pss_cf_platform_...
+        │                          │
+   Terragrunt                   Kustomize
+        │                          │
+   Terraform                     Argo CD
+        │                          │
+        ▼                          │
+      Azure                       │
+        │                          │
+        ▼                          │
+      AKS ◄────────────────────────┘
+        │
+        ├── system
+        ├── argocd
+        ├── keycloak
+        └── ipsfusionhub
+               │
+               ▼
+             Pods
+               │
+               ▼
+           Applications
+
+And finally:
+
+User
+ ↓
+Internal DNS
+ ↓
+dev.ipsfusionhub.honeywell.com
+ ↓
+Internal Istio Gateway
+ ↓
+TLS termination
+ ↓
+VirtualService
+ ↓
+Kubernetes Service
+ ↓
+Pod
+ ↓
+Node
+ ↓
+Node Pool
+ ↓
+AKS
+
+That's a surprisingly complete platform map now, Cherry. The Terraform/Terragrunt screenshots have filled in the basement underneath everything we learned from the Kubernetes KT.
+
+UIER
+
+Understanding: terragrunt.hcl describes what this specific AKS-002 environment should look like, while the reusable Terraform AKS module contains the actual infrastructure implementation.
+
+Implementation: It configures the private AKS cluster, Azure networking, user-assigned identity, system pool, dedicated Argo CD and Keycloak pools, FusionHub pool, Istio, RBAC, Azure Policy and Key Vault secrets provider.
+
+Execution: Terragrunt resolves inherited configuration, downloads/references the reusable Terraform module and Terraform reconciles those desired settings with Azure.
+
+Results: Azure gets aks-platform-nonprod-westus-002 with the four pools system, argocd, keycloak, and ipsfusionhub. After that, Argo CD takes over the Kubernetes/application layer and deploys the platform workloads into the infrastructure Terragrunt created.
+
+Common.hcl
+DB: 
+Kv: 
+Managed identity 
+Storage account
+
+Got it, Cherry. This is the Storageaccount/terragrunt.hcl, and it adds another clean piece to the IaC map.
+
+At a high level:
+
+pss_devops_modernization_iac/
+└── Storageaccount/
+    └── terragrunt.hcl
+          │
+          ▼
+Reusable Terraform module
+Storage/Storage_account
+          │
+          ▼
+Azure Storage Account
+
+The pattern is now very consistent across this repo.
+
+1. Same Terragrunt inheritance model
+
+At the top:
+
+include "root" {
+  path = find_in_parent_folders("root.hcl")
+}
+
+include "common" {
+  path   = find_in_parent_folders("common.hcl")
+  expose = true
+}
+
+So the Storage Account receives shared configuration from:
+
+context.hcl
+env.hcl
+project.hcl
+    │
+    ▼
+common.hcl
+    │
+    ▼
+Storageaccount/terragrunt.hcl
+
+Then the actual Terraform implementation comes from:
+
+terraform {
+  source = "${include.common.locals.iac_modules_repo}//Storage/Storage_account?ref=${include.common.locals.module_ref}"
+}
+
+So once again:
+
+Terragrunt repo
+"What storage account do I want?"
+
+Terraform module
+"How do I create/configure that storage account?"
+2. Azure placement
+
+The first inputs are inherited:
+
+subscription_id     = include.common.locals.subscription_id
+resource_group_name = include.common.locals.resource_group_name
+location            = include.common.locals.location
+
+So unlike some of the previous resource files where the resource group was explicitly typed, this one is directly consuming the shared environment values from common.hcl.
+
+And:
+
+tags = {}
+
+means this file itself isn't adding extra per-resource tags beyond whatever inheritance/module behavior supplies.
+
+3. Storage account being created
+
+The screenshot shows:
+
+storage_account_name = "dbxplatformdevwestus001"
+account_kind         = "StorageV2"
+account_tier         = "Standard"
+replication_type     = "LRS"
+access_tier          = "Cool"
+
+So the active configuration is:
+
+Storage Account
+dbxplatformdevwestus001
+│
+├── Kind: StorageV2
+├── Tier: Standard
+├── Replication: LRS
+└── Access tier: Cool
+StorageV2
+
+This is the general-purpose v2 Azure Storage account type.
+
+It can support several storage services, depending on configuration:
+
+Storage Account
+│
+├── Blob
+├── ADLS Gen2
+├── File
+├── Queue
+└── Table
+
+The actual child resources created in this file are a different question, which we'll get to below.
+
+4. LRS replication
+
+You have:
+
+replication_type = "LRS"
+
+Meaning:
+
+LRS
+=
+Locally Redundant Storage
+
+Conceptually Azure keeps multiple copies within the same regional datacenter/storage stamp rather than using geo-replication.
+
+So the configuration is favoring:
+
+local redundancy
+
+rather than:
+
+GRS
+ZRS
+GZRS
+
+The screenshot itself gives the supported choices in the comment:
+
+LRS | GRS | RAGRS | ZRS | GZRS | RAGZRS
+
+but only:
+
+LRS
+
+is active.
+
+5. Default access tier is Cool
+
+The file says:
+
+access_tier = "Cool"
+
+That is the default blob access tier being configured.
+
+The rough idea is:
+
+Hot
+→ data accessed frequently
+
+Cool
+→ data expected to be accessed less frequently
+
+Cold
+→ even less frequent access
+
+So this storage account is being configured with:
+
+Cool
+
+as its default tier.
+
+That tells us something about the intended storage pattern, but not necessarily the exact application using it.
+
+The name:
+
+dbxplatformdevwestus001
+
+looks suggestive of Databricks, but I would mark that as a naming clue only, not a confirmed dependency until we inspect the Databricks Terragrunt file.
+
+6. TLS security
+
+This line is important:
+
+min_tls_version = "TLS1_2"
+
+Meaning clients connecting to the Storage service must use at least:
+
+TLS 1.2
+
+Conceptually:
+
+Client
+  │
+  │ TLS >= 1.2
+  ▼
+Azure Storage
+
+Older TLS protocols should not satisfy that configured minimum.
+
+7. Shared access keys are enabled
+
+The screenshot shows:
+
+shared_access_key_enabled = true
+
+So storage account key-based authentication remains enabled.
+
+That means this account can support authentication using account keys/SAS patterns where applicable.
+
+Keep this concept separate from Managed Identity:
+
+Shared Access Key
+     =
+storage credential
+
+Managed Identity
+     =
+Azure identity + RBAC
+
+The screenshot doesn't establish which authentication mechanism the actual consuming application uses.
+
+8. Infrastructure encryption
+
+You have:
+
+infrastructure_encryption_enabled = false
+
+This does not mean:
+
+"The Storage Account isn't encrypted."
+
+Azure Storage still has its normal encryption-at-rest behavior.
+
+This setting relates to the additional infrastructure-level encryption option, sometimes thought of as an extra encryption layer.
+
+So the correct mental model is:
+
+Normal Azure Storage encryption
+        ✓
+
+Additional infrastructure encryption
+        ✕ configured false here
+
+The comment also notes that changing this setting may force replacement through the module/resource behavior, which explains why teams are cautious with it.
+
+9. Managed identity fields are empty
+
+The file contains:
+
+mi_identity       = ""
+mi_identity_group = ""
+
+with comments essentially indicating they're required only when using the module's managed-identity capability.
+
+So this particular configuration is not supplying a managed identity through these two inputs.
+
+Don't connect this directly to:
+
+pss-cf-platform-nonprod-westus-002
+
+from the Managed Identity file.
+
+At least from this screenshot, there is no evidence that this Storage Account is attaching that identity using these parameters.
+
+10. Public network access is disabled
+
+This is the big network setting:
+
+public_network_access_enabled = false
+
+So:
+
+Internet/public Storage endpoint access
+             ✕
+
+The file describes the networking as:
+
+private by default
+
+and passes:
+
+vnet_name =
+  include.common.locals.vnet_name
+
+vnet_resource_group_name =
+  include.common.locals.vnet_resource_group_name
+
+subnet_name =
+  include.common.locals.svc_subnet_name
+
+So the network configuration comes from the same shared network settings we've seen before.
+
+Conceptually:
+
+env.hcl
+  │
+  ▼
+common.hcl
+  │
+  ├── VNet
+  ├── VNet RG
+  └── service subnet
+          │
+          ▼
+Storageaccount/terragrunt.hcl
+11. Hierarchical namespace is enabled
+
+This is probably the most architecturally interesting line:
+
+enable_hns = true
+
+HNS means:
+
+Hierarchical Namespace
+
+And enabling it turns the Storage Account into the architecture used for:
+
+Azure Data Lake Storage Gen2
+
+rather than treating blobs only as a flat namespace.
+
+Without HNS, think:
+
+container
+├── object1
+├── object2
+└── object3
+
+With HNS, you get directory semantics more like:
+
+filesystem
+│
+├── raw/
+│   ├── 2026/
+│   └── files...
+│
+├── processed/
+│
+└── curated/
+
+That is particularly useful for analytics/data workloads.
+
+Again, this makes the storage-account name's dbx prefix interesting, but we'll wait for the Databricks file before declaring the relationship.
+
+12. No containers are being created here
+
+The active setting is:
+
+containers = {}
+
+There is only a commented example.
+
+So this Terragrunt configuration says:
+
+Create/configure the Storage Account, but don't create blob containers from this block.
+
+Same pattern for:
+
+file_shares = {}
+queues      = {}
+tables      = {}
+
+Therefore:
+
+Storage Account
+     │
+     ├── Containers    → none requested here
+     ├── File Shares   → none requested here
+     ├── Queues        → none requested here
+     └── Tables        → none requested here
+
+That's a useful distinction.
+
+The Storage Account infrastructure exists, but this specific file isn't populating its data-plane child resources.
+
+13. Private endpoint block is also empty
+
+You have:
+
+private_endpoints = {}
+
+and beneath it there is only a commented example showing something like:
+
+# private_endpoints = {
+#   blob = {
+#     name                = "pe-blob"
+#     subresource_names   = ["blob"]
+#     subnet_name         = include.common.locals.pve_subnet_name
+#     vnet_name           = include.common.locals.vnet_name
+#     vnet_resource_group_name =
+#       include.common.locals.vnet_resource_group_name
+#   }
+# }
+
+So the module clearly supports creating private endpoints for:
+
+blob
+file
+dfs
+queue
+table
+web
+
+but none are requested in the active configuration shown.
+
+That's something I'd flag in the knowledge graph as:
+
+Public network access = false
+Private endpoints block = empty
+
+The screenshot alone does not tell us exactly how the live workload reaches this account. There may be module behavior, another network mechanism, or another resource/configuration involved.
+
+So we should inspect either:
+
+Storage Terraform module
+
+or the live Azure networking configuration before concluding the exact access path.
+
+14. Important ADLS nuance
+
+Because:
+
+enable_hns = true
+
+if this account is being used as ADLS Gen2, networking often involves the relevant Storage endpoints, especially:
+
+blob
+dfs
+
+The module's commented private-endpoint example explicitly mentions support for:
+
+web/file/dfs/queue/table
+
+but no endpoint is actively configured here.
+
+So this is a good future question:
+
+How is dbxplatformdevwestus001 privately accessed, especially its Blob/DFS endpoints?
+
+That would be very relevant if the Databricks configuration consumes it.
+
+15. Optional settings are commented, not active
+
+The bottom section shows examples/defaults such as:
+
+# allow_nested_items_to_be_public = false
+# blob_delete_retention_days = 7
+# blob_versioning_enabled = false
+# container_delete_retention_days = 7
+# default_network_rule = "Deny"
+# enable_hns = false
+# enable_large_file_share = false
+# enable_private_endpoint = false
+# enable_sftp = false
+# enable_static_website = false
+
+Important, Cherry:
+
+These are comments.
+
+They are not necessarily the live values.
+
+We only know the active explicit configuration above, for example:
+
+enable_hns = true
+
+even though the commented module-default documentation later says:
+
+# enable_hns = false
+
+There is no contradiction.
+
+It simply means:
+
+Module default = false
+
+This deployment overrides it = true
+Updated infrastructure graph
+
+We can now add Storage cleanly:
+
+pss_devops_modernization_iac
+│
+├── Managed-Identity
+│     └── User Assigned Managed Identity
+│
+├── AKS-002
+│     └── AKS Cluster
+│         ├── system
+│         ├── argocd
+│         ├── keycloak
+│         └── ipsfusionhub
+│
+├── Databases-002/PostgresSQL
+│     └── PostgreSQL Flexible Server
+│           └── keycloak database
+│
+├── KeyVault
+│     └── Azure Key Vault
+│           ├── private networking
+│           └── Azure RBAC
+│
+└── Storageaccount
+      └── dbxplatformdevwestus001
+            │
+            ├── StorageV2
+            ├── Standard
+            ├── LRS
+            ├── Cool tier
+            ├── TLS >= 1.2
+            ├── public access disabled
+            └── HNS enabled
+                  │
+                  ▼
+               ADLS Gen2
+
+The tantalizing little thread now is:
+
+dbxplatformdevwestus001
+            │
+            │ likely naming relationship?
+            ▼
+        Databricks
+
+But I'm deliberately leaving a question mark there until you show me Databricks/terragrunt.hcl. That file should tell us whether these two pieces are actually married or merely have suspiciously matching surnames. 🔍
+
+UIER
+
+Understanding: This file provisions a private StorageV2 account with hierarchical namespace enabled, making it suitable for ADLS Gen2-style storage.
+
+Implementation: It uses the shared Storage/Storage_account module, Standard/LRS storage, Cool tier, TLS 1.2 minimum, public network disabled, shared keys enabled, and enable_hns = true.
+
+Execution: Terragrunt inherits Azure placement/network values from common.hcl and feeds them into the reusable Terraform module.
+
+Results: dbxplatformdevwestus001 is configured as the storage account itself, while this file currently defines no containers, file shares, queues, tables, or active private-endpoint entries. The Databricks file should tell us what role this account actually plays.
+
+Databricks: 
+AKS
+Acr and acr2
+
+Yes, Cherry. Now we have both ACR configurations, and they line up neatly with the two AKS configurations we've been separating. This gives us a much cleaner picture of the container-image layer. 🧩
+
+ACR and ACR-002 at a glance
+
+Both folders use the same reusable Terraform module:
+
+pss_devops_modernization_iac
+│
+├── ACR/
+│   └── terragrunt.hcl
+│
+└── ACR-002/
+    └── terragrunt.hcl
+          │
+          ▼
+IaC Modules Repository
+└── Containers/ACR
+          │
+          ▼
+Azure Container Registry
+
+Both also inherit:
+
+include "root" {
+  path = find_in_parent_folders("root.hcl")
+}
+
+include "common" {
+  path   = find_in_parent_folders("common.hcl")
+  expose = true
+}
+
+So the overall mechanics are the same. The important differences are which registry, which resource group and which network configuration.
+
+1. ACR/
+
+This file explicitly creates/configures:
+
+acrplatformnonprodwestus001
+
+Its active configuration is approximately:
+
+env = "nonprod"
+
+acr_name = "acrplatformnonprodwestus001"
+acr_sku  = "Premium"
+
+admin_enabled = true
+
+public_network_access_enabled = false
+
+pve_vnet_name = "VNET-SHARED-QA-WESTUS-002"
+
+pve_vnet_resource_group_name =
+  "VNET-SHARED-QA-WESTUS-002"
+
+pve_subnet_name =
+  "argocd-nodepool"
+
+Its Azure placement is:
+
+Resource Group:
+rg-shared-pss-mod-devops
+
+Location:
+inherited from common.hcl
+
+So conceptually:
+
+ACR/
+ │
+ ▼
+acrplatformnonprodwestus001
+ │
+ ├── Premium SKU
+ ├── Public network access disabled
+ ├── Admin user enabled
+ └── Private-network inputs
+       │
+       ▼
+ VNET-SHARED-QA-WESTUS-002
+
+Notice that this network family matches what we saw in the original AKS/ configuration:
+
+AKS/
+ └── VNET-SHARED-QA-WESTUS-002
+
+ACR/
+ └── VNET-SHARED-QA-WESTUS-002
+
+So ACR/ is strongly aligned with the AKS/ environment. We have not yet seen an explicit AKS → ACR reference in these two Terragrunt files, so I'll keep that as a strongly supported relationship rather than pretend the dependency is explicitly encoded here.
+
+2. ACR-002/
+
+The second registry is:
+
+acrplatformnonprodwestus002
+
+Its active configuration shows:
+
+env = "nonprod"
+
+acr_name = "acrplatformnonprodwestus002"
+acr_sku  = "Premium"
+
+admin_enabled = true
+
+public_network_access_enabled = false
+
+But unlike ACR/, its private networking values are centralized through common.hcl:
+
+pve_vnet_name =
+  include.common.locals.vnet_name
+
+pve_vnet_resource_group_name =
+  include.common.locals.vnet_resource_group_name
+
+pve_subnet_name =
+  include.common.locals.pve_subnet_name
+
+That's an important modernization difference.
+
+Instead of:
+
+Terragrunt file
+   ↓
+hard-coded network names
+
+you now have:
+
+env.hcl
+   ↓
+common.hcl
+   ↓
+ACR-002/terragrunt.hcl
+
+which makes the environment configuration easier to reuse and change centrally.
+
+3. ACR-002 is the registry we've already seen with AKS-002
+
+This one is much stronger than inference.
+
+Earlier, the cluster material for:
+
+aks-platform-nonprod-westus-002
+
+showed the associated registry:
+
+acrplatformnonprodwestus002
+
+So we can connect:
+
+ACR-002/
+      │
+      ▼
+acrplatformnonprodwestus002
+      │
+      ▼
+aks-platform-nonprod-westus-002
+      │
+      ▼
+Kubernetes
+
+And that cluster is the one hosting the IPS FusionHub platform configuration we have been studying.
+
+That gives us a concrete image-delivery chain:
+
+Developer
+   │
+   ▼
+GitHub source repository
+   │
+   ▼
+CI / Docker build
+   │
+   ▼
+acrplatformnonprodwestus002
+   │
+   │ container image
+   ▼
+AKS-002
+aks-platform-nonprod-westus-002
+   │
+   ▼
+Pod
+
+This connects directly to your original IPS Fusion KT, where developers build Docker images, push them to ACR, and the deployment configuration later changes the image tag used by Kubernetes.
+
+4. Why ACR names don't follow the normal hyphenated naming format
+
+There's a very useful comment in both files:
+
+ACR does not use the shared naming module
+(acr_name is set directly)
+
+That's why you see:
+
+acrplatformnonprodwestus001
+
+instead of something like:
+
+acr-platform-nonprod-westus-001
+
+Azure Container Registry names need to follow ACR naming requirements, so the registry name is supplied directly rather than being assembled through the repo's normal naming convention.
+
+The result is still easy to decode:
+
+acr | platform | nonprod | westus | 001
+
+and:
+
+acr | platform | nonprod | westus | 002
+5. Both registries are Premium
+
+Both specify:
+
+acr_sku = "Premium"
+
+The source comment identifies the available module choices as:
+
+Basic
+Standard
+Premium
+
+and these deployments explicitly select Premium.
+
+This fits the private-network-oriented architecture being configured in these files.
+
+6. Both disable public network access
+
+Both contain:
+
+public_network_access_enabled = false
+
+This is an important architectural control.
+
+The intended model is not:
+
+AKS
+ │
+ ▼
+Public Internet
+ │
+ ▼
+ACR
+
+Instead the design is centered around Azure private networking:
+
+AKS / Azure network
+       │
+       ▼
+Private connectivity
+       │
+       ▼
+ACR
+
+The Terragrunt files pass the VNet/subnet information required by the shared module for its private-endpoint networking behavior.
+
+To know the exact Private Endpoint and Private DNS resources created, we'd need to inspect Containers/ACR itself.
+
+7. Both have admin_enabled = true
+
+Both registries explicitly configure:
+
+admin_enabled = true
+
+This is worth remembering because the ACR admin account is a separate authentication mechanism from Azure managed identities/RBAC.
+
+Conceptually:
+
+ACR authentication
+│
+├── Azure identity / RBAC
+│
+└── ACR admin credentials
+        ↑
+     enabled here
+
+The Terragrunt files tell us the admin capability is enabled. They do not tell us whether your pipelines or AKS actually use those credentials.
+
+So we shouldn't conclude:
+
+"AKS authenticates using the admin account."
+
+We still need to find the actual ACR authorization/role-assignment path.
+
+8. Interesting tag difference
+
+ACR/ shows:
+
+tags = {
+  branch = get_env(
+    "BRANCH_NAME",
+    get_env("GITHUB_REF_NAME", "dev")
+  )
+}
+
+Whereas ACR-002/ shows:
+
+tags = {}
+
+So the older/other ACR configuration is adding a branch-derived tag locally, while ACR-002 does not add that same resource-specific tag.
+
+Both still have:
+
+env = "nonprod"
+
+to keep environment tagging aligned with the platform.
+
+9. Side-by-side comparison
+Setting	ACR/	ACR-002/
+Registry	acrplatformnonprodwestus001	acrplatformnonprodwestus002
+Terraform module	Containers/ACR	Containers/ACR
+Environment	nonprod	nonprod
+SKU	Premium	Premium
+Admin enabled	Yes	Yes
+Public network	Disabled	Disabled
+Resource Group	rg-shared-pss-mod-devops	inherited from common.hcl
+VNet	VNET-SHARED-QA-WESTUS-002	inherited from common.hcl
+PE subnet	hard-coded argocd-nodepool	common.locals.pve_subnet_name
+Extra branch tag	Yes	No local branch tag shown
+AKS relationship	Strongly aligns with AKS/	Confirmed registry seen for AKS-002
+
+So the pairs currently look like:
+
+OLDER / FIRST PLATFORM SET
+──────────────────────────
+AKS/
+  ↕
+ACR/
+acrplatformnonprodwestus001
+
+network:
+VNET-SHARED-QA-WESTUS-002
+
+and:
+
+002 PLATFORM SET
+────────────────
+AKS-002/
+  ↕
+ACR-002/
+acrplatformnonprodwestus002
+
+cluster:
+aks-platform-nonprod-westus-002
+
+The second pair is the one we've directly tied to the current IPS FusionHub cluster material.
+
+10. How ACR fits into your whole platform
+
+Now the infrastructure and application worlds join very cleanly:
+
+                       SOURCE CODE
+                            │
+                            ▼
+                         GitHub
+                            │
+                       CI / Build
+                            │
+                            ▼
+                      Docker Image
+                            │
+                            ▼
+                 ┌──────────────────────┐
+                 │ Azure Container      │
+                 │ Registry             │
+                 │                      │
+                 │ acrplatform...002    │
+                 └──────────┬───────────┘
+                            │
+                       image pull
+                            │
+                            ▼
+                 ┌──────────────────────┐
+                 │ AKS                  │
+                 │ aks-platform-...002  │
+                 └──────────┬───────────┘
+                            │
+                            ▼
+                         Pod
+                            │
+                            ▼
+                       Container
+
+Then your GitOps layer controls which image version gets deployed:
+
+ACR
+│
+├── shell-api:a81c72f
+├── shell-api:c294be1
+└── shell-api:f71ac22
+              ▲
+              │
+     deployment repo chooses tag
+              │
+              ▼
+           Argo CD
+              │
+              ▼
+             AKS
+
+That's the missing bridge between the IaC repo and the deployment KT.
+
+Think of ACR as the warehouse. Terraform builds and locks down the warehouse, CI delivers boxes into it, and Argo CD tells Kubernetes exactly which box to unpack. 📦
+
+Updated IaC map
+
+We have now accounted for almost every top-level infrastructure folder you showed:
+
+pss_devops_modernization_iac
+│
+├── ACR
+│   └── acrplatformnonprodwestus001
+│
+├── ACR-002
+│   └── acrplatformnonprodwestus002
+│
+├── AKS
+│   └── system / argocd / keycloak / reactpool
+│
+├── AKS-002
+│   └── system / argocd / keycloak / ipsfusionhub
+│
+├── Databases-002/PostgresSQL
+│   └── PostgreSQL
+│       └── keycloak DB
+│
+├── Databricks
+│   └── Azure Databricks
+│
+├── KeyVault
+│   └── Azure Key Vault
+│
+├── Managed-Identity
+│   └── User Assigned Managed Identity
+│
+└── Storageaccount
+    └── StorageV2 / HNS
+UIER
+
+Understanding: ACR/ and ACR-002/ create two distinct private Premium Azure Container Registries using the same reusable Terraform module.
+
+Implementation: Both disable public network access, enable the ACR admin account and pass private-network information. ACR-002 is more centralized because its VNet/resource-group/subnet values come directly from common.hcl.
+
+Execution: CI builds application images and pushes them into ACR; deployment Git chooses an image tag; Argo CD reconciles that version into AKS.
+
+Results: acrplatformnonprodwestus002 is directly associated with aks-platform-nonprod-westus-002. acrplatformnonprodwestus001 strongly aligns with the separate AKS/ configuration through its shared resource/network context.
+
+Cherry, these four files are the control plane of the Terragrunt repository. With context.hcl, env.hcl, project.hcl, common.hcl, and root.hcl together, we can now explain how essentially every child terragrunt.hcl receives its environment, Azure placement, module version, provider, and Terraform state configuration.
+
+The complete hierarchy is now:
+
+                         GitHub / CI
+                             │
+                    BRANCH_NAME / repo
+                             │
+                             ▼
+                       context.hcl
+                 "Which environment am I?"
+                             │
+              ┌──────────────┴──────────────┐
+              ▼                             ▼
+           env.hcl                      project.hcl
+   "Where do I deploy?"           "What project/modules?"
+              │                             │
+              └──────────────┬──────────────┘
+                             ▼
+                         common.hcl
+                 "Combine shared values"
+                             │
+                             ▼
+                          root.hcl
+              "Backend + Terraform provider"
+                             │
+                             ▼
+                Resource terragrunt.hcl
+        AKS / ACR / KeyVault / DB / Storage...
+                             │
+                             ▼
+                   Shared Terraform Module
+                             │
+                             ▼
+                            Azure
+context.hcl: branch decides the environment
+
+This file is tiny, but extremely important.
+
+It determines the current CI branch:
+
+branch_name = lower(
+  get_env(
+    "BRANCH_NAME",
+    get_env("GITHUB_REF_NAME", "")
+  )
+)
+
+So Terragrunt first checks:
+
+BRANCH_NAME
+
+and if that doesn't exist, it checks:
+
+GITHUB_REF_NAME
+
+Then it maps branch names to environments:
+
+env_aliases = {
+  dev     = "dev"
+  qa      = "qa"
+  stage   = "stage"
+  staging = "staging"
+  prod    = "prod"
+}
+
+Then:
+
+environment = local.env_aliases[local.branch_name]
+
+So this repository is effectively doing:
+
+GitHub branch
+     │
+     ├── dev      → dev
+     ├── qa       → qa
+     ├── stage    → stage
+     ├── staging  → staging
+     └── prod     → prod
+
+That's how the CI branch becomes an infrastructure environment.
+
+It also calculates:
+
+repo_name = basename(get_env("GITHUB_REPOSITORY"))
+
+For this repository that would resolve conceptually to:
+
+pss_devops_modernization_iac
+
+The important reason is revealed by root.hcl: the repo name becomes part of the Terraform state path.
+
+One thing worth checking later: the screenshot of env.hcl visibly contains dev, staging, and prod, while context.hcl also allows qa and stage. If those keys genuinely don't exist elsewhere in env.hcl, those branches won't have normal environment configuration. I would verify the source before changing anything.
+
+env.hcl: where each environment lives
+
+This file answers:
+
+Which Azure subscription, resource group, region, VNet, and subnets belong to this environment?
+
+The active dev configuration shown contains approximately:
+
+dev
+│
+├── subscription
+├── resource group
+│   └── rg-ips-platform-nonprod-westus-001
+│
+├── location
+│   └── westus
+│
+└── network
+    ├── VNet
+    │   └── VNET-PLATFORM-SHARED-WESTUS
+    │
+    ├── VNet resource group
+    │
+    ├── private endpoint subnet
+    │   └── private-endpoints
+    │
+    └── service / AKS subnet
+        └── argocd-nodepool
+
+This directly explains the values we kept seeing in common.hcl:
+
+local.selected.network.vnet_name
+local.selected.network.pve_subnet_name
+local.selected.network.svc_subnet_name
+
+The flow is therefore:
+
+context.hcl
+branch = dev
+     │
+     ▼
+environment = dev
+     │
+     ▼
+env.hcl
+environment_overrides["dev"]
+     │
+     ├── subscription
+     ├── RG
+     ├── West US
+     └── networking
+
+Then common.hcl republishes those values for every resource.
+
+The screenshots show the staging and prod sections mostly containing:
+
+<update-value>
+
+So based strictly on what you've shown, dev is populated while staging/prod are template placeholders. We shouldn't treat those environments as ready without checking current source.
+
+project.hcl: project-wide standards
+
+This file provides things that don't change for every resource.
+
+You have:
+
+project_name = "Platform"
+
+Then the owner is derived dynamically from whoever is running the deployment:
+
+owner = get_env(
+  "GITHUB_ACTOR",
+  get_env(
+    "USERNAME",
+    get_env("USER", "unknown")
+  )
+)
+
+So in GitHub Actions:
+
+GITHUB_ACTOR
+     ↓
+owner tag
+
+while a local run can fall back to the machine username.
+
+You also have:
+
+instance = "001"
+
+This becomes the standard resource naming suffix unless a child resource explicitly overrides it.
+
+The really important part is:
+
+module_defaults = {
+  module_repo = "git::https://github.com/HON-IA/pss_fabric_azure_modules_iac.git"
+  module_ref  = "v1.0.3"
+}
+
+Boom. Now we know the exact shared Terraform-module repository:
+
+pss_fabric_azure_modules_iac
+
+and this configuration pins it to:
+
+v1.0.3
+
+So when AKS says:
+
+source = "${include.common.locals.iac_modules_repo}//Containers/AKS?ref=${include.common.locals.module_ref}"
+
+it effectively becomes:
+
+pss_fabric_azure_modules_iac
+       │
+       └── Containers/AKS
+                 │
+                 └── version/ref v1.0.3
+
+Same for:
+
+Containers/ACR
+Security/Keyvault
+Identity/Managed-identity
+Storage/Storage_account
+Databases/PostgreSQL-Flexible-Server
+Databricks/Azure-Databricks
+
+This is the missing center of the reusable-module architecture.
+
+root.hcl: backend and provider plumbing
+
+This file does something different from common.hcl.
+
+common.hcl deals primarily with shared configuration values.
+
+root.hcl deals primarily with Terraform mechanics.
+
+Its first important job is remote state.
+
+It reads context.hcl:
+
+locals {
+  context = read_terragrunt_config(
+    find_in_parent_folders("context.hcl")
+  )
+}
+
+Then configures:
+
+remote_state {
+  backend = "azurerm"
+
+So Terraform state is stored remotely in Azure Blob Storage rather than sitting as:
+
+terraform.tfstate
+
+on someone's laptop.
+
+The backend architecture shown is:
+
+Terraform
+    │
+    ▼
+Azure Blob Storage
+    │
+    ├── dedicated IaC state resource group
+    ├── state storage account
+    └── container:
+        project-statefiles
+
+That's excellent to remember operationally because this storage account is Terraform's memory, not application data.
+
+The state-file key is especially clever
+
+The backend key is constructed roughly as:
+
+"${local.context.locals.repo_name}/${path_relative_to_include()}/${local.context.locals.environment}/terraform.tfstate"
+
+Meaning state is separated by:
+
+repository
+    +
+resource folder
+    +
+environment
+
+For example, conceptually:
+
+pss_devops_modernization_iac/
+AKS-002/
+dev/
+terraform.tfstate
+
+while PostgreSQL gets something different:
+
+pss_devops_modernization_iac/
+Databases-002/PostgresSQL/
+dev/
+terraform.tfstate
+
+This is very important.
+
+It prevents:
+
+AKS state
+
+from colliding with:
+
+Key Vault state
+Storage state
+PostgreSQL state
+ACR state
+
+Each infrastructure unit gets its own little memory drawer.
+
+🗄️
+
+path_relative_to_include() finally makes sense
+
+You may encounter this Terragrunt function often.
+
+Suppose you're running:
+
+Databases-002/PostgresSQL/terragrunt.hcl
+
+Terragrunt calculates its path relative to the included root.
+
+So:
+
+path_relative_to_include()
+
+may contribute something like:
+
+Databases-002/PostgresSQL
+
+Therefore the state path stays automatically unique without somebody manually creating backend keys for every resource.
+
+root.hcl generates backend.tf
+
+You have:
+
+generate = {
+  path      = "backend.tf"
+  if_exists = "overwrite"
+}
+
+So Terragrunt automatically generates the Terraform backend configuration.
+
+You don't need this sitting manually inside every Terraform folder:
+
+backend.tf
+
+Terragrunt generates it consistently.
+
+That means:
+
+root.hcl
+     │
+     ▼
+generated backend.tf
+     │
+     ▼
+Azure remote state
+It also generates provider.tf
+
+The second major job is:
+
+generate "provider" {
+    path      = "provider.tf"
+    if_exists = "overwrite"
+
+Inside it, the AzureRM Terraform provider is pinned approximately to:
+
+azurerm = {
+  source  = "hashicorp/azurerm"
+  version = "~> 4.80.0"
+}
+
+And:
+
+provider "azurerm" {
+  features {}
+
+  subscription_id = var.subscription_id
+}
+
+So every infrastructure unit gets a consistent provider definition.
+
+Instead of:
+
+AKS provider.tf
+ACR provider.tf
+KV provider.tf
+DB provider.tf
+Storage provider.tf
+
+all potentially drifting to different versions, you get:
+
+                    root.hcl
+                       │
+                       ▼
+              AzureRM ~> 4.80.0
+                       │
+        ┌──────────────┼──────────────┐
+        ▼              ▼              ▼
+       AKS            ACR          Key Vault
+        │              │              │
+        ▼              ▼              ▼
+    PostgreSQL       Storage      Databricks
+
+That's centralized provider governance.
+
+Now the WHOLE Terragrunt inheritance flow
+
+This is the diagram I'd burn into memory, Cherry:
+
+                       GITHUB BRANCH
+                             │
+                             ▼
+                       context.hcl
+                             │
+                 What environment?
+                             │
+                             ▼
+                          "dev"
+                             │
+           ┌─────────────────┴─────────────────┐
+           ▼                                   ▼
+        env.hcl                            project.hcl
+           │                                   │
+   Azure environment                         Platform
+           │                                   │
+   subscription                       module repo/version
+   resource group                           owner
+   location                              instance
+   network
+           │                                   │
+           └─────────────────┬─────────────────┘
+                             ▼
+                         common.hcl
+                             │
+                   normalized shared values
+                             │
+                  ┌──────────┴──────────┐
+                  ▼                     ▼
+               root.hcl           child terragrunt
+                  │                     │
+            remote state          resource settings
+            provider              node pools/etc.
+                  │                     │
+                  └──────────┬──────────┘
+                             ▼
+                  Shared Terraform Module
+                             │
+                             ▼
+                           AZURE
+And now every file has a specific job
+File	Simple question it answers
+context.hcl	Which environment am I deploying?
+env.hcl	Where in Azure should it go?
+project.hcl	What project/module standards do we use?
+common.hcl	What shared values should resources receive?
+root.hcl	Where is state stored and which provider do we use?
+AKS-002/terragrunt.hcl	How should this AKS cluster be configured?
+ACR-002/terragrunt.hcl	How should this registry be configured?
+etc.	Resource-specific configuration
+
+This is probably the most useful way to remember the repo.
+
+One subtle issue I want on our radar
+
+The branch mapping is strict:
+
+environment = local.env_aliases[local.branch_name]
+
+So if someone runs from a branch such as:
+
+feature/test
+
+and neither the pipeline nor BRANCH_NAME overrides it to one of the known aliases, direct map lookup may fail because:
+
+feature/test
+
+isn't a valid key.
+
+That probably means their CI workflow deliberately controls BRANCH_NAME, but when we inspect .github/ we'll be able to confirm exactly how that works.
+
+And that's now the next major missing layer:
+
+.github/
+
+Because IaC configuration tells us what should happen, while the GitHub Actions workflows will tell us:
+
+PR
+ ↓
+validation
+ ↓
+plan
+ ↓
+approval
+ ↓
+apply
+ ↓
+which folders
+ ↓
+which branch/environment
+ ↓
+which authentication
+
+That will complete the automation story.
+
+UIER
+
+Understanding: These root HCL files form the repository's configuration framework. context determines the environment, env provides Azure values, project provides project/module standards, common combines them, and root configures Terraform state/provider behavior.
+
+Implementation: Environment selection is driven by the CI branch, Terraform modules come from pss_fabric_azure_modules_iac at v1.0.3, and Terraform state is separated by repository + resource path + environment.
+
+Execution: A child such as AKS-002/terragrunt.hcl includes root.hcl and common.hcl; Terragrunt generates backend/provider configuration, resolves shared inputs, fetches the correct reusable module, and then Terraform evaluates Azure changes.
+
+Results: We now understand not merely the individual Azure resources, but the framework that orchestrates every Terragrunt folder in the repository. The .github workflows are the next layer that would reveal who actually presses the machinery's buttons.

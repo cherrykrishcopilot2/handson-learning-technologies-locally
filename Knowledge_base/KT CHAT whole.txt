@@ -1,0 +1,2774 @@
+Tuesday 3:19 PM
+KT:   Speaker 1 01:04
+Every time when you log in. So you can use this password okay, okay?
+
+01:32
+Is it current? Yeah. Yeah.
+
+01:45
+Okay, it will take some time for the first time.
+
+02:18
+Because it's picking all the files which I write. Once it connected, I will tell exactly, uh? Uh, what are the things I have done for the type is questionable? The portal delivery, so it's important? Uh, yeah, so I will give you the back end background. Okay, yeah, only. And they are using that only for the all skin.
+
+02:47
+If you are having any calls as a client means that we can go there and.
+
+02:59
+So, we are building one portal okay. IPS Fusion on the table, uh, we're going to planning to change the name asset. Okay, so initially we need to explainer. It was. So it contains.
+
+03:25
+Agent.
+
+03:39
+All the four friends and they have developed using a reactor plus all the four black and they have created using Piper. So, who created this course means. Here we have the green fold for this react and python. There is a bit separate teams, so they have created so accessible camera.
+
+04:05
+And so, all the four we have created using this. So, these are different. Uh, yeah, characters. So, uh, this is the entire project in their footer. We are building okay, uh, portal for that, ah. Whenever we are logging in using okay using shell, only we are logging it to a particular shell.
+
+04:29
+Means like the home screen, the home URL can I figure? Uh, yeah, you can see here. We can see everything. Okay, yeah, so once we logged in, we will be going into the dashboard as well, and agent and admin, uh? Pop-Ups will be there so you can click it to the agent and admin, and you can travel through that one.
+
+04:48
+Okay, so for all the four. The front-end code is written in react, and the backend board is related in Python. Okay, so this is there. Ah. These are the details because from the team and this all four source of okay, four, plus four eight, uh, for phase eight, we have created each separate repo inside that only they are maintaining their code so.
+
+05:29
+Uh, access location okay, and just to do anything. Yes, okay.
+
+05:40
+So that is up and running.
+
+06:01
+Okay, so this is what I am mentioning, like Michelle, okay?
+
+06:14
+Giving the solution because it is test.
+
+06:31
+So, here we have a lot of dashboards, which is available. So, in this only, they are going to create one more dashboard that is for self-service portal today morning. I don't write. We have been discussing about solo respondal and also it will come here. Okay, okay, so if you click any of this, it will automatically redirect you to that particular one.
+
+06:53
+Okay, so here we have agent and admin as well, so all those things we are having in this. So the entire source is built by the sector team. What we are doing here, for, for this entire thing, all the eight repos is the rate for eight repos whenever they are.
+
+07:13
+Doing any changes in the code level, then they need to take on new build, and they need to do all kind of testing with the SAST rules, and that's the tools. Then they need to build one Docker image, and they need to put it in the easier, right? This is the entire CE portal for this Mission, uh?
+
+07:41
+So, for that one, what are they think VR then means? So here they are having one. Okay, so this is the. Our platform team, you will come to know the guy bumsy. Um, yeah, I know, you know, right? So you only did all this setups. Like, uh, he created this repo and inside this report.
+
+08:11
+He have done all, uh, done all the basic setup, and he created, uh, one cluster, and for the cluster. Here, we installed the Argo CD as well, so. Whenever we are changing that? Image image name okay like 10.5 to 10.6 version means, then automatically this August really will. I look for that end and pick the latest version, and it will reflect the ports.
+
+08:38
+Okay, so these all these things have been done by the platform teammation. So right now, what are the things I have done means?
+
+08:54
+So, this is.
+
+09:01
+So, uh, there's this little plant, so until this is. I was in this, he have done for the key clock. One project this this sample project, which I got okay, and what is, okay. So, uh, here we are logging in right to IP station app. Yeah.
+
+09:34
+Whenever we are logging in during that time using key clock. Okay, keyclock is like kind of the user identity which they are internally created under. They are using same like how we can say if you are logging to any google.com means it will. User users can move up on the end user your name.
+
+09:53
+It will come. Your Google account will be automatically login. It's like, what, okay, so which they are building internally, who the developers, uh, the Honeywell? Itself, they are keeping this the key clock. Okay, okay, so if I have logged in using money content name and with the password, right?
+
+10:12
+So using the key clock only, it will be directly going into the key clock and is checking for whether this particular user who is having contributor role, or only the read access or the admin access. What kind of access and based on that it will share all these users see right now.
+
+10:27
+That money content is, and having kind of admin route. So that's why we are seeing all this agent and admins everything, so otherwise we will. Only this dashboard. Okay, okay, so all these configurations have been done in, like, yeah, so it's a role-based Access Controller. Yeah, okay. So, for that day for that.
+
+10:48
+Also, it will be deployed in some other place, right? So they have kept it here. Okay, so if you go, uh, this is the example I got so in the customization. We will be writing all the steps like it need to contain this service. Discovery edif means. About distribution, then service service account.
+
+11:10
+So all these files which they have written for key clock. Okay, this is the sample which I got so same. This clock is already given to you by unable, unable. Okay, so we do need to do any changes in this. Okay, this is the sample, just a sample. We got okay, so based on the sample I have created for the d8 repos printing and backend, I have created eight different ones.
+
+11:32
+Okay, uh. So, for example, if you are going for admin AP, so how I given the name means? So, for frontend means, it will be like yamfi, yamfi, or nothing. Uh, back end means everything is AP see agent UK, so AP means backhand. With MFE or without MFE means its front end.
+
+11:55
+Okay, so here only the MF is missing. Okay, remaining all the bases MFS, so those four are front end, and these four are back end. Okay, okay. So now, I will go to shell front so. Here, we are having our deployment camel so, uh, deployment DML Network policy, Port distribution, service, and service account.
+
+12:17
+So, uh, all the course is ready, and you can also change it okay, based on the request. If any request is coming and you need to change, for example, you need to increase the replica set, or you need to do any configurations like, uh, changing this. Right now, we are using this Azure container for zero zero two.
+
+12:41
+Previously, I had zero zero one, and definitely no screen zero zero. Three or four means you can change accordingly. Okay, and this particular image name it will be picking from the customization. Okay, so not here. This is the base image just to base images. What is customization.ml, yeah, so here inside this, uh, so systemization that yaml means on combine.
+
+13:02
+It will take everything okay, see here. Okay, if you, if if? Here, it will contains resources like this service account services requirement. All these details so inside this base. If I am going to any of this means, then immediately it will check this customization.yml in from here, only the call will be redirecting to all of this.
+
+13:24
+Okay, okay, and in service service account, we will be having all the code details, and uh, we are here we are using. Okay, okay, so all these details we will be having here in service. Okay. So, uh, Portal is Target Port. So, are these details so basic is ready for all these eight repos?
+
+13:48
+Basic is ready, sorry. Base is ready.
+
+13:56
+All the eight setups are once again done. Why? Why? This one means so with the name itself. You can environment. So, here we are saving all the environment details. For example, if I am going for administic, okay, so I mean, okay, it will be having more variable file size, so all the variable files we are pasting inside this app.
+
+14:19
+Setting.json, like, for this application run type, we need one application name environment, uh. In this area, so all these details we got from the development team and we are testing here. And if there is any secrets, only the variables we are keeping here, and there will be some other Secrets as well, right?
+
+14:37
+So all the secrets we are pasting? Okay, so from secret provider class only, we are following the secrets. But actually, the secrets are stored in keyword. Yeah, okay, so, uh, this is the keyword name, and this is the user as I send identity. So using this only, we are logging into the key Vault, and this is the keyword name and using this object ID object name.
+
+15:04
+We are calling that particular secret, and we are. We are passing it. Okay, what is based on what is okay, so base means we are writing the deployment normal, so our source we need to deploy right for that. What are the basic yaml Fields we need deployment? HML service account, then for distribution Network policy, so all these files are important for deploying any Source into the kubernetes.
+
+15:34
+Okay, so all these five files are normally we use okay. Collectively, all these files we are calling inside. Systemization.com, yeah, okay, so this is the base one, so this environment environment non-profit means so, uh, how to say okay? In GitHub, you are saving all your, uh, variables, uh, everything, where you where you will be saving in in GitHub, uh, action and secrete some somewhere you will be saving, right?
+
+16:02
+Uh.
+
+16:10
+Game like that. This is for. In kubernetes. So, in kubernetes, how you will wish to save all your all your variables and secret means in the environment and the environment side, you will be storing all this very environment variables here. Inside environments, you will be saving all your students particular project so, uh?
+
+16:30
+Terms.
+
+17:00
+Is the?
+
+17:31
+That that particular folder name. And this is the new tag new tag whenever we are getting new build, right? So our return will be generating new show ID. This is the short form of shock 7, 7 digit. Okay, the sound digit we are changing here. So ready to manually change it or the pipeline automatically.
+
+17:48
+No right? No, uh, what? Uh, the CA C, it will take more time. Okay, the CIA button. So, uh, he is building the capod separately, so I know what I did. I, I? Created the CD for completely, and I have delivered it. Okay, so as of now, we need to do it manually whenever we are changing this.
+
+18:10
+Tag and we are creating one full request to the non-product. Okay.
+
+18:19
+Uh, like the environment here. So, whenever we are creating the full request to the non-broad, I can once, once the pier is approved, the fear need to be validated and approved by Mumsy. Once it is approved automatically, the one. By plane will be getting triggered that is called promotion promotion to non-ground like that, uh, see here.
+
+18:40
+That is my promotion. Okay, I validate not, but okay. So, whenever we are planner, you are creating. Beer at the time automatically. This one will run okay, validate non-prof deployment so it will validate, and it will check if there is any issues in your code or some dump is there or are applicable the picture account?
+
+19:00
+We are not maintaining to all the standards will be the right. It will check all those things, uh, if you are missing Network, Network policy, or call distribution. So, all these are mandatory ones for kubernetes. Okay, if you are missing anything wins during this value itself, you will be getting caught and you can change it in your code.
+
+19:15
+Okay, so? All these fixes are done, then you can reach from C4 up to level once you uproot and you merge remains automatically. Your deployment will run. Okay, so during this period of deployment, it will merge it with the real-time environment. It will delete the old ports, and it will create the new box.
+
+19:35
+But for that, we need to change all the images image IDs. You need to change it here.
+
+19:51
+They say, for example. Where it will write a tripos URL. This is the this is one one of them. Yeah, some developer changes some changes. So, what we have done? Here. Also, we are having. One branch for us, that is, development Branch. So, in the development Branch, what I have written, I have written one small code, okay, GitHub.
+
+20:19
+Waterfalls, and this is the building. Okay, so I have created a Docker image and Dock, sorry Docker file, and I have pasted here. And I have created this one also, so whenever they are. Source changes to this particular development Branch. Because they how they will do from they. They don't have any rights to change it directly here, so they will take on future Banks from here, and they will do some modification on the court, and they will try to push it on this developer.
+
+20:46
+So whenever they are pushing it so automatically, you need to generate only new build, and you need to push it to the ACL. So like that, I have built on small code as of now. Why? Because why this is needed here? We are not doing any kind of testing.
+
+20:58
+We are just taking build, and we are applying because the ndaca airport is doing depends more and promotive. For. Initially, I have done this setup, so once how they will communicate as means. Okay, I have triggered the build for this agent MR3 and admin FM MLP. Kindly deploy and let me know like that, so a we can directly go to this action Tab and we can check.
+
+21:20
+Okay, this is created today within before before five minutes. This one I'll win later then. We can directly go inside.
+
+21:38
+Uh, it will have the show ID as well. Okay, so okay, it will be. It will close to them. Uh, yeah, it will be printed on here. Okay, okay, this is the entire. Okay, yeah, this is the big Shadi, but first is someone digit only. We already need it.
+
+21:53
+Okay, so, uh, here's the name. So, uh, this is our. Real line. Okay, okay, so the same line only here. We will be having.
+
+22:13
+That's it. That is, uh, agent Murphy, right? Uh, Asian de Murphy, so the same line will be here. You need to change only the dagger okay. Okay, so if you come here. So the entire line will be there, and you need to change only this drag. Okay, I need to change the tag and then and then you need to create on PR to the non-broad Branch.
+
+22:36
+Okay, and once the peer validation is fine, you need to get approval for the peer with bumsy. Once he approved means you need to merge it automatically. The orgo sync will happen. Okay, one more action will trigger, and during that time, it will check. Uh, what are the changes happen?
+
+22:51
+That, uh, what are the images changed or any other changes happened before the target CD, then it will look into it, and it will automatically pull and pull and deploy it. Okay, so how you can verify it? You need to verify it, right? Awesome! So before, before going for verification, I will confirm all the sticks.
+
+23:09
+Okay, so right now, what are the two things you have seen means? Oh, we are deploying this. Okay, so how we are deploying this means using this base folder. We have creating all the deployment yaml file service ml file service. Everything inside this base we are creating and how, how the image is getting the real image how it's getting under the variables Secrets.
+
+23:33
+How explosion means using environment non-production, but the Ingress one more important thing. The increase is there, how the real time request. So, from user, uh, any user requesting how it's going? And the house comes to the back, and so all those details are there, right? So far that we are using this cluster.
+
+23:50
+Okay, so inside cluster, they are having non product increase. They are created only Ingress the they are here they are using.
+
+24:03
+It's kind of English. So previously, have you worked on any In English? I, I know about engineering Engineers, right? So engineers is very old, so this is the latest version, and then you would do one okay. New tool for same, uh, same like engine, actually. Okay, yeah. Secondly,
+
+  Speaker 2 24:18
+Before we before we go to those like this, I'll just quickly explain how the things are there already. So, if there is any wrong, you can just write me, but uh, this base was based like base has already like all the basic files. Yeah, yeah. But
+
+  Speaker 1 24:33
+You do call those. From this key clock and?
+
+  Speaker 2 24:37
+Clone or something and created all these things. And now, each of these repository has its deployment for customization and everything this is for particular. When you want to deploy these things into particular angular graphic, suppose, let's say, ah.
+
+  Speaker 1 24:57
+Like, non product, which is already. So that happens here. Like, every all the source code is here. This is the main customization. Yeah, exactly where you have all the images if we for this particular print tunnel backend, you have environment variable Channel. Yeah, see only for back end environment variables.
+
+25:23
+We are storing here before the filter for the front end, there will be variable side. There will be any secrets for the front end, but before the front end, variables will be there. How? Variables will be their means, see here. So, this is. No coming here.
+
+25:52
+So, here, itself, by mapping the dot EnV file. Okay, okay. So, for front end, we will be passing all the details, so these details also will be shared by that. So, for all the front end and all the back end, they have given their variables list and the secret list.
+
+26:08
+Okay, so the frontend variables. We will be creating in there, so GitHub itself, source for itself, and we will be taking build and will be deploying it in the yes, yeah, okay. Okay, so the backend variables we are configurating in the app setting.json file okay, and the backend secrets.
+
+26:25
+We are configuring it in the keyword and we are calling it using the SQL provider class. Okay, so both this app setting and. Can produce class is called using a customization.yml because? See whenever the Orville City pipeline runs, it will just check for the customization only. So, for example, it will go directly into the base base file and it will check for the customization.
+
+26:48
+So from customization only, if you listed all the files like a pdb file, uh, then deployment file service file service account, then only inside that file. It will go and check. Is there any changes happen, then it will come to the chemical here? Yeah, that's cool, uh, same, like, same, like best, uh, environment.
+
+27:10
+Problems with continuing customization, so then it will come inside here, and it will check inside secret provider class available app setting available, then only save that particular file. It will go on. It will check if there is any changes. Then, same like this environment. Non cloud, uh, we are having.
+
+27:27
+I'll say it will go inside and check if there is any changes in the image level, so it will
+
+  Speaker 2 27:33
+Only check on the customization phase. Okay, it
+
+  Speaker 1 27:36
+Won't take all our face unless or until it is mentioned inside the customization field, then only it will particularly go inside that file, and they will check okay. Okay, so for that purpose only, we are having this. Okay, so now, uh, a little clear. Yeah, yeah, coming in from the developer point of view their folk, uh, they, they make a branch out of the develop.
+
+27:57
+With a validation, the build triangles. Yeah, yeah, correct. So as of now, we are keeping it later because the ndac airport is working by some movements, so here it's not implemented. It's not, it's not ready yet, okay, but he is working on it almost for one hour to repose, it's completed.
+
+28:21
+The remaining six purpose is working on it. Okay, so once that is completed, uh, the image taking and. Using to Asia that particular code, which I written, right, that will be me that will be ml field. I will delete it okay, and he will paste the real one here.
+
+28:35
+Okay, so as of now, there is no secrets or there is no testing happening in the CA. Well, as of now, we are testing only in the Devine environment, so we are following this matter. Okay, we are not doing unit testing. We are not doing any English integration testing we are directly for taking the build and putting it in the Reagan movement, and we are testing since.
+
+28:55
+Okay, we don't need to wait further. Actually. So, for the purpose, uh, it's taking some time, right? Okay, so, uh, we need to give system for the testing team. Now, the developers completed the activity we need to deploy it, and we need to give it to the testing team, then only so they can able to post the testing rate.
+
+29:14
+So, for this purpose, we are. We have done this. Okay, so, so
+
+  Speaker 2 29:17
+The developer makes the branch out of your development. Creates appear to your development, right, a basic built, and it pushes the image to the ACR.
+
+  Speaker 1 29:27
+Uh, after that they will communicate us. I have done things in this, uh, like admin, APH, and thing, so you can literally reply until later small like that. Yeah, this this pr2 merges this peer to the development Branch, uh, they they do it. Yeah, yeah, they will do it once the bill ready.
+
+29:46
+Uh, you need to directly login, uh, go and save that particular Branch. Uh, then you need to. Uh, go to the actions and you. You can directly check for the build if the build is not happened today before one hour or five minutes, 10 minutes, then you can directly check with him.
+
+30:01
+They will not regret be here. So, have you merged your changes into the development Branch, okay, like that. You can check once, okay, uh, because if they, if they done any changes in the development automatically, the build will take.
+
+30:22
+Update the customization. Yeah, the customization. Ah, this is the report customization, so you can check here. What are the this is the Rapper wide customization? Ah, no, no, it's. It's a campaign one, all the eight reports. See for all the eight repos. The image is not a folder. Yeah, I need to just change the shower.
+
+30:48
+Take my first seven copy paste them. Yeah, and I need to, uh. You need to create a new appear to master master correct, so if it's March, this is our I see. This is our feature branch here, so which I have. So, for you, also, you can create new one.
+
+31:04
+Okay, so from from here, I'm doing all the changes and I will merge it to the non product non-broad range. Non product branch is maintained by. Yeah, you can mention all this, like, like the developer already pushed it to the developer branch that is different tripod. That is a source node.
+
+31:24
+This is deployment. Oh, this is, you can see the name, right? See CF platform mod GitHubs, but here, if you go here, the repo name will be on the same, like agent MF admin and movie dashboard MFC. So the deployment before deployment report name is PSS CF platform or GitHub server?
+
+31:51
+A little bit better.
+
+32:04
+Okay.
+
+32:08
+Anything he cannot feed. Oh no, no, you can take like this IPS Fusion, huh? But then, you, you will get all the eight IPS underscore fusion of.
+
+32:25
+So we, uh, we need we are going to maintain this.
+
+32:40
+For CD point, we are using this one. Okay, where should I? Where should I? I suppose request to, like, I create a branch which see feature.
+
+32:53
+And you need to create your weight. It will be slow when it okay. Set here in office is very lazy. Okay. So, you need to to default as a non-proportformance. Okay, I'll quote it over and create a branch. Yeah.
+
+33:23
+Customization. Yeah.
+
+33:41
+And if there is any issue in this particular pipeline means you can teach because he is the one approving the popular writer and for this particular activity. Also, he will therefore, okay, so whenever the appear is getting uprooled or more Direction, then automatically this and this algo CD sync needed trigger and during the sink, it need to check at the entire one, uh, like we are having this base writer see, I will go back here.
+
+34:12
+So, it will check the entire thing, like base, and in Ingress, level, and this environment. So, if there is any changes so it will pick it up and it will sync it and it will deploy it. Okay, so now, coming back to the Ingress. So in Ingress also. We are having.
+
+34:32
+Uh, this platform index. Okay, so?
+
+34:38
+Okay, let's go in this file, uh. For Argo CD, you have already written okay, and for key clock also already he updated. And from here, I have started writing, and I have given, like, shell. Okay, so, for we have shell shell API. So all the routing. So I have given, like, if anyone see here.
+
+35:09
+Uh, dashboard. So, in ah, here shell agent, nothing was there, right? If you directly click on this automatically, it's routed to shell okay, uh, so? And in dashboard, so same like that. If anyone is giving admin.
+
+35:31
+Okay.
+
+35:37
+They will route the path. Yeah, okay. So, for this routing only, we have got a particular file English English thing. Okay, okay, so? App setting.
+
+36:16
+Because the secrets we are calling here, the key Vault from keyword we are getting the secrets here. But from here, we need to pass it to the deployment limit. So then only it will happen, right? So all these details how it's happening. So right now, you can go through the end to end, okay.
+
+36:38
+And if you have any issues, okay, uh, you let me if you have any doubts any issues, because, uh, once they have given the? Work, then you will not have any time to. Go through this, then you need to debug means, then it will be relatable, right? So right now, you can go through this LP.
+
+36:57
+So, if you want to open the particular one means you can type this shell so automatically the end, there entire URL will come okay, slash slash if you type this entires welcome. Then you can log in so, uh, for some time. Your login will be kept here after, uh, if it's long time means, you will be automatically signed up.
+
+37:18
+Then, you need to use money and money, and then PS3 and password is test test. Then you can add me so. Um, so this is our entire repo and don't do any changes in there non-prod level. So okay, you can take your. You can create one future lines, and you can do and see I.
+
+37:38
+I have kept a lot of files. Don't don't load these files, because, uh, today evening, I will be having one client call. So during that time, I will take the session, and I will present it then. Okay, so? Try to don't close this and don't do anything else. Yes, I'll just go through the reports and files.
+
+37:55
+Yeah, fine. Okay, yeah.
+
+38:24
+Okay, please wait to reach me.
+
+Cherry ❤️, this KT is actually very useful. It gives you the complete deployment architecture and day-to-day operating procedure for the IPS Fusion portal. The transcript is messy because of speech-to-text, so I've cleaned it up into an engineer-friendly mental model.
+
+🧠 IPS Fusion Portal KT: Your System Knowledge
+
+The easiest way to remember the whole thing is:
+
+Developer Code
+     ↓
+GitHub Development Branch
+     ↓
+Build Pipeline
+     ↓
+Docker Image
+     ↓
+Azure Container Registry (ACR)
+     ↓
+Developer communicates image/tag
+     ↓
+Deployment Repository
+     ↓
+PR → Non-Prod Branch
+     ↓
+Validation
+     ↓
+Approval
+     ↓
+Argo CD Sync
+     ↓
+Kubernetes Cluster
+     ↓
+Ingress
+     ↓
+Frontend / Backend Pods
+     ↓
+Keycloak + Key Vault
+
+Think of it as a factory conveyor belt.
+
+Developers manufacture the application image.
+The deployment repo tells Kubernetes which image to run and how to run it.
+Argo CD acts as the delivery robot that keeps Kubernetes synchronized with Git.
+
+1. What exactly is IPS Fusion?
+
+The company is building a portal application.
+
+There are currently 8 repositories:
+
+Component	Technology
+4 Frontend applications	React
+4 Backend applications	Python
+Frontend deployment	Kubernetes
+Backend deployment	Kubernetes
+Authentication	Keycloak
+Container registry	Azure Container Registry
+Deployment	Argo CD
+Container platform	Kubernetes
+Secrets	Azure Key Vault
+Secret integration	SecretProviderClass
+Traffic routing	Ingress
+
+The portal has different areas such as:
+
+IPS Fusion
+│
+├── Dashboard
+├── Agent
+├── Admin
+└── Other portal modules
+
+Each module has frontend/backend components.
+
+2. The most important distinction: Source repo vs Deployment repo
+
+This is probably the single most important thing from your KT.
+
+There are effectively two worlds.
+
+World A: Application source
+
+Developers work here.
+
+Application Repository
+│
+├── React / Python code
+├── Dockerfile
+└── Application configuration
+
+Developers create branches:
+
+development
+    ↑
+feature/my-change
+
+They modify code and merge into development.
+
+The build pipeline creates:
+
+Docker Image
+
+and pushes it to:
+
+Azure Container Registry
+World B: Deployment repository
+
+The platform/DevOps team works here.
+
+This repo contains Kubernetes manifests.
+
+Something like:
+
+Deployment Repository
+│
+├── base/
+│   ├── deployment.yaml
+│   ├── service.yaml
+│   ├── serviceaccount.yaml
+│   ├── ingress.yaml
+│   └── networkpolicy.yaml
+│
+├── customization.yaml
+│
+└── environments/
+    └── non-prod/
+        ├── appsettings.json
+        └── secrets configuration
+
+The deployment repo doesn't contain the application source.
+
+It basically says:
+
+"Run this application, using this image, with these settings, exposed through these routes."
+
+3. Why base exists
+
+This was explained repeatedly in the KT.
+
+The base directory contains the common Kubernetes configuration.
+
+For example:
+
+base/
+│
+├── deployment.yaml
+├── service.yaml
+├── serviceaccount.yaml
+├── ingress.yaml
+└── networkpolicy.yaml
+
+These are the basic building blocks required to deploy the application.
+
+Deployment
+
+Defines the Pods.
+
+kind: Deployment
+
+Responsible for things such as:
+
+replicas
+container
+image
+ports
+resources
+Service
+
+Provides stable networking to Pods.
+
+Service
+   ↓
+Pods
+ServiceAccount
+
+Defines the Kubernetes identity used by the workload.
+
+NetworkPolicy
+
+Controls which workloads can communicate with the Pods.
+
+This is particularly important from a security perspective.
+
+Ingress
+
+Controls external HTTP/HTTPS routing.
+
+For example:
+
+https://portal.company.com/dashboard
+                         ↓
+                       Ingress
+                         ↓
+                    dashboard-service
+                         ↓
+                    dashboard-pods
+4. What is customization.yaml doing?
+
+This is another very important concept.
+
+The KT says Argo CD does not blindly process every file.
+
+The customization file determines what should be included.
+
+Conceptually:
+
+customization.yaml
+       │
+       ├── deployment.yaml
+       ├── service.yaml
+       ├── serviceaccount.yaml
+       ├── networkpolicy.yaml
+       └── ingress.yaml
+
+Then:
+
+Argo CD
+   ↓
+customization.yaml
+   ↓
+Referenced Kubernetes resources
+   ↓
+Environment configuration
+   ↓
+Cluster
+
+So if a resource isn't referenced by the customization configuration, it won't become part of that deployment composition.
+
+Your memorable rule
+
+Base contains the building blocks. Customization decides which blocks are assembled.
+
+🏗️ Think Lego.
+
+base = box of Lego pieces
+customization.yaml = instruction manual
+Argo CD = person assembling the Lego model
+
+5. Environment configuration
+
+The KT mentions environments such as:
+
+non-prod
+
+The deployment configuration contains environment-specific values.
+
+For example:
+
+Application Name
+Environment
+Channel
+URLs
+Configuration values
+Image tag
+
+Conceptually:
+
+base
+ +
+non-prod customization
+ +
+environment variables
+ +
+secrets
+ =
+non-prod deployment
+
+This is how the same Kubernetes templates can be reused across environments.
+
+6. Backend configuration vs Frontend configuration
+
+This distinction came up several times.
+
+Backend
+
+Backend configuration is stored in something like:
+
+appsettings.json
+
+Example conceptually:
+
+{
+  "ApplicationName": "IPS Fusion API",
+  "Environment": "NonProd"
+}
+
+The actual values depend on the application.
+
+Frontend
+
+Frontend environment configuration uses environment variables, potentially mapped from .env-style configuration.
+
+Conceptually:
+
+.env
+ ↓
+Frontend build/config
+ ↓
+React application
+7. Secrets are NOT stored directly in Git
+
+This is important.
+
+The KT describes:
+
+Azure Key Vault
+       ↓
+SecretProviderClass
+       ↓
+Kubernetes workload
+       ↓
+Application
+
+So Git contains the reference/configuration, not necessarily the actual secret value.
+
+For example:
+
+SecretProviderClass
+        ↓
+Azure Key Vault
+        ↓
+secret
+        ↓
+Pod
+
+The deployment configuration contains information needed to retrieve the secret.
+
+The actual secret lives in:
+
+Azure Key Vault
+
+This is much safer than putting:
+
+password=myPassword123
+
+inside Git.
+
+8. How does the Pod access Key Vault?
+
+The KT mentions:
+
+Key Vault
+User-assigned managed identity
+Object ID
+SecretProviderClass
+
+The conceptual flow is:
+
+Kubernetes Pod
+     ↓
+SecretProviderClass
+     ↓
+Azure identity
+     ↓
+Azure Key Vault
+     ↓
+Secret
+
+The important idea is identity-based access.
+
+The application shouldn't need to carry an Azure password around like a suspiciously overburdened backpack. 🎒
+
+Instead:
+
+Workload Identity / Managed Identity
+             ↓
+        Authorization
+             ↓
+       Key Vault secret
+9. Authentication: Keycloak
+
+Keycloak handles authentication and authorization.
+
+Think:
+
+User
+ ↓
+IPS Fusion
+ ↓
+Keycloak
+ ↓
+Authenticate user
+ ↓
+Determine roles
+ ↓
+Return authentication information
+ ↓
+IPS Fusion
+
+The KT specifically mentioned roles such as:
+
+Read access
+Contributor
+Admin
+
+So the application can behave differently based on the user's role.
+
+For example:
+
+Admin
+ ↓
+Dashboard
+ ↓
+Agent
+ ↓
+Admin functionality
+
+while a lower-privileged user may only see permitted functionality.
+
+Key distinction
+
+Authentication
+
+Who are you?
+
+Authorization
+
+What are you allowed to do?
+
+Keycloak participates heavily in both areas.
+
+10. Ingress: How user traffic reaches the application
+
+This is the part I would focus on next, Cherry.
+
+The user doesn't directly access a Pod.
+
+Instead:
+
+Internet/User
+      ↓
+Ingress
+      ↓
+Kubernetes Service
+      ↓
+Pod
+
+Suppose:
+
+/agent
+
+is requested.
+
+Ingress can route:
+
+/agent
+   ↓
+agent-service
+   ↓
+agent-pods
+
+Similarly:
+
+/admin
+   ↓
+admin-service
+   ↓
+admin-pods
+
+and:
+
+/dashboard
+   ↓
+dashboard-service
+   ↓
+dashboard-pods
+
+That's why the KT says:
+
+"If anyone is giving admin, they will route the path."
+
+The ingress configuration is essentially the traffic policeman.
+
+11. Why Argo CD is involved
+
+Now we reach the GitOps part.
+
+The deployment repository represents the desired state.
+
+For example:
+
+image:
+  repository: myacr.azurecr.io/agent
+  tag: abc1234
+
+Argo CD watches the repository.
+
+When the deployment repo changes:
+
+Git change
+   ↓
+Argo CD detects difference
+   ↓
+Argo CD Sync
+   ↓
+Kubernetes API
+   ↓
+Deployment updated
+   ↓
+New Pods
+12. Image tag is the key handoff
+
+This was probably the most practical part of your KT.
+
+Suppose the developer build produces:
+
+agent:abc1234
+
+The image goes to ACR:
+
+ACR
+└── agent
+    └── abc1234
+
+Then you update the deployment repo:
+
+image:
+  tag: abc1234
+
+Create PR:
+
+feature/update-agent-image
+          ↓
+non-prod
+
+After validation and approval:
+
+PR merge
+   ↓
+Argo CD
+   ↓
+Sync
+   ↓
+Kubernetes
+   ↓
+new image
+13. Why only the tag changes
+
+This is a beautiful GitOps pattern.
+
+The Kubernetes deployment configuration already exists.
+
+You don't need to recreate everything.
+
+If the current version is:
+
+agent:abc1234
+
+and the new build is:
+
+agent:def5678
+
+you generally change:
+
+abc1234 → def5678
+
+Everything else stays unchanged.
+
+So:
+
+Old:
+
+Deployment
+ └── image: agent:abc1234
+
+
+New:
+
+Deployment
+ └── image: agent:def5678
+
+That small Git change becomes the deployment event.
+
+14. Short SHA
+
+The KT mentions a 7-character SHA.
+
+Suppose Git commit is:
+
+a81c72f93d4e...
+
+The pipeline may use:
+
+a81c72f
+
+as the image tag.
+
+So:
+
+ACR
+│
+└── agent:a81c72f
+
+This gives you traceability:
+
+Image
+ ↓
+Git commit
+ ↓
+Source code
+
+You can answer:
+
+"Which source commit produced the image running in Kubernetes?"
+
+That's extremely valuable during incidents.
+
+15. Current pipeline situation
+
+There is an important temporary limitation.
+
+The KT says the full CI process is not completely implemented yet.
+
+Currently:
+
+Developer
+ ↓
+Development branch
+ ↓
+Build
+ ↓
+Docker image
+ ↓
+ACR
+
+There isn't necessarily full:
+
+Unit testing
+SAST
+Integration testing
+
+in the current implementation.
+
+The platform team is still working on the proper CI setup.
+
+So don't confuse:
+
+Current state
+Build → Image → ACR
+
+with:
+
+Intended mature state
+Code
+ ↓
+Build
+ ↓
+Unit Tests
+ ↓
+SAST
+ ↓
+Security scans
+ ↓
+Docker build
+ ↓
+ACR
+ ↓
+Deployment
+16. The developer workflow
+
+Here's the workflow you should memorize.
+
+Step 1
+
+Developer creates feature branch:
+
+development
+      ↓
+feature/my-change
+Step 2
+
+Developer changes source code.
+
+Step 3
+
+Developer pushes changes.
+
+Step 4
+
+PR goes into development.
+
+Step 5
+
+Build pipeline executes.
+
+Step 6
+
+Docker image is created.
+
+myapp:<short-sha>
+Step 7
+
+Image is pushed to ACR.
+
+Step 8
+
+Developer tells platform team:
+
+New image is available for application X.
+
+17. Your deployment workflow
+
+Now your side.
+
+Suppose developer says:
+
+Agent API
+Image: abc1234
+
+You go to the deployment repository.
+
+Create your feature branch:
+
+non-prod
+   ↓
+feature/update-agent-image
+
+Change:
+
+old-tag
+
+to:
+
+abc1234
+
+Then:
+
+git push
+   ↓
+PR → non-prod
+18. Validation
+
+The PR validation checks whether the deployment configuration satisfies the required standards.
+
+Examples mentioned:
+
+Deployment exists
+Service exists
+ServiceAccount exists
+NetworkPolicy exists
+Ingress exists
+
+If something mandatory is missing:
+
+PR validation
+     ↓
+FAIL
+
+You fix the YAML.
+
+Then:
+
+PR validation
+     ↓
+PASS
+19. Approval
+
+After validation:
+
+PR
+ ↓
+Validation
+ ↓
+Approval
+ ↓
+Merge
+
+The KT specifically mentions Mumsi/Bumsi as the person responsible for approval/validation in this workflow.
+
+So operationally:
+
+Don't merge deployment changes into the protected non-prod branch without following the team's approval process.
+
+20. Argo CD deployment
+
+After merge:
+
+non-prod branch
+       ↓
+Argo CD detects Git change
+       ↓
+Argo CD Sync
+       ↓
+Kubernetes
+
+Argo CD compares:
+
+Git desired state
+        VS
+Kubernetes actual state
+
+If different:
+
+OutOfSync
+
+Argo CD synchronizes it.
+
+After synchronization:
+
+Synced
+Healthy
+21. What happens to the old Pod?
+
+Suppose:
+
+Current image:
+agent:abc1234
+
+You deploy:
+
+agent:def5678
+
+Kubernetes performs a rollout.
+
+Conceptually:
+
+Old ReplicaSet
+agent:abc1234
+       ↓
+New ReplicaSet
+agent:def5678
+
+Pods are replaced according to the Deployment's rollout strategy.
+
+Eventually:
+
+Old Pods → terminated
+New Pods → running
+
+This is why you should verify the actual running image after deployment.
+
+22. Full architecture
+
+Put all the pieces together:
+
+                    USER
+                      │
+                      ▼
+               ┌─────────────┐
+               │   Ingress   │
+               └──────┬──────┘
+                      │
+          ┌───────────┼───────────┐
+          ▼           ▼           ▼
+       Dashboard     Agent       Admin
+        Service      Service      Service
+          │           │           │
+          ▼           ▼           ▼
+        Pods         Pods         Pods
+          │           │           │
+          └───────────┼───────────┘
+                      │
+                 Kubernetes
+                      │
+        ┌─────────────┴─────────────┐
+        ▼                           ▼
+   Keycloak                    Key Vault
+ Authentication              Application Secrets
+
+And the deployment pipeline sits beside it:
+
+Developer
+   │
+   ▼
+GitHub Source Repo
+   │
+   ▼
+Build Pipeline
+   │
+   ▼
+Docker Build
+   │
+   ▼
+Azure Container Registry
+   │
+   │ image/tag
+   ▼
+Deployment Git Repo
+   │
+   ▼
+PR
+   │
+   ▼
+Validation
+   │
+   ▼
+Approval
+   │
+   ▼
+Merge
+   │
+   ▼
+Argo CD
+   │
+   ▼
+Kubernetes
+23. The 5 Kubernetes files you should know cold
+
+Cherry, I would memorize these first:
+
+File	Purpose
+deployment.yaml	Creates/manages Pods
+service.yaml	Provides stable networking to Pods
+serviceaccount.yaml	Gives workload a Kubernetes identity
+networkpolicy.yaml	Controls network communication
+ingress.yaml	Routes external traffic
+
+And then:
+
+customization.yaml
+
+ties the configuration together.
+
+24. The most important troubleshooting chain
+
+When someone says:
+
+"I deployed the new version but it's not working."
+
+Don't randomly edit YAML.
+
+Walk the chain:
+
+1. Did developer build?
+        ↓
+2. Did image reach ACR?
+        ↓
+3. Is the correct image tag in deployment repo?
+        ↓
+4. Did PR validation pass?
+        ↓
+5. Was PR approved?
+        ↓
+6. Was PR merged?
+        ↓
+7. Did Argo CD detect the change?
+        ↓
+8. Did Argo CD sync?
+        ↓
+9. Did Deployment create new Pods?
+        ↓
+10. Are Pods Running?
+        ↓
+11. Is Service selecting Pods?
+        ↓
+12. Is Ingress routing correctly?
+        ↓
+13. Can application authenticate?
+        ↓
+14. Can application retrieve secrets?
+
+This is your deployment debugging ladder.
+
+25. A real-world example
+
+Imagine the Agent team fixes a bug.
+
+They produce:
+
+agent:a92bc31
+Developer side
+Code
+ ↓
+Build
+ ↓
+Docker image
+ ↓
+ACR
+
+You verify:
+
+agent:a92bc31 exists in ACR
+
+Then deployment repo:
+
+image:
+  tag: a92bc31
+
+PR:
+
+feature/agent-a92bc31
+        ↓
+non-prod
+
+Validation:
+
+PASS
+
+Approval:
+
+APPROVED
+
+Merge:
+
+non-prod updated
+
+Argo CD:
+
+OutOfSync
+    ↓
+Sync
+    ↓
+Synced
+
+Kubernetes:
+
+old Pods
+   ↓
+rolling update
+   ↓
+new Pods
+
+Verification:
+
+Pod → Running
+Image → a92bc31
+Service → endpoints available
+Ingress → routing correctly
+Application → working
+
+Done. 🎯
+
+26. Your immediate KT checklist
+
+I would not try to memorize the entire transcript.
+
+Learn these in this order:
+
+Level 1: Architecture
+React
+Python
+Kubernetes
+ACR
+Argo CD
+Keycloak
+Key Vault
+Ingress
+Level 2: Kubernetes
+
+Understand:
+
+Deployment
+Pod
+Service
+ServiceAccount
+NetworkPolicy
+Ingress
+Level 3: GitOps
+
+Understand:
+
+Git
+ ↓
+desired state
+ ↓
+Argo CD
+ ↓
+Kubernetes
+Level 4: Configuration
+
+Understand:
+
+base
+customization.yaml
+environment
+appsettings.json
+SecretProviderClass
+Level 5: Operational workflow
+
+Memorize:
+
+Developer
+ → Build
+ → ACR
+ → Image tag
+ → Deployment repo
+ → PR
+ → Validation
+ → Approval
+ → Merge
+ → Argo CD
+ → Kubernetes
+ → Verification
+🧩 One thing I would clarify in the next KT
+
+There are a few speech-to-text ambiguities in the transcript, especially around:
+
+exact names of the 8 repos
+exact branch names
+exact Argo CD sync trigger
+whether sync is automatic or manually triggered
+exact Key Vault authentication mechanism, such as workload identity vs managed identity
+exact ingress controller
+exact CI validation/security tools
+exact non-prod environment structure
+
+Those matter when you actually start making changes.
+
+Don't make production assumptions from the transcript alone. Treat the KT as your map, then verify the actual repository/YAML structure before touching anything.
+
+🧠 Your one-line mental model
+
+Developers build the image, ACR stores it, the deployment repo declares how Kubernetes should run it, PR validation protects the change, Argo CD synchronizes Git into Kubernetes, Ingress brings traffic in, Keycloak handles identity, and Key Vault protects secrets.
+
+That's the entire KT reduced to one sentence, Cherry. ❤️
+
+Real-world analogy: imagine a restaurant. Developers cook and package the meal, ACR is the refrigerator, the deployment repo is the order ticket saying exactly what should be served, Argo CD is the waiter continuously checking the kitchen against the ticket, Kubernetes is the kitchen staff, Ingress is the front door, Keycloak checks who the customer is, and Key Vault keeps the secret recipe locked away. Once you see the system that way, the YAML stops looking like random incantations.
+
+That's the deployment repo
+5) environment variable and secrets ( for fe and be) wherever there is api it's backenf
+Base: keycloak: 
+Others are using deployment.yml
+Tuesday 6:17 PM
+Name spaces Isee here
+Tuesday 7:27 PM
+Yesterday 5:17 PM
+Pasted markdown(1).md
+File
+2nd KT with video of where aks cluster is there and nodepools
+these are cluster info 
+
+Yesterday 9:39 PM
+Cluster/ aks-platform-nonprod-westus-002
+Readme
+This is our 3 repo for IAC modernization 
+Terragrunt file
+Common.hcl
+Terraform setup Terragrunt file(1).txt
+Document
+go through this
+Today 11:10 AM
+
+Yep, Cherry. These screenshots add an important clarification: the IaC repo contains two generations/configurations of the AKS platform, plus a separate Databricks/data-platform network. The AKS/ screenshots you just shared are not identical to the AKS-002/ cluster we've been mapping.
+
+The first big distinction
+
+You effectively have:
+
+pss_devops_modernization_iac/
+│
+├── AKS/
+│   └── older / first platform configuration
+│
+└── AKS-002/
+    └── current IPS FusionHub configuration
+
+The project cluster we've been focusing on is:
+
+aks-platform-nonprod-westus-002
+
+and that comes from AKS-002/.
+
+The newly shared AKS/terragrunt.hcl uses a different Azure/networking setup.
+
+AKS/ architecture
+
+From these screenshots, AKS/ has:
+
+AKS
+│
+├── system
+├── argocd
+├── keycloak
+└── reactpool
+
+instead of the newer:
+
+AKS-002
+│
+├── system
+├── argocd
+├── keycloak
+└── ipsfusionhub
+
+That is probably the single most useful distinction.
+
+AKS/ node pools
+
+The visible settings show roughly:
+
+Pool	Scaling	VM	Max pods	Taint
+system	fixed 1	Standard_D4s_v3	not shown here	none shown
+argocd	1 → 2	Standard_D4s_v3	30	dedicated=argocd:NoSchedule
+keycloak	1 → 2	Standard_D4s_v3	30	dedicated=keycloak:NoSchedule
+reactpool	fixed 1	Standard_D4s_v3	11	none shown
+
+So the earlier architecture seems more oriented around:
+
+React/front-end workloads
+        ↓
+reactpool
+
+while the newer cluster has:
+
+FusionHub workloads
+        ↓
+ipsfusionhub
+
+That looks like a platform evolution rather than just a rename.
+
+Networking difference is significant
+
+The older AKS/ configuration hard-codes:
+
+VNET-SHARED-QA-WESTUS-002
+
+and subnet names such as:
+
+argocd-nodepool-001
+ips-fusionhub-shell_subnet
+
+The newer AKS-002/ consumes network values much more centrally through:
+
+env.hcl
+    ↓
+common.hcl
+    ↓
+AKS-002
+
+That makes the newer design easier to maintain.
+
+So conceptually:
+
+OLDER
+AKS/
+ ↓
+hard-coded VNet/subnet values
+
+NEWER
+AKS-002/
+ ↓
+common.hcl
+ ↓
+env.hcl
+ ↓
+centralized environment config
+Managed identity also differs
+
+The older AKS/ appears to use a user-assigned identity around:
+
+pss-cf-argocd-dev-westus-001
+
+from a resource group around:
+
+rg-pss-shared-argocd-dev-westus-001
+
+The AKS-002/ cluster uses a different platform-specific managed-identity configuration.
+
+So these aren't just two folders pointing at exactly the same cluster.
+
+They represent different infrastructure instances/configurations.
+
+Databricks is a separate infrastructure branch
+
+The Databricks screenshots give us a clean picture.
+
+It uses:
+
+Databricks/terragrunt.hcl
+        ↓
+Reusable module
+Databricks/Azure-Databricks
+
+and is placed in:
+
+rg-ips-platform-nonprod-westus-001
+West US
+
+with:
+
+resource_prefix = databricks-platform
+SKU             = premium
+
+The managed resource group appears to be:
+
+databricks-platform-nonprod-westus-001
+
+with a corresponding NSG.
+
+Databricks networking
+
+This is particularly interesting.
+
+The workspace is VNet injected.
+
+The screenshots show roughly:
+
+DBX-PLATFORM-SHARED-WESTUS
+│
+├── public-subnet
+├── private-subnet
+└── private-endpoints
+
+and:
+
+databricks_public_access_enabled = false
+no_public_ip                      = true
+
+So architecturally:
+
+Azure Databricks
+       │
+       ▼
+DBX-PLATFORM-SHARED-WESTUS
+       │
+       ├── public delegated subnet
+       ├── private delegated subnet
+       └── private endpoint subnet
+
+Despite the name public-subnet, the configuration itself says Databricks public access is disabled and nodes don't get public IPs.
+
+That's an important distinction:
+
+"public subnet" here is a Databricks workspace subnet role/name, not proof that the workspace is internet-public.
+
+Databricks and Storage now look much more related
+
+Your Storage Account is:
+
+dbxplatformdevwestus001
+
+and has:
+
+StorageV2
+HNS = true
+public network access = false
+
+That strongly suggests a data-platform relationship with Databricks based on naming and configuration.
+
+We can now draw a likely platform grouping:
+
+          DATA PLATFORM
+               │
+       ┌───────┴────────┐
+       ▼                ▼
+  Databricks         Storage
+       │        dbxplatformdevwestus001
+       │                │
+       │              HNS
+       │                │
+       └──────────► ADLS Gen2-style storage
+
+But I would still keep the arrow labeled likely/inferred until we see an explicit storage reference from Databricks or application configuration.
+
+The IaC screenshots don't directly show Databricks consuming that account.
+
+Storage private-endpoint question remains
+
+The Storage config still shows:
+
+public_network_access_enabled = false
+
+but:
+
+private_endpoints = {}
+
+in the active block.
+
+So that remains an unresolved network question.
+
+Either:
+
+another mechanism creates the private endpoint
+
+or:
+
+another resource/pipeline config handles connectivity
+
+or:
+
+the storage configuration is incomplete / awaiting further setup
+
+We shouldn't guess which yet.
+
+Updated infrastructure architecture
+
+Now I would divide the IaC repo into two logical domains:
+
+pss_devops_modernization_iac
+│
+├──────────────── PLATFORM / APPLICATION ────────────────┐
+│                                                       │
+├── AKS/                                                │
+│   └── older cluster                                   │
+│       ├── system                                      │
+│       ├── argocd                                      │
+│       ├── keycloak                                    │
+│       └── reactpool                                   │
+│                                                       │
+├── AKS-002/                                            │
+│   └── current FusionHub cluster                       │
+│       ├── system                                      │
+│       ├── argocd                                      │
+│       ├── keycloak                                    │
+│       └── ipsfusionhub                                │
+│                                                       │
+├── ACR / ACR-002                                       │
+├── KeyVault                                            │
+├── Managed-Identity                                    │
+├── PostgreSQL                                          │
+│                                                       │
+└───────────────────────────────────────────────────────┘
+ 
+┌──────────────────── DATA PLATFORM ────────────────────┐
+│                                                       │
+├── Databricks                                          │
+│       └── DBX-PLATFORM-SHARED-WESTUS                  │
+│           ├── public-subnet                           │
+│           ├── private-subnet                          │
+│           └── private-endpoints                       │
+│                                                       │
+└── Storageaccount                                      │
+        └── dbxplatformdevwestus001                     │
+            └── HNS / ADLS Gen2-style storage           │
+                                                        │
+└───────────────────────────────────────────────────────┘
+And for your actual IPS FusionHub work
+
+Keep your attention on this branch:
+
+AKS-002
+        ↓
+aks-platform-nonprod-westus-002
+        │
+        ├── system
+        ├── argocd
+        ├── keycloak
+        └── ipsfusionhub
+
+The AKS/ folder is still useful because it shows how the platform evolved, but you don't want to accidentally troubleshoot the reactpool configuration when your live FusionHub cluster uses ipsfusionhub.
+
+That's the kind of repo banana peel that quietly eats half a debugging afternoon. 🍌
+
+UIER
+
+Understanding: The repo contains two AKS configurations. AKS/ uses a reactpool and older hard-coded networking, while AKS-002/ is the current FusionHub cluster using ipsfusionhub and more centralized environment configuration.
+
+Implementation: Both use the reusable AKS Terraform module, dedicated Argo CD/Keycloak pools, Azure networking and managed identities. Databricks separately uses VNet injection with dedicated public/private workspace subnets.
+
+Execution: Terragrunt loads the environment/project framework, calls the corresponding Terraform module, and provisions these different Azure infrastructure stacks.
+
+Results: For your current AKS architecture and certificate work, AKS-002 + ACR-002 + GitOps cluster path aks-platform-nonprod-westus-002 are the primary resources to follow.
+
+Got it, Cherry. These screenshots complete several more pieces of the IaC picture. The most useful new information is around Managed Identity, Key Vault, PostgreSQL, and Storage, and they connect directly back into the AKS architecture we built earlier.
+
+The updated platform relationship now looks like this:
+
+                    pss_devops_modernization_iac
+                               │
+                               ▼
+                         Terragrunt
+                               │
+                 pss_fabric_azure_modules_iac
+                               │
+                               ▼
+                             Azure
+                               │
+        ┌──────────────┬───────┼──────────┬──────────────┐
+        │              │       │          │              │
+        ▼              ▼       ▼          ▼              ▼
+       AKS            ACR   Key Vault   PostgreSQL   Managed Identity
+        │                      │            │              │
+        │                      │            │              │
+        │                      │            │              └── Azure auth
+        │                      │            │
+        │                      │            └── Keycloak DB
+        │                      │
+        │                      └── secrets / certs
+        │
+        └── system / argocd / keycloak / ipsfusionhub
+Managed Identity
+
+The Managed-Identity/terragrunt.hcl uses the shared reusable module:
+
+Identity/Managed_identity
+
+and the configuration shows:
+
+resource group:
+rg-ips-platform-nonprod-westus-001
+
+environment:
+nonprod
+
+instance:
+002
+
+resource prefix:
+pss-cf-platform
+
+So this is clearly part of the same 002 platform generation we've been following.
+
+Conceptually:
+
+Terragrunt
+   ↓
+Managed Identity module
+   ↓
+User Assigned Managed Identity
+   ↓
+Azure services authenticate without passwords
+
+That identity can then be granted roles against things such as:
+
+ACR
+Key Vault
+Networking
+Storage
+other Azure resources
+
+The screenshot alone doesn't prove every role assignment, so I wouldn't yet say, for example, "this exact identity is definitely the one pulling from ACR." We still need the role-assignment side or module implementation to prove that.
+
+Key Vault
+
+This is now much clearer.
+
+The configuration uses:
+
+Security/Keyvault
+
+and the resource naming input is:
+
+resource_prefix = kv-ips
+
+with:
+
+resource group:
+rg-ips-platform-nonprod-westus-001
+
+location:
+westus
+
+Networking:
+
+public network access = false
+
+VNet:
+VNET-PLATFORM-SHARED-WESTUS
+
+subnet:
+private-endpoints
+
+So the intended Key Vault architecture is:
+
+VNET-PLATFORM-SHARED-WESTUS
+           │
+           └── private-endpoints
+                    │
+                    ▼
+                 Key Vault
+                    │
+           Public access disabled
+
+That aligns nicely with the certificate architecture we already found.
+
+Key Vault authorization model
+
+The screenshot shows:
+
+enable_rbac_authorization = true
+
+That's significant.
+
+It means authorization is intended to use Azure RBAC, rather than the older Key Vault access-policy model.
+
+You can see why the following arrays are empty:
+
+key_permissions
+secret_permissions
+storage_permissions
+
+because the comment itself indicates those permission lists are ignored when RBAC authorization is enabled.
+
+So the model is:
+
+Identity
+   ↓
+Azure RBAC Role
+   ↓
+Key Vault
+   ↓
+Secrets / Certificates / Keys
+
+rather than:
+
+Identity
+   ↓
+Key Vault access policy
+
+That's useful when troubleshooting a 403.
+
+Your first question becomes:
+
+"Which Azure RBAC role does this identity have on the vault?"
+
+not:
+
+"Which Key Vault access policy is missing?"
+
+Key Vault isn't creating keys here
+
+The active config shows essentially:
+
+key_names = {}
+
+So from these screenshots, this Terragrunt unit is primarily provisioning/configuring the vault itself.
+
+It's not currently creating explicit Key Vault keys in the active configuration.
+
+The commented example beneath it is just a template for how keys could be created.
+
+That's an important distinction.
+
+PostgreSQL architecture
+
+This is a big one because it connects directly to Keycloak.
+
+The Terragrunt module is:
+
+Databases/PostgreSQL-Flexible-Server
+
+and naming is approximately:
+
+resource_prefix = psql-platform
+env             = nonprod
+instance        = 002
+
+The actual database configuration shown is roughly:
+
+PostgreSQL Flexible Server
+│
+├── Version: 16
+├── SKU: GP_Standard_D2s_v3
+├── Storage: 32768 MB
+├── Backup retention: 14 days
+├── Geo-redundant backup: false
+├── Auto grow: true
+└── Public network access: false
+
+Most importantly, there's a database:
+
+keycloak
+
+with:
+
+charset   = UTF8
+collation = en_US.utf8
+
+So now we can directly connect:
+
+Keycloak Pod
+     │
+     │ DB connection
+     ▼
+PostgreSQL Flexible Server
+     │
+     └── database: keycloak
+
+This confirms the architecture we've been inferring from the Keycloak configuration.
+
+Keycloak's persistent identity/authentication data lives in PostgreSQL, not in the pod filesystem.
+
+PostgreSQL is private
+
+The config shows:
+
+public_network_access_enabled = false
+
+and a delegated subnet:
+
+postgres-db
+
+with:
+
+private DNS zone:
+privatelink.postgres.database.azure.com
+
+So the intended access path is approximately:
+
+AKS / application
+        │
+        ▼
+Azure VNet
+        │
+        ▼
+Private DNS
+        │
+        ▼
+PostgreSQL private address
+        │
+        ▼
+PostgreSQL Flexible Server
+
+No public database endpoint should be required for normal application traffic.
+
+One PostgreSQL detail I would verify
+
+There's an interesting value in the screenshot:
+
+private_dns_zone_resource_group =
+VNET-SHARED-DEV-EASTUS
+
+while much of this platform is clearly:
+
+West US
+
+I would not correct that silently.
+
+It might be intentional because the private DNS zone is centralized/shared, or it might be historical configuration.
+
+That is absolutely worth a KT question:
+
+"Why is the PostgreSQL private DNS zone resource group referencing the East US shared network while this platform is deployed in West US?"
+
+Could be perfectly valid, but it deserves explanation.
+
+Storage Account
+
+The Storage Account unit uses:
+
+Storage/Storage_account
+
+from the reusable module repo.
+
+The active configuration we've seen across the screenshots gives us:
+
+dbxplatformdevwestus001
+
+with:
+
+StorageV2
+Standard
+LRS
+Cool
+TLS 1.2 minimum
+HNS enabled
+public access disabled
+
+HNS is the important clue:
+
+HNS = Hierarchical Namespace
+
+which turns Blob Storage into the data structure commonly used for ADLS Gen2 scenarios.
+
+So the likely data-platform relationship is:
+
+Azure Databricks
+      │
+      ▼
+ADLS Gen2-style Storage
+dbxplatformdevwestus001
+
+I still call that connection likely, not fully proven from these particular screenshots, because we haven't seen a Databricks config explicitly referencing this Storage Account by name.
+
+Storage resources are currently mostly empty
+
+The configuration shows things such as:
+
+containers   = {}
+file_shares  = {}
+queues       = {}
+tables       = {}
+
+and:
+
+private_endpoints = {}
+
+So this Terragrunt configuration appears to provision the Storage Account foundation, while specific data-plane objects may either:
+
+be created elsewhere,
+be added later,
+or be created dynamically by another platform/application.
+
+Don't interpret those empty blocks as "Azure Storage doesn't support them." They simply aren't configured here.
+
+Important security observation
+
+One screenshot visibly contains a PostgreSQL administrator password in the Terragrunt configuration.
+
+I won't repeat it.
+
+Architecturally, that's something I'd flag because secrets generally shouldn't be stored directly in Git repository IaC files.
+
+A safer pattern would be:
+
+GitHub Actions / secret store
+            │
+            ▼
+       Terraform input
+
+or:
+
+Azure Key Vault
+      │
+      ▼
+pipeline/runtime retrieval
+      │
+      ▼
+Terraform
+
+rather than:
+
+Git
+ ↓
+plaintext database password
+
+This is worth clarifying with the team because the same platform already has Key Vault available.
+
+Updated project architecture
+
+Now the project looks like this:
+
+                         AZURE NONPROD PLATFORM
+                                  │
+                                  ▼
+                 rg-ips-platform-nonprod-westus-001
+                                  │
+          ┌───────────────────────┼──────────────────────┐
+          │                       │                      │
+          ▼                       ▼                      ▼
+ Managed Identity              Key Vault             PostgreSQL
+ pss-cf-platform...             kv-ips...         Flexible Server
+          │                       │                      │
+          │                       │                      │
+          │                  Secrets/Certs          keycloak DB
+          │                       │                      │
+          └──────────────┐        │        ┌─────────────┘
+                         ▼        ▼        ▼
+                   ┌─────────────────────────────┐
+                   │ AKS                         │
+                   │                             │
+                   │ system                      │
+                   │ argocd                      │
+                   │ keycloak                    │
+                   │ ipsfusionhub                │
+                   └─────────────┬───────────────┘
+                                 │
+                                 ▼
+                         Kubernetes workloads
+                                 │
+                                 ▼
+                        AKS-managed Istio
+                                 │
+                                 ▼
+                    dev.ipsfusionhub.honeywell.com
+
+And separately, but still in the same IaC estate:
+
+DATA PLATFORM
+
+Databricks
+    │
+    ▼
+DBX-PLATFORM-SHARED-WESTUS
+    │
+    ├── public delegated subnet
+    ├── private delegated subnet
+    └── private endpoint subnet
+
+            +
+            
+Storage
+dbxplatformdevwestus001
+HNS enabled
+public access disabled
+The big conceptual payoff
+
+You can now classify almost everything in this repo into one of five buckets:
+
+Layer	Examples
+Compute	AKS, Databricks
+Image/Artifact	ACR
+Identity/Security	Managed Identity, Key Vault
+Data	PostgreSQL, Storage
+Platform control	Terragrunt, Terraform modules, GitHub Actions, Argo CD
+
+That gives you a much better troubleshooting map.
+
+If Keycloak can't start, you think:
+
+Pod
+→ secret
+→ Key Vault
+→ DB credentials
+→ PostgreSQL
+→ network/private DNS
+
+If an image won't pull, you think:
+
+Pod
+→ ACR
+→ DNS/private endpoint
+→ managed identity / AcrPull
+
+If HTTPS fails, you think:
+
+DNS
+→ internal Istio
+→ TLS Secret
+→ shared certificate workflow
+→ Key Vault certificate
+
+That's system knowledge, not just YAML knowledge. ⚙️
+
+UIER
+
+Understanding: These screenshots fill in the supporting services surrounding AKS: Managed Identity, private Key Vault, private PostgreSQL, and Storage.
+
+Implementation: Each uses a standardized reusable Terraform module through Terragrunt, while environment and module settings come from the shared HCL framework.
+
+Execution: Terragrunt → Terraform module → Azure resource creation → AKS workloads consume those external Azure services.
+
+Results: We can now trace Keycloak from Pod → Key Vault secrets → private PostgreSQL, and the platform from AKS → Managed Identity → Azure resources, while also identifying a few KT items such as the PostgreSQL DNS-zone placement and exact role assignments.
+
+Yep, Cherry. I went through these new screenshots. They essentially give us the complete AKS-002/terragrunt.hcl configuration, so we can now treat this as the main IaC definition for the FusionHub cluster rather than relying on inference.
+
+The most important finding is that AKS-002 maps cleanly to:
+
+aks-platform-nonprod-westus-002
+
+and its architecture is now pretty well nailed down.
+
+Confirmed AKS-002 architecture
+Azure
+└── rg-ips-platform-nonprod-westus-001
+    │
+    └── aks-platform-nonprod-westus-002
+        │
+        ├── Private AKS
+        ├── Azure CNI
+        ├── Azure Network Policy
+        ├── User Defined Routing
+        ├── User Assigned Managed Identity
+        ├── AKS-managed Istio
+        │
+        ├── system node pool
+        ├── argocd node pool
+        ├── keycloak node pool
+        └── ipsfusionhub node pool
+Cluster-level configuration
+
+From the screenshots:
+
+resource_prefix = "aks-platform"
+env             = "nonprod"
+instance        = "002"
+
+aks_version   = "1.34.4"
+sku_tier      = "Free"
+identity_type = "UserAssigned"
+
+The managed identity configured for this cluster is:
+
+pss-cf-platform-nonprod-westus-002
+
+in:
+
+rg-ips-platform-nonprod-westus-001
+
+So the basic relationship is:
+
+AKS
+ ↓
+User Assigned Managed Identity
+ ↓
+Azure RBAC / Azure resources
+Private cluster setup
+
+The configuration explicitly shows:
+
+private_cluster_enabled           = true
+private_cluster_public_fqdn_enabled = true
+
+So this is configured as a private AKS cluster.
+
+The node/network configuration comes from the shared common.hcl:
+
+vnet_name             = include.common.locals.vnet_name
+subnet_name           = include.common.locals.svc_subnet_name
+subnet_resource_group = include.common.locals.vnet_resource_group_name
+
+Meaning AKS-002 itself doesn't hard-code the main VNet values. It inherits them from:
+
+env.hcl
+  ↓
+common.hcl
+  ↓
+AKS-002
+
+That's one of the main improvements over the older AKS/ folder.
+
+Networking
+
+The screenshots confirm:
+
+network_plugin    = "azure"
+service_cidr      = "10.0.0.0/16"
+dns_service_ip    = "10.0.0.10"
+load_balancer_sku = "standard"
+outbound_type     = "userDefinedRouting"
+network_policy    = "azure"
+
+So:
+
+                    AKS networking
+                         │
+        ┌────────────────┼────────────────┐
+        ▼                ▼                ▼
+     Azure CNI      Azure Network     UDR outbound
+                       Policy
+        │
+        ▼
+ Kubernetes Service CIDR
+      10.0.0.0/16
+
+ CoreDNS/service DNS
+      10.0.0.10
+
+userDefinedRouting is important because it means outbound traffic is expected to follow the enterprise network routing design rather than AKS managing normal outbound SNAT itself.
+
+Node pool 1: system
+
+The default pool is:
+
+system
+
+with:
+
+VM             Standard_D4s_v3
+Nodes          1
+Autoscaling    disabled
+Min            1
+Max            1
+OS             Ubuntu
+Disk           128 GB
+Kubernetes     1.34.4
+VMSS           yes
+Zones          none configured
+
+So:
+
+system
+  │
+  └── Kubernetes/platform system workloads
+
+This pool isn't intended for your main FusionHub applications.
+
+Node pool 2: Argo CD
+
+Confirmed configuration:
+
+argocd
+├── Standard_D4s_v3
+├── initial nodes: 1
+├── autoscaling: enabled
+├── minimum: 1
+├── maximum: 2
+├── mode: User
+├── max pods: 30
+├── disk: 128 GB
+└── Ubuntu Linux
+
+The critical taint is:
+
+dedicated=argocd:NoSchedule
+
+So:
+
+argocd node
+    │
+    ├── taint
+    │   dedicated=argocd:NoSchedule
+    │
+    └── only workloads with the corresponding
+        toleration should be scheduled here
+
+This isolates the GitOps control-plane workload from normal application pods.
+
+Node pool 3: Keycloak
+
+The latest AKS-002 screenshots clearly show:
+
+name                 = "keycloak"
+vm_size              = "Standard_D4s_v3"
+node_count           = 1
+auto_scaling_enabled = false
+min_count            = 1
+max_count            = 1
+mode                 = "User"
+
+with:
+
+dedicated=keycloak:NoSchedule
+
+and:
+
+max_pods = 20
+
+So our definitive view should be:
+
+keycloak
+├── 1 fixed node
+├── no autoscaling
+├── Standard_D4s_v3
+├── User pool
+├── max pods = 20
+├── Ubuntu
+├── 128 GB OS disk
+└── dedicated=keycloak:NoSchedule
+
+There's also a dedicated subnet input:
+
+keycloak-nodepool
+
+That means isolation isn't only done through Kubernetes scheduling. There's also an Azure networking boundary for the pool.
+
+And this matches the Kubernetes manifests:
+
+nodeSelector:
+  agentpool: keycloak
+
+plus Keycloak's toleration.
+
+So:
+
+Keycloak StatefulSet
+       │
+       ├── nodeSelector
+       └── toleration
+              │
+              ▼
+       keycloak node pool
+              │
+              ▼
+       keycloak-nodepool subnet
+Node pool 4: IPS FusionHub
+
+This is the actual application workload pool:
+
+ipsfusionhub
+
+The screenshots confirm:
+
+vm_size              = "Standard_D4s_v3"
+node_count           = 1
+auto_scaling_enabled = true
+min_count            = 1
+max_count            = 3
+mode                 = "User"
+
+node_taints = []
+max_pods    = 15
+
+Network placement:
+
+SUBNET-SHARED-IPS-FUSION
+
+So:
+
+ipsfusionhub
+├── autoscaling 1 → 3
+├── Standard_D4s_v3
+├── max 15 pods/node
+├── Ubuntu
+├── User pool
+├── no custom taint
+└── SUBNET-SHARED-IPS-FUSION
+
+That explains why the Azure Portal showed:
+
+Target nodes: 2
+
+even though Terragrunt says:
+
+node_count = 1
+min = 1
+max = 3
+
+The important concept is:
+
+Terragrunt defines allowed range
+          1 ───── 3
+               ▲
+               │
+      autoscaler currently
+          selected 2
+Node labels
+
+All four pools get:
+
+environment = nonprod
+team        = devops
+
+So:
+
+system
+argocd
+keycloak
+ipsfusionhub
+
+all have labels along the lines of:
+
+environment: nonprod
+team: devops
+
+This matches exactly what you saw in Azure Portal.
+
+Istio configuration
+
+This part is extremely important for your SSL/certificate work.
+
+The cluster itself enables:
+
+service_mesh_profile = {
+    mode                             = "Istio"
+    istio_revisions                  = ["asm-1-29"]
+    external_ingress_gateway_enabled = false
+    internal_ingress_gateway_enabled = true
+}
+
+Therefore:
+
+AKS
+ │
+ └── Managed Istio
+       │
+       ├── External gateway ❌
+       │
+       └── Internal gateway ✅
+
+This directly explains the GitOps Gateway selector:
+
+selector:
+  istio: aks-istio-ingressgateway-internal
+
+The responsibilities split cleanly:
+
+AKS Terragrunt
+    │
+    └── enables Istio + internal gateway
+
+GitOps
+    │
+    ├── Gateway
+    ├── VirtualService
+    ├── hosts
+    ├── TLS
+    └── routes
+Security and RBAC
+
+The screenshots also confirm:
+
+role_based_access_control_enabled = true
+
+and:
+
+azure_ad_rbac = {
+    tenant_id          = ...
+    azure_rbac_enabled = true
+}
+
+plus:
+
+Azure Policy     enabled
+Local accounts   disabled
+Linux profile    enabled
+Windows profile  disabled
+Run command      enabled
+
+That's an enterprise-focused security posture:
+
+Engineer
+   ↓
+Microsoft Entra ID
+   ↓
+Azure RBAC
+   ↓
+AKS
+
+rather than using unmanaged local Kubernetes credentials.
+
+Key Vault Secrets Provider
+
+This is also explicitly configured:
+
+key_vault_secrets_provider_config = {
+    secret_rotation_enabled  = true
+    secret_rotation_interval = "2m"
+}
+
+So AKS has Key Vault CSI/secrets-provider functionality with automatic rotation enabled.
+
+Keep the two secret mechanisms separate:
+
+Application secret path
+───────────────────────
+Key Vault
+   ↓
+AKS Secrets Store CSI
+   ↓
+SecretProviderClass
+   ↓
+Pod
+
+versus:
+
+Ingress certificate path
+────────────────────────
+Key Vault
+   ↓
+Shared GitHub workflow
+   ↓
+Kubernetes TLS Secret
+   ↓
+Istio Gateway
+
+They both start with Key Vault, but they're not the same pipeline.
+
+A few optional cluster settings
+
+The screenshots also show:
+
+automatic_upgrade_channel = stable
+azure_policy_enabled      = true
+local_account_disabled    = true
+enable_linux_profile      = true
+enable_windows_profile    = false
+run_command_enabled       = true
+image_cleaner_enabled     = false
+workload_identity_enabled = false
+log_analytics_workspace   = null
+
+The last two are worth remembering.
+
+Workload Identity
+workload_identity_enabled = false
+
+So don't assume applications are currently using Azure Workload Identity.
+
+Your workloads are clearly using other identity/secrets mechanisms.
+
+Log Analytics
+log_analytics_workspace_id = null
+
+At least in this Terragrunt configuration, a Log Analytics workspace is not being explicitly supplied through this setting.
+
+We'd need to inspect monitoring configuration elsewhere before deciding what AKS observability setup is actually active.
+
+Updated node pool picture
+
+Your definitive AKS-002 compute architecture is now:
+
+              aks-platform-nonprod-westus-002
+                           │
+        ┌──────────────────┼──────────────────┐
+        │                  │                  │
+        ▼                  ▼                  ▼
+     system             argocd            keycloak
+     1 node             1 → 2             1 node
+     fixed              autoscale          fixed
+     D4s_v3             D4s_v3             D4s_v3
+                                            │
+                                            │ dedicated
+                                            ▼
+                                      Keycloak pods
+
+                           │
+                           ▼
+                     ipsfusionhub
+                        1 → 3
+                       D4s_v3
+                    autoscaling
+                           │
+          ┌────────────────┼────────────────┐
+          ▼                ▼                ▼
+        Shell            Admin            Agent
+          │                                  │
+          └──────────── Dashboard ───────────┘
+
+Then traffic comes in separately:
+
+dev.ipsfusionhub.honeywell.com
+            │
+            ▼
+      Internal DNS
+            │
+            ▼
+       10.47.180.223
+            │
+            ▼
+ AKS-managed internal Istio
+            │
+         HTTPS 443
+            │
+      TLS termination
+            │
+            ▼
+      VirtualService
+            │
+     path-based routing
+            │
+            ▼
+ Kubernetes Services
+            │
+            ▼
+           Pods
+
+And deployment comes in through another path:
+
+Source GitHub
+    ↓
+CI
+    ↓
+ACR-002
+    ↓
+GitOps repo
+    ↓
+Argo CD
+    ↓
+AKS
+
+So we now have the three dimensions of AKS clearly separated:
+
+Infrastructure
+Terragrunt → Terraform → AKS
+
+Deployment
+GitHub → ACR → GitOps → Argo CD → AKS
+
+Runtime
+DNS → Istio → Service → Pod
+
+That's the version of the architecture I'd keep as your master mental model.
