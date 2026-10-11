@@ -61,4 +61,13 @@ Learner completion is separate from successful agent checks.
 - Acceptance: the learner explains input validation, HTTP status versus order status, where records live, and the restart result. Later deployment must demonstrate the same create/lookup behavior from Minikube.
 - Authorization/dependencies: source creation and standing learning-repo commit/push are authorized. Docker and Kubernetes implementation is deferred by the latest user instruction. No activation token is needed for this memory-only preview.
 
+### Follow-up: next learning session, 2026-10-11
+
+Verified source delivery: e83ec1000cd4680af4dbbe83b23d82d34a53c03c was pushed to origin/main; local and remote revision matched.
+The user asked what to do next. Recommended immediate lesson: read Application Teacher Sections 1–3, trace HTML to JavaScript to Python, then practise create, lookup, unknown ID and process restart using the local preview.
+Explain request/response, validation, HTTP status and temporary memory before adding another technology.
+Stage 0 and Stage 1 learner checkpoints remain open; revisit those explanations before advancing the infrastructure course.
+Later sequence: write Dockerfiles and run containers together; deploy to Minikube; verify the external LocalStack route; add storage, infrastructure provisioning, worker and GitOps in separate lessons.
+This follow-up records guidance only. No preview, Docker build, Kubernetes operation, storage integration or learner checkpoint was executed.
+
 Next task: Not assigned.
