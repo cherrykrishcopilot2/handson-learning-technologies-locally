@@ -74,4 +74,13 @@ The full inspection and state-only check already recorded above provide the exec
 Generated readable copies remain local and ignored by Git.
 This note records the pre-commit review. Git history and the remote branch provide publication evidence after the push.
 
+### Follow-up: 2026-10-11 - Standing commit and push permission
+
+Observed: readable-folder changes were committed and pushed to main as 870b55741033523f9a8e6400164d142e0b096472.
+The remote branch matched that commit and the working tree was clean.
+The user then gave standing permission to commit and push subsequent learning work in this repository without repeated confirmation.
+This preference is recorded in AGENTS.md and applies to handson-learning-technologies-locally.
+System sandbox permissions still apply.
+This follow-up changes instructions and audit prose only. No lab command or infrastructure change is required.
+
 Next task: Not assigned.

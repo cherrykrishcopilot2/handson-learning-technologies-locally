@@ -37,6 +37,15 @@ Handle absent files by inspecting those that are available.
 The user should receive prepared readable copies without requesting or running inspection each time.
 Apply this convention to later stage inspection tools when their generated files need explanations.
 
+## Commit and push preference
+
+The user gave standing permission on 2026-10-11 to commit and push learning work in this repository.
+Repository: https://github.com/cherrykrishcopilot2/handson-learning-technologies-locally
+Review relevant changes and complete the necessary checks, then commit and push to the current intended branch.
+Do not ask for commit or push confirmation each time.
+Record the result in the task documentation and report the commit and push outcome.
+System sandbox permissions still apply.
+
 ## Progress records
 
 Update the relevant stage file under Goal and its task record under tracebility-doc.
