@@ -2,6 +2,12 @@
 
 [Stage goals](../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md) · [Goals index](<../../Goal/0) goals.md>) · [Task evidence](../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md)
 
+## How to read the code
+
+The four HCL files contain explanations beside each block and setting.
+Read the comments before you run a command.
+See the [comment standard](../../LEARNING_CODE_STANDARD.md) and [lock file guide](LOCK_FILE_GUIDE.md).
+
 ## What you are learning
 
 Terraform describes desired infrastructure, compares it with state and the live API, and proposes changes.
@@ -28,10 +34,15 @@ The prepared tool is installed in a versioned user-local directory; global PATH 
 
 ```powershell
 # Open PowerShell in this labs/stage-01-terraform directory.
+# Set the executable path for Terraform 1.16.5 in the local application directory.
 $tf = Join-Path $env:LOCALAPPDATA 'hands-on-learning\tools\terraform\1.16.5\terraform.exe'
+# Display the Terraform executable version.
 & $tf version
+# Inspect the lifecycle services for the profile named minikube.
 minikube status --profile=minikube
+# Use the minikube context to inspect node readiness.
 kubectl --context=minikube get nodes
+# Display the sandbox name if it exists. Return no name if it is absent.
 kubectl --context=minikube get namespace platform-iac-lab --ignore-not-found -o name
 ```
 
@@ -44,8 +55,11 @@ The last command must return no namespace before your first apply. If it exists 
 Predict: initialization downloads a provider; it does not create the namespace.
 
 ```powershell
+# Download the required provider and prepare this directory. This command does not create the namespace.
 & $tf init
+# Check the HCL layout without changing the files.
 & $tf fmt -check
+# Check the configuration structure and provider arguments. This command does not prove cluster readiness.
 & $tf validate
 ```
 
@@ -56,7 +70,9 @@ Explain the difference between Terraform itself and its provider.
 Predict: exactly one namespace will be created.
 
 ```powershell
+# Save the proposed creation changes to a plan file. This command does not apply them.
 & $tf plan '-out=create.tfplan'
+# Display the saved plan so you can inspect its changes before apply.
 & $tf show create.tfplan
 ```
 
@@ -65,11 +81,17 @@ Check the context in configuration and namespace name before applying. Read ever
 ### 3. Apply and inspect state
 
 ```powershell
+# Apply the saved creation plan to create the declared namespace.
 & $tf apply create.tfplan
+# Inspect the namespace and its current labels through the Kubernetes API.
 kubectl --context=minikube get namespace platform-iac-lab --show-labels
+# Display the output values from the local Terraform state.
 & $tf output
+# Display the resource addresses recorded in local state.
 & $tf state list
+# Display the stored attributes for the namespace resource.
 & $tf state show kubernetes_namespace_v1.lab
+# Compare configuration, state, and the live object. A matching object needs no changes.
 & $tf plan
 ```
 
@@ -80,11 +102,17 @@ Explain why the next plan should report no changes. State maps Terraform's addre
 Predict: changing the label outside Terraform creates drift; the next plan proposes an in-place update.
 
 ```powershell
+# Change only the exercise label outside Terraform. The overwrite option permits changing an existing value.
 kubectl --context=minikube label namespace platform-iac-lab exercise=changed-outside-terraform --overwrite
+# Save the proposed changes that restore the desired label value.
 & $tf plan '-out=repair.tfplan'
+# Display the saved plan so you can inspect its changes before apply.
 & $tf show repair.tfplan
+# Apply the saved repair plan to restore the declared label.
 & $tf apply repair.tfplan
+# Inspect the namespace and its current labels through the Kubernetes API.
 kubectl --context=minikube get namespace platform-iac-lab --show-labels
+# Compare configuration, state, and the live object. A matching object needs no changes.
 & $tf plan
 ```
 
@@ -95,11 +123,17 @@ Explain which label is desired and why applying the plan repairs the difference 
 First confirm no workload was added during the exercise:
 
 ```powershell
+# Inspect Pods only in the sandbox namespace before deletion.
 kubectl --context=minikube -n platform-iac-lab get pods
+# Save a plan to delete all resources managed by this directory. Inspect the namespace before apply.
 & $tf plan -destroy '-out=destroy.tfplan'
+# Display the saved plan so you can inspect its changes before apply.
 & $tf show destroy.tfplan
+# Apply the saved deletion plan. Namespace deletion also deletes its contents.
 & $tf apply destroy.tfplan
+# Display the sandbox name if it exists. Return no name if it is absent.
 kubectl --context=minikube get namespace platform-iac-lab --ignore-not-found -o name
+# Display the resource addresses recorded in local state.
 & $tf state list
 ```
 

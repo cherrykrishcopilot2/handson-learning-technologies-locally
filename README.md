@@ -6,6 +6,7 @@ A progressive hands-on course using Docker, Minikube, Terraform, Terragrunt, Kub
 
 - [Stage goals and checklists](<Goal/0) goals.md>): learning progress and completion evidence.
 
+- [Code comment standard](LEARNING_CODE_STANDARD.md): simple explanations beside code.
 - [Learning plan](Goal/LEARNING_PLAN.md): ordered stages and completion checkpoints.
 - [Stage 1 Terraform lab](labs/stage-01-terraform/README.md): namespace lifecycle, drift repair and learning exercises.
 - [Task index](<tracebility-doc/0) task.md>): implementation evidence and handover.

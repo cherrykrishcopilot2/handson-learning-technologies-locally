@@ -73,4 +73,8 @@ Understand: configuration declares the desired label. Execute: create, inspect, 
 - Acceptance: record the learner's explanations and successful repeat/recovery, then update stage and goals indexes. Agent execution alone does not complete learning.
 - Authorization/dependencies: the user authorized pushing documentation and starting Stage 1; approvals covered local tool download and lab operations. Stage 2 remains planned and was not executed.
 
-Next task: Not assigned.
+### Follow-up: 2026-10-11
+
+The tested Stage 1 lab was committed and pushed as `a5cd584a736b219f0456c5f7f2212eb63c0ffc03`. The user requested ASD-STE100 explanations beside code. [Task 006](TASK-006-ADD-SIMPLE-CODE-COMMENTS.md) adds those explanations. The learner checkpoint remains pending.
+
+Next task: 006 - Add simple code comments for learning.

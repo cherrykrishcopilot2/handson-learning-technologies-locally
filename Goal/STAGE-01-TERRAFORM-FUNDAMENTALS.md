@@ -26,6 +26,12 @@ Status: Runtime lifecycle complete; learner checkpoint pending.
 - [ ] Explain the plan and state in your own words.
 - [ ] Create and destroy only the sandbox namespace, verifying the result.
 
+## Code explanations
+
+[Task 006](../tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md) adds explanations beside each HCL setting and guide command.
+Use the [comment standard](../LEARNING_CODE_STANDARD.md) for future files.
+The learner checkpoint remains open.
+
 ## Evidence and completion
 
 Runtime evidence: [Task 005](../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md), executed 2026-10-11. Terraform 1.16.5/provider 3.3.0: create, state/output inspection, label drift, in-place repair and destroy passed. Sandbox namespace removed; other namespace names preserved. Checked practical items represent agent execution; the learner must still explain and repeat the lifecycle using the [guide](../labs/stage-01-terraform/README.md).
