@@ -36,4 +36,8 @@ Status: complete for documentation. Core Stages 0–7 and extensions 8–10 have
 - Acceptance: only mark Stage 0 complete when the learning evidence is recorded; keep goal and task statuses consistent.
 - Authorization/dependencies: user requested the goal structure. This task does not authorize unrelated ARC repairs or installation of later components. No successor execution task has been assigned.
 
-Next task: Not assigned.
+### Follow-up: 2026-10-11
+
+Goal documents were committed and pushed to `origin/main` as `4332dd4270a04990e20a56f7ca97fd01d8c24e56`. The user then requested starting Stage 1 while the Stage 0 learner checkpoint remains open. [Task 005](TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md) records the namespace lifecycle and outstanding learning checkpoint.
+
+Next task: 005 - Stage 1 Terraform namespace lifecycle.

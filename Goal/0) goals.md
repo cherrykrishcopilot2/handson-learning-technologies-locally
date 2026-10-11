@@ -7,7 +7,7 @@ Updated: 2026-10-11 (Asia/Calcutta).
 ## Core course
 
 - [ ] [Stage 0: Workstation and cluster](STAGE-00-WORKSTATION-AND-CLUSTER.md) — runtime checks complete; learner checkpoint pending
-- [ ] [Stage 1: Terraform fundamentals](STAGE-01-TERRAFORM-FUNDAMENTALS.md) — not started
+- [ ] [Stage 1: Terraform fundamentals](STAGE-01-TERRAFORM-FUNDAMENTALS.md) — runtime lifecycle complete; learner checkpoint pending
 - [ ] [Stage 2: Terragrunt fundamentals](STAGE-02-TERRAGRUNT-FUNDAMENTALS.md) — not started
 - [ ] [Stage 3: Docker and Kubernetes apps](STAGE-03-DOCKER-AND-KUBERNETES-APPS.md) — not started
 - [ ] [Stage 4: Kustomize and configuration](STAGE-04-KUSTOMIZE-AND-CONFIGURATION.md) — not started
@@ -42,4 +42,4 @@ This is the project convention for active work, not a background watcher. Reasse
 
 ## Current handover
 
-Complete the Stage 0 learner checkpoint using [Task 003](../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md). Stage 1 is planned, with no Terraform execution yet. Existing ARC failures are separate from this course's completed core readiness checks. [Task 004](../tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md) records this documentation structure.
+Complete the Stage 0 learner checkpoint using [Task 003](../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md). The user requested starting Stage 1; its namespace lifecycle passed and the sandbox was removed. Stage 0 and Stage 1 learner checkpoints remain pending. Follow the [Stage 1 lab guide](../labs/stage-01-terraform/README.md) and [Task 005](../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md). Existing ARC failures are separate from this course's completed core readiness checks. [Task 004](../tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md) records this documentation structure.

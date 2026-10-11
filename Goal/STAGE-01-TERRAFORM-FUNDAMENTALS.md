@@ -1,7 +1,7 @@
 # Stage 1: Terraform fundamentals
 
 Updated: 2026-10-11 (Asia/Calcutta). Track: core course.
-Status: Not started.
+Status: Runtime lifecycle complete; learner checkpoint pending.
 
 [Goals index](<0) goals.md>) · [Learning plan](LEARNING_PLAN.md) · [Task index](<../tracebility-doc/0) task.md>)
 
@@ -12,14 +12,14 @@ Status: Not started.
 
 ## Hands-on work
 
-- [ ] Locate or install Terraform; record the selected version and Kubernetes provider version.
-- [ ] Configure the Kubernetes provider with an explicit local context and preserve the provider lock file.
-- [ ] Create only the platform-iac-lab sandbox namespace; inspect outputs and local state.
-- [ ] Exclude state/credentials from Git and keep the application namespace separate.
+- [x] Locate or install Terraform; record the selected version and Kubernetes provider version.
+- [x] Configure the Kubernetes provider with an explicit local context and preserve the provider lock file.
+- [x] Create only the platform-iac-lab sandbox namespace; inspect outputs and local state.
+- [x] Exclude state/credentials from Git and keep the application namespace separate.
 
 ## Failure and recovery
 
-- [ ] Change a harmless namespace label outside Terraform, inspect drift and restore the declared value.
+- [x] Change a harmless namespace label outside Terraform, inspect drift and restore the declared value.
 
 ## Learning checkpoint
 
@@ -28,7 +28,7 @@ Status: Not started.
 
 ## Evidence and completion
 
-No execution task assigned yet. Add a link when work begins; do not mark planned exercises complete.
+Runtime evidence: [Task 005](../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md), executed 2026-10-11. Terraform 1.16.5/provider 3.3.0: create, state/output inspection, label drift, in-place repair and destroy passed. Sandbox namespace removed; other namespace names preserved. Checked practical items represent agent execution; the learner must still explain and repeat the lifecycle using the [guide](../labs/stage-01-terraform/README.md).
 
 - [ ] Required work, recovery and learner explanation are demonstrated.
 - [ ] Task evidence and handover are updated; this stage and the goals index agree.
