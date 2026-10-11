@@ -19,7 +19,7 @@ Updated: 2026-10-11 (Asia/Calcutta).
 
 - [ ] [Stage 8: Identity and persistence](STAGE-08-IDENTITY-AND-PERSISTENCE.md) — not started
 - [ ] [Stage 9: TLS and operations](STAGE-09-TLS-AND-OPERATIONS.md) — not started
-- [ ] [Stage 10: Optional cloud and enterprise extensions](STAGE-10-OPTIONAL-EXTENSIONS.md) — not started
+- [ ] [Stage 10: Optional cloud and enterprise extensions](STAGE-10-OPTIONAL-EXTENSIONS.md) — LocalStack storage setup complete; integration and learner checkpoint pending
 
 Stage 10 requires one selected integration, not every optional technology. Extensions are separate from core-course completion.
 
@@ -50,4 +50,4 @@ Add each later lesson when its stage starts. Use a topic-specific filename besid
 
 Complete the Stage 0 learner checkpoint using [Task 003](../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md). The user requested starting Stage 1; its namespace lifecycle passed and the sandbox was removed. Stage 0 and Stage 1 learner checkpoints remain pending. Follow the [Stage 1 lab guide](../labs/stage-01-terraform/README.md) and [Task 005](../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md). Existing ARC failures are separate from this course's completed core readiness checks. [Task 004](../tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md) records this documentation structure.
 
-LocalStack preparation started early at user request. See [Task 012](../tracebility-doc/TASK-012-LOCALSTACK-SETUP-AND-PORTABILITY.md) and [LocalStack Teacher](<../labs/localstack/LocalStack Teacher.md>). Activation and storage checks remain pending. The current Terraform learner checkpoint remains open.
+LocalStack preparation started early at user request. See [Task 012](../tracebility-doc/TASK-012-LOCALSTACK-SETUP-AND-PORTABILITY.md) and [LocalStack Teacher](<../labs/localstack/LocalStack Teacher.md>). Activation, storage checks and Windows CLI installation passed. The current Terraform learner checkpoint remains open.

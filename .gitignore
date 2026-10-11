@@ -39,3 +39,6 @@ Thumbs.db
 # Visible generated plan and state views for learning.
 **/Readable Files/
 **/Readable State Files/
+
+# LocalStack activation credentials must stay outside Git.
+auth-token.clixml

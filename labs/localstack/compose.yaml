@@ -1,0 +1,28 @@
+# Run AWS service emulation beside the existing Minikube cluster.
+# A Compose project groups this lab's containers under one name.
+name: order-processing-storage
+services:
+  # This single container provides the local AWS API endpoints.
+  localstack:
+    # The digest selects the exact image downloaded on 2026-10-11.
+    # Review and update this pin when upgrading the lab.
+    image: localstack/localstack@sha256:0c644ede65c2d0c95737e09a39007828bd381bdb07ca8200c6bf17d66a4ed191
+    # Publish the gateway only on this computer's loopback address.
+    ports:
+      - "127.0.0.1:4566:4566"
+    environment:
+      # The startup script supplies this value from local encrypted storage.
+      # Compose stops if the value is absent or empty.
+      LOCALSTACK_AUTH_TOKEN: ${LOCALSTACK_AUTH_TOKEN:?Save your developer token locally first}
+      # Limit this exercise to storage and a future order-processing queue.
+      SERVICES: s3,dynamodb,sqs
+      # Hobby setup does not assume access to paid snapshot persistence.
+      # Resources and records must be recreated after the emulator restarts.
+      PERSISTENCE: "0"
+      # Reduce diagnostic output during routine learning exercises.
+      DEBUG: "0"
+    # Bound this lab's CPU and memory use. Check capacity before adding services.
+    cpus: 2.0
+    mem_limit: 1g
+    # Start manually. Do not automatically start the lab when Docker starts.
+    restart: "no"

@@ -1,7 +1,7 @@
 # Stage 10: Optional cloud and enterprise extensions
 
 Updated: 2026-10-11 (Asia/Calcutta). Track: extension.
-Status: LocalStack preparation started early at user request; integration and learner checkpoint pending.
+Status: LocalStack storage and CLI setup complete; application integration and learner checkpoint pending.
 
 [Goals index](<0) goals.md>) · [Learning plan](LEARNING_PLAN.md) · [Task index](<../tracebility-doc/0) task.md>)
 
@@ -25,7 +25,7 @@ Status: LocalStack preparation started early at user request; integration and le
 
 ## Evidence and completion
 
-Early setup is recorded in [Task 012](../tracebility-doc/TASK-012-LOCALSTACK-SETUP-AND-PORTABILITY.md). The image downloaded; activation and storage tests remain pending. Read [LocalStack Teacher](<../labs/localstack/LocalStack Teacher.md>) for credential and second-laptop setup. This preparation does not complete earlier learning stages.
+Early setup is recorded in [Task 012](../tracebility-doc/TASK-012-LOCALSTACK-SETUP-AND-PORTABILITY.md). Activation, S3/DynamoDB storage checks and Windows CLI installation passed. Read [LocalStack Teacher](<../labs/localstack/LocalStack Teacher.md>) for credential and second-laptop setup. This preparation does not complete earlier learning stages.
 
 - [ ] Required work, recovery and learner explanation are demonstrated.
 - [ ] Task evidence and handover are updated; this stage and the goals index agree.

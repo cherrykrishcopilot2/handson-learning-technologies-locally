@@ -6,7 +6,8 @@ LocalStack emulates AWS services. Minikube runs a local Kubernetes cluster.
 The LocalStack activation token identifies your licensed LocalStack account.
 It does not contain your Minikube cluster or your application data.
 
-This lesson describes the proposed setup. LocalStack activation and storage tests are pending.
+The Docker storage setup is now running on the first laptop.
+The second-laptop diagram below remains a target design.
 
 ## Where each item belongs
 
@@ -66,11 +67,92 @@ Does cloning the repository copy a running cluster? No. It copies the files need
 Does saving a token locally prevent another installation? No. Authenticate on the other laptop too.
 Does an Actions secret automatically reach a local terminal? No. A workflow must explicitly use it.
 
+## Read the installed lab files
+
+Start with README.md. Then read these files in order:
+
+| File | Purpose |
+| --- | --- |
+| install-lstk.ps1 | Download the official Windows x64 CLI and verify its checksum. Add its folder to your user PATH. |
+| compose.yaml | Select the image digest, local gateway, services and resource limits. |
+| start-localstack.ps1 | Decrypt the local token, start the container and wait for its gateway. |
+| verify-storage.ps1 | Select this lab's running container and send the Python exercise into it. |
+| verify-storage.py | Create sample storage resources. Write data, read it and compare the results. |
+
+The image digest is a SHA256 identity for the image content.
+It prevents a later change to the latest tag from changing this lab silently.
+The CLI installer pins version 1.4.0 and checks the official Windows archive checksum.
+The CLI and emulator have different version numbers. They are separate programs.
+
+## Save the token on each Windows laptop
+
+Copy your developer token from the LocalStack account page.
+Run this command in Windows PowerShell. Paste the token only at the hidden prompt.
+
+```powershell
+# Keep credentials outside the repository and OneDrive.
+$tokenFolder = Join-Path $env:LOCALAPPDATA 'hands-on-learning\localstack'
+# Create the local credential folder if required.
+New-Item -ItemType Directory -Path $tokenFolder -Force | Out-Null
+# Read hidden input. Windows encrypts the saved SecureString for this user and computer.
+Read-Host 'Paste LocalStack developer token' -AsSecureString |
+    Export-Clixml -LiteralPath (Join-Path $tokenFolder 'auth-token.clixml')
+```
+
+Do not copy the token into code or commit the encrypted file.
+The startup script temporarily passes the decrypted value to Docker Compose.
+Docker retains the activation token in the container environment while the container exists.
+Anyone with access to this Docker engine can inspect that environment. Avoid sharing unfiltered container inspection output.
+The helper restores the previous PowerShell process value after startup.
+
+## Predict, run and observe
+
+Predict what a successful storage test must prove before you run it.
+An open gateway alone does not prove that a record was stored correctly.
+
+```mermaid
+flowchart LR
+    Script[Storage test] -->|Explicit local endpoint| Emulator[LocalStack]
+    Emulator -->|Store bytes| S3[S3 object]
+    Emulator -->|Store record| DB[DynamoDB item]
+    S3 -->|Read bytes back| Compare[Compare expected and actual]
+    DB -->|Read item back| Compare
+    Compare -->|Both match| Pass[Storage checks pass]
+```
+
+The arrows show the test's request and response path.
+The test uses dummy AWS credentials and a container-local endpoint.
+The activation token enables the emulator. Dummy AWS credentials identify the emulated account.
+No host AWS CLI is required for these checks.
+
+Run the commands in README.md from this lab folder.
+Expected success messages include PASS for S3 and PASS for DynamoDB.
+The fixtures remain for inspection. Repeated verification replaces only the named learning object and record.
+Do not change those names to application data unless you intend to replace those values.
+
+## Persistence and recovery
+
+The user selected AWS Hobby. PERSISTENCE is explicitly zero for this setup.
+Automatic snapshot persistence is currently documented for Base and Ultimate.
+Do not assume that records survive an emulator restart.
+Run verify-storage.ps1 again to recreate the learning fixtures.
+Later, Terraform and application seed scripts can recreate the full lab resources and sample data.
+
+If startup fails, check Docker is running and the encrypted token exists for this Windows user.
+If port 4566 is busy, identify the existing process before starting another emulator.
+If storage verification fails, read the returned API error and check service readiness.
+The first test used system Python, which lacked boto3. The corrected script uses the image's Python environment.
+
 ## Current handover
 
-The official image has downloaded. No successful activation or storage test has been established.
-Token setup and account plan confirmation remain pending. The reply "ok" does not confirm that the token was saved.
-After storage setup, resume the Terraform Teacher lesson. Learner checkpoints remain pending.
+Observed on 2026-10-11: emulator version 2026.9.1:f6d6999e, running through Compose on loopback port 4566.
+The user confirmed the token was saved locally. The startup helper decrypted it without displaying it.
+S3 bucket creation, object write and object read passed.
+DynamoDB table creation, record write and record read passed.
+The official Windows CLI 1.4.0 was installed and reported its version.
+SQS is configured and available. No queue processing exercise has run.
+No full application or Minikube-to-LocalStack integration has been deployed.
+Resume the Terraform Teacher lesson. Learner checkpoints remain pending.
 
 ## Sources
 
@@ -79,3 +161,5 @@ After storage setup, resume the Terraform Teacher lesson. Learner checkpoints re
 - [Use secrets in Actions workflows](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets)
 - [Windows encrypted CLIXML limitations](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-clixml?view=powershell-7.5)
 - [LocalStack persistence](https://docs.localstack.cloud/aws/developer-tools/snapshots/persistence/)
+- [Official CLI installation and endpoint selection](https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/)
+- [Official CLI release 1.4.0](https://github.com/localstack/lstk/releases/tag/v1.4.0)
