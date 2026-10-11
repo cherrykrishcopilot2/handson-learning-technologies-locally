@@ -25,6 +25,18 @@ Keep README concise and link it to the teaching lesson.
 Update the lesson when related code or learning decisions change.
 Keep observed execution separate from proposed practice.
 
+## Readable generated files
+
+After creating a saved Terraform plan or changing Terraform state during lab work, run inspect-generated-files.ps1.
+Refresh the copies before handing the work back to the user.
+Store plan views in Readable Files beside the stage code.
+Store state views and commented state copies in Readable State Files.
+Create the folders when required and keep their generated contents outside Git.
+Keep the original plans and state unchanged during inspection.
+Handle absent files by inspecting those that are available.
+The user should receive prepared readable copies without requesting or running inspection each time.
+Apply this convention to later stage inspection tools when their generated files need explanations.
+
 ## Progress records
 
 Update the relevant stage file under Goal and its task record under tracebility-doc.

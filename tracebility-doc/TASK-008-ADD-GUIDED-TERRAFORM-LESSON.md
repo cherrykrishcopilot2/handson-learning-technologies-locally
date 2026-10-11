@@ -58,4 +58,10 @@ No learner checklist was marked complete.
 - Acceptance: distinguish the three resource views and explain the lifecycle before checking Stage 1 complete.
 - Authorization/dependencies: the user requested this teaching document and stage-specific filenames. Future lessons apply this convention when their stages start.
 
-Next task: Not assigned.
+### Follow-up: 2026-10-11
+
+The teaching lesson was committed and pushed as `451f965a289acd20c6196fb469064bdb776ae8df`.
+The user requested prepared readable files without running inspection each time.
+[Task 009](TASK-009-PREPARE-READABLE-FILES-AUTOMATICALLY.md) updates the workflow convention and output folders.
+
+Next task: 009 - Prepare readable plan and state files during lab work.

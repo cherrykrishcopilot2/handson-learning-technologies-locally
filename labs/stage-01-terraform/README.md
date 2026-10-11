@@ -32,6 +32,13 @@ The provider selects `minikube` explicitly even if your current context changes.
 
 State is local to this directory. Never commit state, kubeconfig or saved plans. Check the repository's ignore rules. Do not copy another lab's state into this directory.
 
+## Prepared readable files
+
+During assistant-run lab work, readable copies are refreshed after saved-plan creation and state changes.
+Open plan views in Readable Files.
+Open state views and the commented copy in Readable State Files.
+See the [inspection guide](STATE_AND_PLAN_GUIDE.md) for the folder contents and optional manual refresh.
+
 ## Before you run
 
 Stage 0 learner checkpoint remains pending; the user requested proceeding to Stage 1. Practise both learning checkpoints before marking either stage complete.

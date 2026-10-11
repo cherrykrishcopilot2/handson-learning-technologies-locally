@@ -35,3 +35,7 @@ Thumbs.db
 
 # Local readable views of generated plans and state.
 **/.local-inspection/
+
+# Visible generated plan and state views for learning.
+**/Readable Files/
+**/Readable State Files/

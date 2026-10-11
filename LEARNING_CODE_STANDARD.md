@@ -69,6 +69,15 @@ Include common mistakes, recovery steps, and checks of understanding.
 Link the lesson to the stage checklist and task evidence.
 Update the lesson when related code changes.
 
+## Prepare readable copies
+
+During assistant-run lab work, refresh readable copies after creating a plan or changing state.
+Use Readable Files for plan views.
+Use Readable State Files for state views and commented learning copies.
+The assistant runs the inspection script before handing over the result.
+Keep generated copies outside Git.
+The optional inspection command remains available for the learner's own practice.
+
 ## Check the result
 
 1. Compare the executable code before and after a comment-only change.

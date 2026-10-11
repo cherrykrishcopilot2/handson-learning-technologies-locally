@@ -40,6 +40,13 @@ Use the [comment standard](../LEARNING_CODE_STANDARD.md) for future files.
 The learner checkpoint remains open.
 [Task 007](../tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md) adds readable saved-plan views and a commented state copy. See the [state and plan guide](../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md).
 
+## Prepared readable copies
+
+During assistant-run lab work, copies are refreshed after a saved plan or state change.
+Plan views are in Readable Files beside the lab code.
+State views are in Readable State Files beside the lab code.
+[Task 009](../tracebility-doc/TASK-009-PREPARE-READABLE-FILES-AUTOMATICALLY.md) records this convention.
+
 ## Evidence and completion
 
 Runtime evidence: [Task 005](../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md), executed 2026-10-11. Terraform 1.16.5/provider 3.3.0: create, state/output inspection, label drift, in-place repair and destroy passed. Sandbox namespace removed; other namespace names preserved. Checked practical items represent agent execution; the learner must still explain and repeat the lifecycle using the [guide](../labs/stage-01-terraform/README.md).

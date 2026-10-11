@@ -17,11 +17,14 @@ if (!(Test-Path -LiteralPath $terraformExe)) {
     throw ('Terraform is absent: ' + $terraformExe)
 } # End the executable check.
 
-# Put readable copies in a local directory that Git ignores.
-$inspectionPath = Join-Path $labPath '.local-inspection'
+# Put readable plan copies in the visible plan folder.
+$planInspectionPath = Join-Path $labPath 'Readable Files'
 
-# Create the output directory if it is absent.
-New-Item -ItemType Directory -Path $inspectionPath -Force | Out-Null
+# Put state views and the commented state copy in a separate folder.
+$stateInspectionPath = Join-Path $labPath 'Readable State Files'
+
+# Create both output directories if they are absent.
+New-Item -ItemType Directory -Path $planInspectionPath,$stateInspectionPath -Force | Out-Null
 
 # Select the saved plans and state file that this exercise uses.
 $sourceNames = @('create.tfplan', 'repair.tfplan', 'destroy.tfplan', 'terraform.tfstate')
@@ -34,10 +37,13 @@ foreach ($sourceName in $sourceNames) {
     # Build the full path to the source file.
     $sourcePath = Join-Path $labPath $sourceName
 
-    # Stop if an expected exercise file is absent.
+    # Skip a source file that the exercise has not created yet.
     if (!(Test-Path -LiteralPath $sourcePath)) {
-        # Tell the reader which file is missing.
-        throw ('Source file is absent: ' + $sourceName)
+        # Tell the reader which source file is not available.
+        Write-Output ('Skipped absent source: ' + $sourceName)
+
+        # Continue with the next source file.
+        continue
     } # End the source file check.
 
     # Record the file checksum before reading its contents.
@@ -53,8 +59,17 @@ foreach ($sourceName in $sourceNames) {
         throw ('Terraform show failed: ' + $sourceName)
     } # End the native command check.
 
+    # Select the plan folder as the default destination.
+    $outputPath = $planInspectionPath
+
+    # Select the state folder when the source is Terraform state.
+    if ($sourceName -eq 'terraform.tfstate') {
+        # Keep the state view separate from the plan views.
+        $outputPath = $stateInspectionPath
+    } # End the destination selection.
+
     # Give the copy a text filename that the editor can open.
-    $textPath = Join-Path $inspectionPath ($sourceName + '.txt')
+    $textPath = Join-Path $outputPath ($sourceName + '.txt')
 
     # Explain that a saved plan is a past proposal.
     $snapshotNote = 'A saved plan is a past proposal. It does not describe current cluster state.'
@@ -80,79 +95,85 @@ foreach ($sourceName in $sourceNames) {
     Write-Output ('Saved readable copy: ' + $textPath)
 } # End the source file loop.
 
-# Read the current state as text without changing it.
-$statePath = Join-Path $labPath 'terraform.tfstate'
-$stateText = [IO.File]::ReadAllText($statePath)
+# Create the commented copy only when a state snapshot is available.
+if (Test-Path -LiteralPath (Join-Path $labPath 'terraform.tfstate')) {
+    # Read the current state as text without changing it.
+    $statePath = Join-Path $labPath 'terraform.tfstate'
+    $stateText = [IO.File]::ReadAllText($statePath)
 
-# Add explanations for the fields present in this exercise's state file.
-$fieldNotes = @{
-    version = 'State file format version. This number is separate from the Terraform executable version.'
-    terraform_version = 'Terraform executable version that last wrote this state snapshot.'
-    serial = 'State revision number. Terraform uses it to distinguish revisions within the same state history.'
-    lineage = 'Identifier for this state history. This identifier is separate from the namespace identifier.'
-    outputs = 'Stored output values. An empty object means this snapshot contains no output values.'
-    resources = 'Stored managed resources. An empty list means this snapshot records no resources.'
-    check_results = 'Stored check results. null means this snapshot contains no stored check results.'
-} # End the field explanation map.
+    # Add explanations for the fields present in this exercise's state file.
+    $fieldNotes = @{
+        version = 'State file format version. This number is separate from the Terraform executable version.'
+        terraform_version = 'Terraform executable version that last wrote this state snapshot.'
+        serial = 'State revision number. Terraform uses it to distinguish revisions within the same state history.'
+        lineage = 'Identifier for this state history. This identifier is separate from the namespace identifier.'
+        outputs = 'Stored output values. An empty object means this snapshot contains no output values.'
+        resources = 'Stored managed resources. An empty list means this snapshot records no resources.'
+        check_results = 'Stored check results. null means this snapshot contains no stored check results.'
+    } # End the field explanation map.
 
-# Prepare a commented copy for the editor's JSON with Comments language mode.
-$annotatedLines = [Collections.Generic.List[string]]::new()
+    # Prepare a commented copy for the editor's JSON with Comments language mode.
+    $annotatedLines = [Collections.Generic.List[string]]::new()
 
-# Identify this file as a learning copy rather than Terraform state.
-$annotatedLines.Add('// Learning copy only. Do not use this file as Terraform state.')
-$annotatedLines.Add('// Comments make this JSONC. Terraform state requires JSON without comments.')
-$annotatedLines.Add('// These values describe the local snapshot when this copy was generated.')
+    # Identify this file as a learning copy rather than Terraform state.
+    $annotatedLines.Add('// Learning copy only. Do not use this file as Terraform state.')
+    $annotatedLines.Add('// Comments make this JSONC. Terraform state requires JSON without comments.')
+    $annotatedLines.Add('// These values describe the local snapshot when this copy was generated.')
 
-# Process each line from the actual state snapshot.
-foreach ($line in ($stateText -split '\r?\n')) {
-    # Identify a top-level field name at the start of the line.
-    if ($line -match '^\s*"([^"]+)"\s*:') {
-        # Read the field name captured by the expression.
-        $fieldName = $Matches[1]
+    # Process each line from the actual state snapshot.
+    foreach ($line in ($stateText -split '\r?\n')) {
+        # Identify a top-level field name at the start of the line.
+        if ($line -match '^\s*"([^"]+)"\s*:') {
+            # Read the field name captured by the expression.
+            $fieldName = $Matches[1]
 
-        # Add the relevant explanation when the field is known.
-        if ($fieldNotes.ContainsKey($fieldName)) {
-            # Use JSONC comment syntax in this learning copy.
-            $annotatedLines.Add('  // ' + $fieldNotes[$fieldName])
-        } # End the field explanation check.
-    } # End the field name check.
+            # Add the relevant explanation when the field is known.
+            if ($fieldNotes.ContainsKey($fieldName)) {
+                # Use JSONC comment syntax in this learning copy.
+                $annotatedLines.Add('  // ' + $fieldNotes[$fieldName])
+            } # End the field explanation check.
+        } # End the field name check.
 
-    # Explain the start of the state object.
-    if ($line -eq '{') {
-        # An object contains named fields and their values.
-        $annotatedLines.Add('// Start the state object.')
-    } # End the object start check.
+        # Explain the start of the state object.
+        if ($line -eq '{') {
+            # An object contains named fields and their values.
+            $annotatedLines.Add('// Start the state object.')
+        } # End the object start check.
 
-    # Explain the end of the state object.
-    if ($line -eq '}') {
-        # Close the state object after its final field.
-        $annotatedLines.Add('// End the state object.')
-    } # End the object end check.
+        # Explain the end of the state object.
+        if ($line -eq '}') {
+            # Close the state object after its final field.
+            $annotatedLines.Add('// End the state object.')
+        } # End the object end check.
 
-    # Keep the original state line unchanged inside the learning copy.
-    $annotatedLines.Add($line)
-} # End the state line loop.
+        # Keep the original state line unchanged inside the learning copy.
+        $annotatedLines.Add($line)
+    } # End the state line loop.
 
-# Name the commented copy separately from the actual state.
-$annotatedPath = Join-Path $inspectionPath 'terraform.tfstate.explained.jsonc'
+    # Name the commented copy separately from the actual state.
+    $annotatedPath = Join-Path $stateInspectionPath 'terraform.tfstate.explained.jsonc'
 
-# Save the commented copy as UTF-8 text.
-[IO.File]::WriteAllLines($annotatedPath, $annotatedLines.ToArray(), [Text.UTF8Encoding]::new($false))
+    # Save the commented copy as UTF-8 text.
+    [IO.File]::WriteAllLines($annotatedPath, $annotatedLines.ToArray(), [Text.UTF8Encoding]::new($false))
 
-# Remove full comment lines only in memory to check the copied JSON.
-$uncommented = ($annotatedLines | Where-Object { $_ -notmatch '^\s*//' }) -join [Environment]::NewLine
+    # Remove full comment lines only in memory to check the copied JSON.
+    $uncommented = ($annotatedLines | Where-Object { $_ -notmatch '^\s*//' }) -join [Environment]::NewLine
 
-# Confirm that removing comments leaves the original state content.
-if ((($uncommented -split '\r?\n') -join "`n").TrimEnd() -cne (($stateText -split '\r?\n') -join "`n").TrimEnd()) {
-    # Stop if the learning copy changed a state value.
-    throw 'The learning copy does not match the original state.'
-} # End the copied content check.
+    # Confirm that removing comments leaves the original state content.
+    if ((($uncommented -split '\r?\n') -join "`n").TrimEnd() -cne (($stateText -split '\r?\n') -join "`n").TrimEnd()) {
+        # Stop if the learning copy changed a state value.
+        throw 'The learning copy does not match the original state.'
+    } # End the copied content check.
 
-# Parse the copied JSON without modifying either file.
-$uncommented | ConvertFrom-Json | Out-Null
+    # Parse the copied JSON without modifying either file.
+    $uncommented | ConvertFrom-Json | Out-Null
+
+    # Display the commented copy's path.
+    Write-Output ('Saved commented learning copy: ' + $annotatedPath)
+} # End the state availability check.
 
 # Verify that each original file still has its initial checksum.
-foreach ($sourceName in $sourceNames) {
+foreach ($sourceName in $sourceHashes.Keys) {
     # Calculate the current checksum for the original file.
     $currentHash = (Get-FileHash -LiteralPath (Join-Path $labPath $sourceName) -Algorithm SHA256).Hash
 
@@ -163,6 +184,5 @@ foreach ($sourceName in $sourceNames) {
     } # End the checksum comparison.
 } # End the original file verification loop.
 
-# Display the annotated copy's path and verification result.
-Write-Output ('Saved commented learning copy: ' + $annotatedPath)
+# Display the source verification result.
 Write-Output 'PASS: all original plan and state checksums are unchanged.'

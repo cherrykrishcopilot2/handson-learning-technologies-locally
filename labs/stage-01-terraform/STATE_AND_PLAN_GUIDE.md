@@ -20,23 +20,15 @@ A saved plan can become stale after another apply changes state.
 | repair.tfplan | Restore the exercise label to baseline without replacing the namespace. |
 | destroy.tfplan | Delete the sandbox namespace. |
 
-## Create readable local copies
+## Read the prepared copies
 
-Run this command from the Stage 1 lab directory.
+During assistant-run lab work, the assistant refreshes copies after creating a saved plan or changing state.
+You can open the copies directly.
 
-```powershell
-# Read the saved files and create text views and a commented state copy.
-# This script does not apply a plan or change cluster resources.
-& ./inspect-generated-files.ps1
-```
-
-Open these files in the .local-inspection directory:
-
-- create.tfplan.txt
-- repair.tfplan.txt
-- destroy.tfplan.txt
-- terraform.tfstate.txt
-- terraform.tfstate.explained.jsonc
+| Folder beside the stage code | Files |
+| --- | --- |
+| Readable Files | create.tfplan.txt, repair.tfplan.txt, destroy.tfplan.txt |
+| Readable State Files | terraform.tfstate.txt, terraform.tfstate.explained.jsonc |
 
 JSONC means JSON with Comments.
 Use the editor's JSON with Comments language mode for the explained file.
@@ -44,9 +36,19 @@ These copies are for learning.
 Terraform cannot apply the text views.
 The source state file remains JSON without comments.
 
-Git ignores the copies because generated plan and state views can contain sensitive values.
-Regenerate them after you change the local state or saved plans.
-The script reads the same four filenames each time.
+Git ignores both folders because plan and state views can contain sensitive values.
+The script reads available files from the same four source filenames.
+It skips files that the exercise has not created yet.
+
+### Optional refresh during your own practice
+
+Run this command from the Stage 1 lab directory when you want to refresh the copies yourself.
+
+```powershell
+# Refresh the available plan and state views in their separate readable folders.
+# This script does not apply a plan or change cluster resources.
+& ./inspect-generated-files.ps1
+```
 
 ## Inspect a plan directly
 

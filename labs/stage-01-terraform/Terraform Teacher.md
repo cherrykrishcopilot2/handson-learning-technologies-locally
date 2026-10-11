@@ -204,7 +204,8 @@ Terraform follows dependencies between values and resources.
 | terraform.tfstate | Records the current local state snapshot. | Terraform writes it. |
 | terraform.tfstate.backup | Holds an earlier state snapshot. | Terraform writes it. |
 | [inspect-generated-files.ps1](inspect-generated-files.ps1) | Creates readable local copies without applying a plan. | We write it. |
-| .local-inspection/ | Holds text plan views and a commented state copy. | The inspection script writes it. |
+| Readable Files/ | Holds readable saved-plan views. | The inspection script writes it. |
+| Readable State Files/ | Holds the state view and commented state copy. | The inspection script writes it. |
 | [README.md](README.md) | Gives a compact command reference. | We write it. |
 | Terraform Teacher.md | Teaches the concepts and connects the files to the exercise. | We write it. |
 | [LOCK_FILE_GUIDE.md](LOCK_FILE_GUIDE.md) | Explains generated provider lock fields. | We write it. |
@@ -592,16 +593,21 @@ The learning copy uses JSONC, which means JSON with Comments.
 Use the explained copy to read field explanations.
 Terraform still uses the original JSON state.
 
+During assistant-run lab work, the assistant refreshes readable copies after creating a plan or changing state.
+Open the prepared copies directly.
+The following command is an optional refresh for your own practice.
+
 ```powershell
-# Generate readable views of the three plans and the current state.
+# Generate readable views of the available saved plans and current state.
 # The script verifies that the original files remain unchanged.
 & ./inspect-generated-files.ps1
 ```
 
-The script expects all three saved plans and the state file.
-Run it after completing the lifecycle steps above.
+The script reads available source files.
+It skips a source file that the exercise has not created yet.
 
-Open the files in `.local-inspection/`.
+Open plan views in `Readable Files/`.
+Open the state view and commented copy in `Readable State Files/`.
 The text views preserve Terraform's descriptions.
 The explained JSONC copy adds comments beside the state fields.
 
