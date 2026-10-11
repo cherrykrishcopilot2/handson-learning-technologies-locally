@@ -83,4 +83,10 @@ This preference is recorded in AGENTS.md and applies to handson-learning-technol
 System sandbox permissions still apply.
 This follow-up changes instructions and audit prose only. No lab command or infrastructure change is required.
 
-Next task: Not assigned.
+### Follow-up: 2026-10-11 - Application learning proposal
+
+The standing commit and push preference was saved and pushed as c5553058b2748c2cf622ac7a211c80a41c129949.
+The user asked for a proposal to learn the technologies through one application.
+[Task 010](TASK-010-APPLICATION-DRIVEN-LEARNING-PROPOSAL.md) records the analysis. Active stage goals remain unchanged.
+
+Next task: 010 - Propose learning through one application.

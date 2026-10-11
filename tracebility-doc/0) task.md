@@ -11,3 +11,4 @@
 | 007 | Read saved plans and explain Terraform state | Complete for readable views; learner checkpoint pending | 2026-10-11 | [Task 007](TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md) |
 | 008 | Add a guided Terraform teaching lesson | Complete for documentation; learner checkpoint pending | 2026-10-11 | [Task 008](TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md) |
 | 009 | Prepare readable plan and state files during lab work | Complete for workflow convention and generated views | 2026-10-11 | [Task 009](TASK-009-PREPARE-READABLE-FILES-AUTOMATICALLY.md) |
+| 010 | Application-driven learning proposal | Proposal documented; decision pending | 2026-10-11 | [Task 010](TASK-010-APPLICATION-DRIVEN-LEARNING-PROPOSAL.md) |

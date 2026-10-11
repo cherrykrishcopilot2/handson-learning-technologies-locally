@@ -1,0 +1,123 @@
+# FusionLab: learn through one order-processing application
+
+Date: 2026-10-11, Asia/Calcutta.
+Status: proposal for discussion. The current learning plan and stage checklists remain active.
+
+## Recommendation and reason
+
+Use one small application throughout the course. Add one capability at a time.
+The user clarified that names such as FusionLab are incidental. Focus on learning and application behavior, not naming conventions.
+The application gives each technology a clear purpose and a visible result.
+Keep short foundation exercises when they make a concept easier to understand.
+The completed Terraform namespace exercise remains useful evidence.
+Stage 0 and Stage 1 learner checkpoints remain open.
+
+The current plan already introduces a frontend and backend.
+The main change would make the order portal the course project and bring AWS emulation into the main learning path.
+The supplied ZIP has a hello service and static frontend. It is a starting point, not a complete order portal.
+
+## Application scope
+
+Use a simple HTML/JavaScript frontend, a Python API, and a Python worker added later.
+Start with one form: item, quantity, submit, and order status.
+Use temporary in-memory storage for the first request exercise. Explain that a process restart loses that data.
+Then add DynamoDB through LocalStack for order records.
+Add S3 for receipt files. Add SQS when background processing becomes the lesson.
+Keep payments, complex user management, and a second database outside the first application slice.
+Keycloak, PostgreSQL, and extended monitoring can remain later exercises.
+
+### Final application flow, proposed
+
+1. The browser sends an order to the API.
+2. The API validates the request and stores an order record.
+3. The API submits a processing message to SQS.
+4. The worker receives the message and processes the order.
+5. The worker writes a receipt to S3 and updates the order status in DynamoDB.
+6. The browser requests the status and displays the result.
+
+Explain the boundary between writing a record and sending a message.
+These operations do not form one automatic transaction.
+Later failure lessons must cover message retry, duplicate handling, and failed message submission.
+Use an order ID to make repeated processing safe. Do not claim exactly-once processing.
+
+## Proposed sequence
+
+These are proposed milestones. They do not renumber the current stage files yet.
+
+| Milestone | Application result | Technology and checkpoint |
+| --- | --- | --- |
+| Foundation | Explain the existing local cluster and Terraform exercise | Finish the open Stage 0/1 learner checks. Explain configuration, live resources, state, plan, and apply. |
+| 1. First request | A form submits an order and shows an API response | Docker images, containers, ports, logs, and process lifetime. Predict what survives a restart. |
+| 2. Kubernetes deployment | The same frontend and API run in Minikube | Pods, Deployments, Services, DNS, probes, and requests/limits. Recover from a bad image or selector. |
+| 3. AWS emulation | Order records and receipt files use LocalStack | Begin with Docker-hosted LocalStack. Learn endpoints, dummy AWS credentials, DynamoDB and S3 with CLI/SDK calls. Diagnose a wrong endpoint. |
+| 4. Infrastructure as code | Recreate the application's local buckets, table, and queue | First explain plain Terraform and the AWS provider's local endpoints. Then add reusable modules and Terragrunt inputs, dependencies, and separate state. |
+| 5. Background work | A worker processes queued orders | SQS messages, acknowledgement, retry, and duplicate handling. Stop the worker, submit orders, then recover. |
+| 6. Repeatable configuration | Render and explain application configuration | Kustomize bases/overlays and Helm charts/releases/values. Use a small chart exercise; reassess LocalStack Helm deployment against account entitlement. |
+| 7. GitOps | A committed application change reaches Kubernetes | Argo CD source, destination, sync, health, drift, and Git revert. Transfer management of app manifests deliberately. |
+| 8. Service mesh | Route traffic and compare application versions | Istio ingress, routes, sidecars, mTLS, and a canary. Demonstrate traffic routing before adding security policy. |
+| 9. Operations | Diagnose and recover the complete order path | Follow one order ID through API, queue, worker, and receipt. Recover from queue, network, rollout, and resource faults. |
+
+Each milestone has teaching, prediction, a small change, verification, one controlled failure, recovery, and a learner explanation.
+Keep one primary new concept per exercise. Installation alone does not complete a milestone.
+Use topic-specific Teacher.md files and ASD-STE100-based simple explanations beside code.
+Refresh readable generated files after saved plans or state change, following the selected inspection convention.
+
+## Resource management boundaries
+
+| Tool | Proposed responsibility |
+| --- | --- |
+| Minikube CLI | Local cluster lifecycle. |
+| Docker | Build application images and run the initial LocalStack container. |
+| Terraform | Create the local emulator's buckets, queue, and table. Keep the existing Kubernetes sandbox exercise separate. |
+| Terragrunt | Supply module configuration and coordinate Terraform units. Terraform still performs the resource operations. |
+| kubectl, initially | Deploy the first app objects while learning Kubernetes. |
+| Kustomize / Helm | Render application configuration / package a documented platform release. |
+| Argo CD, after adoption | Reconcile the selected application manifests from Git into Kubernetes. |
+| Istio | Apply declared traffic and mesh security policy to participating workloads. |
+| Application API / worker | Write orders, messages, and receipt contents. Terraform manages infrastructure, not each order. |
+
+Argo CD is a deployment controller, separate from the browser request path.
+GitOps does not replace the image build step.
+Do not let Terraform and Argo CD manage the same object.
+Document any transfer from manual deployment to GitOps before enabling reconciliation.
+
+## Reconcile the supplied reference with our actual lab
+
+The supplied Progressive.md material is a historical design and guide, not proof of deployments.
+Keep the numbered task records as the current audit and handover system.
+The recent screenshot shows a target architecture; it does not establish a running stack.
+
+Our dated inventory recorded native PowerShell, the existing minikube profile, approximately 14.9 GiB host RAM, and approximately 7.2 GiB Docker daemon memory.
+Do not copy the historical WSL/fusionlab/8192 MiB command unchanged.
+Recheck capacity and component compatibility before changing allocations or installing later platform tools.
+Keep the current shell and explicit context unless we deliberately choose and verify a WSL migration.
+
+Start LocalStack outside Kubernetes to keep initial emulator startup separate from cluster deployment.
+Confirm connectivity from application Pods to that container before adding AWS-backed application behavior.
+The host's localhost and a Pod's localhost refer to different network locations.
+Select and test endpoints for host CLI/Terraform and Pod SDK calls separately.
+
+Current LocalStack documentation requires an auth token and an assigned license.
+Dummy AWS API credentials do not replace the LocalStack activation token.
+The current Helm guide is marked Enterprise. Confirm entitlement before selecting that installation method.
+Service availability and API coverage must be checked for the chosen account and pinned version.
+Local execution avoids provisioning real AWS resources; LocalStack subscription terms remain separate.
+
+## What would change after agreement
+
+- Update the learning plan's goal and ordered course around the application milestones.
+- Revise the unstarted stage checklists and teaching route. Preserve historical task IDs and execution evidence.
+- Make LocalStack/AWS part of the intended application path, subject to account access and tested connectivity.
+- Keep the current foundation checkpoints pending until the learner demonstrates them.
+- Define the first small application slice before writing implementation code.
+
+No deployment, resource allocation change, or application implementation was performed for this proposal.
+
+## Sources checked on 2026-10-11
+
+- [Current learning plan](LEARNING_PLAN.md) and [goal index](<0) goals.md>).
+- [LocalStack auth token](https://docs.localstack.cloud/aws/getting-started/auth-token/).
+- [LocalStack plans and service coverage](https://docs.localstack.cloud/aws/licensing/).
+- [LocalStack Helm guide](https://docs.localstack.cloud/aws/customization/kubernetes/deploy-helm-chart/).
+- [Terraform with LocalStack](https://docs.localstack.cloud/aws/connecting/infrastructure-as-code/terraform/).
+- [Argo CD architecture and reconciliation](https://argo-cd.readthedocs.io/en/stable/).
