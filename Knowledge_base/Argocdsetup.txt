@@ -82,7 +82,7 @@ AKS
 ├── system node pool
 ├── argocd node pool
 ├── keycloak node pool
-└── ipsfusionhub node pool
+└── order-portal node pool
 
 Your IaC confirms those four pools.
 
@@ -1014,7 +1014,7 @@ Automated PR
 
 So the better next move is not "upload more."
 
-It's to take the entire ArgoCD repo you've already given me and build the complete project-specific ArgoCD architecture, file by file, explaining exactly what calls what, what runs first, where authentication happens, what exists on Hub versus Spoke, and finally how that connects to your Fusion application's Kustomize manifests.
+It's to take the entire ArgoCD repo you've already given me and build the complete project-specific ArgoCD architecture, file by file, explaining exactly what calls what, what runs first, where authentication happens, what exists on Hub versus Spoke, and finally how that connects to your order-portal application's Kustomize manifests.
 
 That's the missing explanation, not missing material. 🙂
 
@@ -1063,7 +1063,7 @@ pss_cf_mod_argocd/
 ├── projects/
 │   ├── AppProject definitions
 │   ├── Fabric-related projects
-│   └── FusionHub-related projects
+│   └── order-portal-related projects
 │
 └── supporting Kustomize/configuration files
 
@@ -1170,7 +1170,7 @@ ArgoCD compares desired vs live
       ↓
 Spoke AKS API
       ↓
-Fusion workloads
+order-portal workloads
 
 That's now the map I'll use when you ask anything about "our ArgoCD setup."
 
@@ -1183,7 +1183,7 @@ I also don't want to dump the entire repo on you in one enormous answer. We'll w
 
 Our learning path
 
-We'll follow the system from an empty AKS cluster all the way to a Fusion application running:
+We'll follow the system from an empty AKS cluster all the way to a order-portal application running:
 
 pss_cf_mod_argocd
 │
@@ -1634,14 +1634,14 @@ In your setup, a Hub is an AKS cluster hosting/managing the Argo CD control-plan
 
 You've encountered IDs such as:
 
-fusionhub-nonprod
+order-portal-nonprod
 
 The Hub configuration gives the automation enough Azure information to locate the corresponding cluster.
 
 Conceptually:
 
 Logical ID
-fusionhub-nonprod
+order-portal-nonprod
         │
         ▼
 hub-clusters.yaml
@@ -1876,7 +1876,7 @@ Now that the foundation is solid, the next lesson should be argocd/install/.
 
 That's the correct next stop because before asking:
 
-"How does Argo CD deploy Fusion?"
+"How does Argo CD deploy order-portal?"
 
 we should first answer:
 

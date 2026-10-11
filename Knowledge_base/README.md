@@ -1,4 +1,4 @@
-# FusionLab: Build Your Own DevOps Platform (Local)
+# order-processing-lab: Build Your Own DevOps Platform (Local)
 
 **Purpose:** Learn Terraform, Terragrunt, Kubernetes, Kustomize, Argo CD and Istio on Windows + WSL2 + Docker Desktop. This starter is generic and uses no employer code or secrets.
 
@@ -33,7 +33,7 @@ cd iac/live/local/kind
 terragrunt run init
 terragrunt run plan
 terragrunt run apply
-kubectl config use-context kind-fusionlab-dev
+kubectl config use-context kind-order-processing-lab-dev
 kubectl get nodes -o wide
 cd ../../../..
 ```
@@ -42,9 +42,9 @@ Example *expected*, not executed here:
 
 ```text
 Plan: 1 to add, 0 to change, 0 to destroy.
-kind-fusionlab-dev switched.
-fusionlab-dev-control-plane   Ready   control-plane
-fusionlab-dev-worker          Ready   <none>
+kind-order-processing-lab-dev switched.
+order-processing-lab-dev-control-plane   Ready   control-plane
+order-processing-lab-dev-worker          Ready   <none>
 ```
 
 HCL flow: `context.hcl`, `env.hcl`, `project.hcl` -> `common.hcl` -> child `terragrunt.hcl`. `root.hcl` provides shared Terraform arguments; the child `terragrunt.hcl` generates a local-state backend in its own folder, NOT inside the disposable Terragrunt cache. The Terraform module uses the `tehcyx/kind` provider to build one control plane and one worker.
@@ -56,9 +56,9 @@ HCL flow: `context.hcl`, `env.hcl`, `project.hcl` -> `common.hcl` -> child `terr
 ```bash
 bash scripts/build-and-load.sh
 kubectl apply -k gitops/overlays/dev
-kubectl rollout status deployment/frontend -n fusionlab
-kubectl rollout status deployment/backend -n fusionlab
-kubectl get deploy,svc,pods,configmaps,serviceaccounts -n fusionlab
+kubectl rollout status deployment/frontend -n order-processing-lab
+kubectl rollout status deployment/backend -n order-processing-lab
+kubectl get deploy,svc,pods,configmaps,serviceaccounts -n order-processing-lab
 ```
 
 Example *expected*:
@@ -73,7 +73,7 @@ backend    1/1
 Test backend alone:
 
 ```bash
-kubectl port-forward -n fusionlab svc/backend 8082:80
+kubectl port-forward -n order-processing-lab svc/backend 8082:80
 # In another terminal:
 curl http://localhost:8082/hello
 ```
@@ -81,7 +81,7 @@ curl http://localhost:8082/hello
 Example:
 
 ```json
-{"message":"Hello from FusionLab backend","version":"v1","pod":"backend-..."}
+{"message":"Hello from order-processing-lab backend","version":"v1","pod":"backend-..."}
 ```
 
 The web page will load if you port-forward frontend, but its `/api/hello` button needs the Istio ingress stage below.
@@ -92,9 +92,9 @@ Install `istioctl` from its official release instructions first. Then:
 
 ```bash
 bash scripts/install-istio.sh
-kubectl get pods -n fusionlab
+kubectl get pods -n order-processing-lab
 kubectl apply -k gitops/overlays/mesh
-kubectl get gateway,virtualservice -n fusionlab
+kubectl get gateway,virtualservice -n order-processing-lab
 kubectl get svc -n istio-system
 kubectl port-forward -n istio-system svc/istio-ingressgateway 8080:80
 ```
@@ -123,16 +123,16 @@ Visit `https://localhost:8081` and accept the **local self-signed certificate wa
 kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d; echo
 ```
 
-**Required before the next command:** create your own GitHub repo, commit and push the extracted files to the `main` branch, edit `gitops/argocd/fusionlab-application.yaml` to use its real GitHub URL, and commit/push the fix. Argo CD running in Kind cannot read unpushed files from your laptop. A public lab-only repository is easiest; a private repo requires credentials.
+**Required before the next command:** create your own GitHub repo, commit and push the extracted files to the `main` branch, edit `gitops/argocd/order-processing-lab-application.yaml` to use its real GitHub URL, and commit/push the fix. Argo CD running in Kind cannot read unpushed files from your laptop. A public lab-only repository is easiest; a private repo requires credentials.
 
 The starter Application begins at `gitops/overlays/dev`; apply it:
 
 ```bash
-kubectl apply -f gitops/argocd/fusionlab-application.yaml
+kubectl apply -f gitops/argocd/order-processing-lab-application.yaml
 kubectl -n argocd get applications
 ```
 
-A successful sync makes `fusionlab` **Synced / Healthy** once all desired resources are ready. To switch to mesh management, change its `spec.source.path` to `gitops/overlays/mesh` in the Application file and re-apply that file. Push changes when you edit other files within the selected overlay.
+A successful sync makes `order-processing-lab` **Synced / Healthy** once all desired resources are ready. To switch to mesh management, change its `spec.source.path` to `gitops/overlays/mesh` in the Application file and re-apply that file. Push changes when you edit other files within the selected overlay.
 
 **Ownership rule:** Once Argo CD owns an object, stop using direct `kubectl apply -k` for routine changes. Change Git instead.
 
@@ -181,3 +181,11 @@ Expected result: Kind cluster removed (and all workloads, including Argo CD and 
 - Local Docker tags are fine for Kind but not portable to a remote Argo CD-managed cluster; a remote cluster needs a pullable image registry.
 - The `stable` Argo CD installer and `stable-alpine` nginx base are moving tags. Pin versions/digests for reproducible or production builds.
 - The lab only runs in a real Docker/WSL installation. Static checks are not equivalent to actual installation tests.
+
+## Reference naming adaptation
+
+Updated on 2026-10-11 at the user's request.
+Project identifiers in these notes and the starter archive use generic learning names.
+Example application hostnames use orders.example.test and are illustrative.
+These copies are adapted references, not exact originals or proof of a deployed environment.
+The starter archive still demonstrates Kind. The active course uses the existing Minikube profile.

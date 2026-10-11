@@ -7,7 +7,7 @@
 
 ## 0. How to use this document
 
-This document collects what is currently known about the **IPS FusionHub / PSS CF Azure platform** and closely related workstreams (GitOps, Argo CD, Terraform/Terragrunt, GitHub Actions, ARC runners, identity, certificates, security, and future platform automation). A distinct section records the **local learning lab** for Terragrunt, Kubernetes, Argo CD, Istio, and potentially LocalStack, with Codex assisting implementation.
+This document collects what is currently known about the **order-portal / PSS CF Azure platform** and closely related workstreams (GitOps, Argo CD, Terraform/Terragrunt, GitHub Actions, ARC runners, identity, certificates, security, and future platform automation). A distinct section records the **local learning lab** for Terragrunt, Kubernetes, Argo CD, Istio, and potentially LocalStack, with Codex assisting implementation.
 
 ### Evidence/status legend
 
@@ -29,7 +29,7 @@ This document collects what is currently known about the **IPS FusionHub / PSS C
 
 ### 1.1 What is being built?
 
-**IPS FusionHub** (also referred to as IPS Fusion Portal; name was under discussion in KT) is an enterprise application platform. Its visible application pattern is **four React micro-frontends (MFEs) and four Python API backends**, with shell/dashboard/admin/agent experiences and a centralized authentication/authorization service, **Keycloak**. Infrastructure and deployments are managed by a DevOps/platform team rather than manually installed by each application developer. **[DOCUMENTED: S1, S2]**
+**order-portal** (also referred to as order-portal Portal; name was under discussion in KT) is an enterprise application platform. Its visible application pattern is **four React micro-frontends (MFEs) and four Python API backends**, with shell/dashboard/admin/agent experiences and a centralized authentication/authorization service, **Keycloak**. Infrastructure and deployments are managed by a DevOps/platform team rather than manually installed by each application developer. **[DOCUMENTED: S1, S2]**
 
 The broad architecture is:
 
@@ -112,7 +112,7 @@ This diagram is a **simplified functional map**: Argo CD manages Kubernetes desi
 
 ### 2.2 Project discussion themes also incorporated
 
-Accessible KE project history includes discussions about: IPS Fusion KT; a first-90-days system map; Terragrunt; SSL/DNS/hostnames; Azure Key Vault and certificate rotation; Kubernetes headless Services, Keycloak, objects, probes and ingress; GitHub Action workflows; Argo CD; Black Duck; company induction; Azure Durable Functions/self-service portal; ARC runner identity and namespace/team architecture; golden runner-image factory/security hardening; and the **local Codex-based learning lab**.
+Accessible KE project history includes discussions about: order-portal KT; a first-90-days system map; Terragrunt; SSL/DNS/hostnames; Azure Key Vault and certificate rotation; Kubernetes headless Services, Keycloak, objects, probes and ingress; GitHub Action workflows; Argo CD; Black Duck; company induction; Azure Durable Functions/self-service portal; ARC runner identity and namespace/team architecture; golden runner-image factory/security hardening; and the **local Codex-based learning lab**.
 
 For live runner designs and later changes (roughly Sep 18–Oct 7), some facts were recovered from prior-conversation context rather than an uploaded ARC repository. See section 15 and mark these **CONVERSATION** rather than directly repo-verified.
 
@@ -121,7 +121,7 @@ For live runner designs and later changes (roughly Sep 18–Oct 7), some facts w
 - This synthesis is **not** a full exported transcript of every chat, a clone of private GitHub repositories, or a guarantee that all screenshots are reproduced.
 - Earlier summaries contain occasional changes in assumed repo name, sync mode, and version. These disagreements are **preserved in section 20** rather than silently resolved.
 - Current production posture, live Azure resources, approvals, resource counts, roles and deployment health are **not rechecked**.
-- The local FusionLab artifact from earlier in this conversation is separately inspected here; it is **a drafted starter**, not proof a lab is deployed.
+- The local order-processing-lab artifact from earlier in this conversation is separately inspected here; it is **a drafted starter**, not proof a lab is deployed.
 
 ## 3. Repository architecture and ownership
 
@@ -176,10 +176,10 @@ The KT describes **4 React frontends + 4 Python backends**, broadly:
 
 | Functional module | UI workload (MFE/frontend) | API workload | Notes |
 |---|---|---|---|
-| Shell | `ips-fusionhub-shell` | `ips-fusionhub-shell-api` | Shell/home experience and related API |
-| Admin | `ips-fusionhub-admin-mfe` | `ips-fusionhub-admin-api` | Admin experience and API |
-| Agent | `ips-fusionhub-agent-mfe` | `ips-fusionhub-agent-api` | Agent experience and API |
-| Dashboard | `ips-fusionhub-dashboard-mfe` | `ips-fusionhub-dashboard-api` | Dashboard experience and API |
+| Shell | `order-portal-shell` | `order-portal-shell-api` | Shell/home experience and related API |
+| Admin | `order-portal-admin-mfe` | `order-portal-admin-api` | Admin experience and API |
+| Agent | `order-portal-agent-mfe` | `order-portal-agent-api` | Agent experience and API |
+| Dashboard | `order-portal-dashboard-mfe` | `order-portal-dashboard-api` | Dashboard experience and API |
 
 **DOCUMENTED:** Routing destinations above appear in S8. **OPEN:** Exact repository slug per app, container-port definitions, environment variables, endpoint implementation, and live replica count for all eight need direct repository inspection. Don't infer that every `*-api` has the same probes, replicas or namespace simply because the Shell API does.
 
@@ -203,7 +203,7 @@ An Agent API developer merges new Python code into the source branch. CI builds 
 | AKS name | `aks-platform-nonprod-westus-002` | DOCUMENTED |
 | Resource group | `rg-ips-platform-nonprod-westus-001` | DOCUMENTED |
 | Location | `westus` / West US | DOCUMENTED |
-| Node pools | `system`, `argocd`, `keycloak`, `ipsfusionhub` | DOCUMENTED |
+| Node pools | `system`, `argocd`, `keycloak`, `order-portal` | DOCUMENTED |
 | Container registry | `acrplatformnonprodwestus002` | DOCUMENTED |
 | Network plugin/policy | Azure CNI node subnet / Azure network policy | DOCUMENTED from portal/IaC notes |
 | API model | Private AKS (`private_cluster_enabled=true`) | DOCUMENTED in IaC |
@@ -222,15 +222,15 @@ Source: **S4, S5**, supplemented by S3.
 | `system` | Kubernetes/system services | 1 node; `Standard_D4s_v3`; autoscaling disabled | Default system pool; Azure controls other system internals |
 | `argocd` | Argo CD | 1 configured node; autoscale min 1/max 2; `Standard_D4s_v3`; max Pods 30 | Taint `dedicated=argocd:NoSchedule`; Argo install tolerations/selection needed |
 | `keycloak` | Keycloak identity service | 1 node; autoscale off; `Standard_D4s_v3`; max Pods 20 | Taint `dedicated=keycloak:NoSchedule`; Keycloak uses `nodeSelector: agentpool=keycloak` and toleration |
-| `ipsfusionhub` | FusionHub apps | IaC: node_count 1, autoscale min 1/max 3; `Standard_D4s_v3`; max Pods 15 | Apps use `nodeSelector: agentpool=ipsfusionhub`; portal later showed target 2 nodes |
+| `order-portal` | order-portal apps | IaC: node_count 1, autoscale min 1/max 3; `Standard_D4s_v3`; max Pods 15 | Apps use `nodeSelector: agentpool=order-portal`; portal later showed target 2 nodes |
 
-**Reconciliation warning:** Node count differs between desired IaC screenshot (`node_count=1`) and portal target count (`2`) for `ipsfusionhub`. An autoscaled pool can legitimately differ from an initial count; check live `az aks nodepool show` and history before claiming drift. **[S4, S5]**
+**Reconciliation warning:** Node count differs between desired IaC screenshot (`node_count=1`) and portal target count (`2`) for `order-portal`. An autoscaled pool can legitimately differ from an initial count; check live `az aks nodepool show` and history before claiming drift. **[S4, S5]**
 
-**Capacity example (theoretical, not allocatable):** Three `Standard_D4s_v3` `ipsfusionhub` nodes would provide 12 vCPU / 48 GiB raw VM memory in aggregate, before system reservation and kube overhead. **[S4]**
+**Capacity example (theoretical, not allocatable):** Three `Standard_D4s_v3` `order-portal` nodes would provide 12 vCPU / 48 GiB raw VM memory in aggregate, before system reservation and kube overhead. **[S4]**
 
 ### 5.3 Older/parallel `AKS/` configuration
 
-**Do not conflate with `AKS-002/`**. S3 describes `AKS/` as an older/first cluster configuration using the `reactpool` workload pool rather than `ipsfusionhub`. Its VNet/subnets were described as more hard-coded, including `VNET-SHARED-QA-WESTUS-002`. Both branches use system/Argo/Keycloak pools but differ in resource/network/identity choices. The corresponding `ACR/` is `acrplatformnonprodwestus001`, whereas `ACR-002/` is `acrplatformnonprodwestus002`. **[S3, S5]**
+**Do not conflate with `AKS-002/`**. S3 describes `AKS/` as an older/first cluster configuration using the `reactpool` workload pool rather than `order-portal`. Its VNet/subnets were described as more hard-coded, including `VNET-SHARED-QA-WESTUS-002`. Both branches use system/Argo/Keycloak pools but differ in resource/network/identity choices. The corresponding `ACR/` is `acrplatformnonprodwestus001`, whereas `ACR-002/` is `acrplatformnonprodwestus002`. **[S3, S5]**
 
 ### 5.4 Networking summary
 
@@ -310,7 +310,7 @@ The `Storageaccount` live config uses module `Storage/Storage_account`. The desc
 
 The `Databricks/terragrunt.hcl` configuration was described as using `Databricks/Azure-Databricks` reusable module, `Premium` SKU, and a VNet-injected workspace with `DBX-PLATFORM-SHARED-WESTUS` network, public/private delegated subnets and a private endpoint subnet. The summary mentions `databricks_public_access_enabled=false` and `no_public_ip=true`. **[S3]**
 
-**OPEN:** Whether it is actively processing FusionHub data, how it authenticates to storage, workspace identity, subnet NSGs, and precise storage mount/Unity Catalog integrations. Naming is not proof of application dependency.
+**OPEN:** Whether it is actively processing order-portal data, how it authenticates to storage, workspace identity, subnet NSGs, and precise storage mount/Unity Catalog integrations. Naming is not proof of application dependency.
 
 ## 6. Terragrunt and Terraform: detailed architecture
 
@@ -536,7 +536,7 @@ Environment overlay
 Source walkthrough:
 
 - `kind: Deployment` and **2 replicas** in the manifest snapshot. **[S2, S10]**
-- Scheduled to `agentpool: ipsfusionhub` nodes; separate front-end/back-end networking and container security controls. **[S2]**
+- Scheduled to `agentpool: order-portal` nodes; separate front-end/back-end networking and container security controls. **[S2]**
 - Runs nonroot (UID/GID 1000 as described), read-only root filesystem and dropped capabilities. **[S2]**
 - Receives app configuration from ConfigMap/app settings and sensitive values from Kubernetes/Key Vault secret integration. **[S2]**
 - Uses readiness/liveness probes, Service, ServiceAccount, PDB and NetworkPolicy. **[S2]**
@@ -811,7 +811,7 @@ pss_cf_mod_argocd/
        Same API        Remote API      Remote API
 ```
 
-**OPEN:** Full live spoke list is not established; inventory examples include platform and Fabric targets such as `pss-fabric-nonprod-dev`. The distinction between logical Hub/FusionHub naming and physical clusters is central to troubleshooting.
+**OPEN:** Full live spoke list is not established; inventory examples include platform and Fabric targets such as `pss-fabric-nonprod-dev`. The distinction between logical Hub/order-portal naming and physical clusters is central to troubleshooting.
 
 ### 10.4 Hub registration and bootstrap workflows
 
@@ -925,7 +925,7 @@ The GitOps README summarizes:
 
 | Item | Source snapshot |
 |---|---|
-| Hostname | `dev.ipsfusionhub.honeywell.com` |
+| Hostname | `orders.example.test` |
 | Internal load-balancer IP | `10.47.180.223` |
 | Azure ingress gateway name | `aks-istio-ingressgateway-internal` (underlying workload) |
 | Istio Gateway object | `platform-ingress-gateway` in namespace `platform-ingress` |
@@ -935,7 +935,7 @@ The GitOps README summarizes:
 | HTTP | 80, redirect toward HTTPS |
 | TLS mode | `SIMPLE` (terminate client TLS at gateway) |
 | Minimum/maximum TLS in source | TLS 1.2 / TLS 1.3 |
-| Kubernetes TLS Secret | `tls-dev-ipsfusionhub-honeywell-com` in `aks-istio-ingress` |
+| Kubernetes TLS Secret | `tls-orders-example-test` in `aks-istio-ingress` |
 | Application exposure pattern | One internal shared front door, path-based routing; no per-app load balancers |
 
 **[S8, S9]**
@@ -972,17 +972,17 @@ Internal DNS -> 10.47.180.223
 |---|---|
 | `/` | Redirect to `/shell/` |
 | `/shell` | Redirect to `/shell/` |
-| `/shell/` | `ips-fusionhub-shell.frontend.svc.cluster.local:80` |
-| `/shell-api/` | Rewrite toward `/` then `ips-fusionhub-shell-api.frontend.svc.cluster.local:80` |
+| `/shell/` | `order-portal-shell.frontend.svc.cluster.local:80` |
+| `/shell-api/` | Rewrite toward `/` then `order-portal-shell-api.frontend.svc.cluster.local:80` |
 | `/admin` | Redirect to `/admin/` |
-| `/admin/` | `ips-fusionhub-admin-mfe.frontend.svc.cluster.local:80` |
-| `/admin-api/` | Rewrite toward `/` then `ips-fusionhub-admin-api.frontend.svc.cluster.local:80` |
+| `/admin/` | `order-portal-admin-mfe.frontend.svc.cluster.local:80` |
+| `/admin-api/` | Rewrite toward `/` then `order-portal-admin-api.frontend.svc.cluster.local:80` |
 | `/agent` | Redirect to `/agent/` |
-| `/agent/` | `ips-fusionhub-agent-mfe.frontend.svc.cluster.local:80` |
-| `/agent-api/` | Rewrite toward `/` then `ips-fusionhub-agent-api.frontend.svc.cluster.local:80` |
+| `/agent/` | `order-portal-agent-mfe.frontend.svc.cluster.local:80` |
+| `/agent-api/` | Rewrite toward `/` then `order-portal-agent-api.frontend.svc.cluster.local:80` |
 | `/dashboard` | Redirect to `/dashboard/` |
-| `/dashboard/` | `ips-fusionhub-dashboard-mfe.frontend.svc.cluster.local:80` |
-| `/dashboard-api/` | Rewrite toward `/` then `ips-fusionhub-dashboard-api.frontend.svc.cluster.local:80` |
+| `/dashboard/` | `order-portal-dashboard-mfe.frontend.svc.cluster.local:80` |
+| `/dashboard-api/` | Rewrite toward `/` then `order-portal-dashboard-api.frontend.svc.cluster.local:80` |
 | `/keycloak` | `keycloak.keycloak.svc.cluster.local:80` |
 | `/argocd` | `argocd-server.argocd.svc.cluster.local:80` |
 
@@ -1036,7 +1036,7 @@ pss_cf_shared_workflows
         |
 AKS aks-platform-nonprod-westus-002
         |
-Secret tls-dev-ipsfusionhub-honeywell-com
+Secret tls-orders-example-test
 namespace aks-istio-ingress
         |
 Istio Gateway credentialName
@@ -1054,7 +1054,7 @@ Client-facing HTTPS
 - An Istio TLS credential generally uses a Kubernetes Secret of type `kubernetes.io/tls`, with certificate chain and private key as required.
 - `credentialName` in the Gateway refers to the credential the ingress gateway is configured to load. **[S8, S9]**
 - A Kubernetes `Secret` is namespaced. This platform's certificate Secret was documented in `aks-istio-ingress`, while the Gateway config object lives in `platform-ingress`. This is an intentional difference to investigate if implementing a new gateway.
-- The certificate SAN must match `dev.ipsfusionhub.honeywell.com` (or an appropriately covering wildcard).
+- The certificate SAN must match `orders.example.test` (or an appropriately covering wildcard).
 
 ### 12.3 Shared workflow inputs in README
 
@@ -1063,7 +1063,7 @@ Client-facing HTTPS
 | `action` | `create` in the described workflow invocation |
 | `keyvault_name` | `kv-ips-dev-westus-001` |
 | `certificate_name` | **OPEN: exact source object name not established** |
-| `secret_name` | `tls-dev-ipsfusionhub-honeywell-com` |
+| `secret_name` | `tls-orders-example-test` |
 | `namespace` | `aks-istio-ingress` |
 | `aks_resource_group` | `rg-ips-platform-nonprod-westus-001` |
 | `aks_cluster_name` | `aks-platform-nonprod-westus-002` |
@@ -1102,7 +1102,7 @@ The user's previous-company renewal technique used `Add-AzKeyVaultCertificate` t
 **Safe example, not executed:**
 
 ```bash
-kubectl -n aks-istio-ingress get secret tls-dev-ipsfusionhub-honeywell-com
+kubectl -n aks-istio-ingress get secret tls-orders-example-test
 kubectl -n platform-ingress get gateways,virtualservices
 ```
 
@@ -1110,7 +1110,7 @@ kubectl -n platform-ingress get gateways,virtualservices
 
 ```text
 NAME                                    TYPE                DATA
- tls-dev-ipsfusionhub-honeywell-com     kubernetes.io/tls   2
+ tls-orders-example-test     kubernetes.io/tls   2
 ```
 
 The actual live command requires authorized cluster access. Prefer exact internal access/runbook requirements over treating sample output as validation.
@@ -1129,7 +1129,7 @@ The actual live command requires authorized cluster access. Prefer exact interna
 ### 13.2 End-user login and role path
 
 ```text
-Browser -> FusionHub Shell -> Keycloak login/OIDC
+Browser -> order-portal Shell -> Keycloak login/OIDC
                                  |
                               User role
                        admin/contributor/read
@@ -1204,7 +1204,7 @@ The user proposed a durable personal knowledge structure with: People, Applicati
 
 ### 15.1 Workstream goal
 
-Provide elastic, self-hosted GitHub Actions runner capacity on AKS, using **Actions Runner Controller (ARC)** and ephemeral runner Pods. Achieve safe scale, differentiated workloads, cloud auth without hardcoded cloud credentials, team/environment isolation and enterprise hardened runner images. The runner platform is not the same cluster/repo path as the IPS FusionHub application's AKS-002 cluster unless explicitly connected.
+Provide elastic, self-hosted GitHub Actions runner capacity on AKS, using **Actions Runner Controller (ARC)** and ephemeral runner Pods. Achieve safe scale, differentiated workloads, cloud auth without hardcoded cloud credentials, team/environment isolation and enterprise hardened runner images. The runner platform is not the same cluster/repo path as the order-portal application's AKS-002 cluster unless explicitly connected.
 
 ### 15.2 Separate ARC POC infrastructure
 
@@ -1267,8 +1267,8 @@ The design uses one ARC controller chart in `arc-system` and distinct `gha-runne
 
 | Tier | Scale set/Helm release | Runner scale | Pool/selector |
 |---|---|---|---|
-| Small | `fusionhub-k8s-small` | min 0, max 6 | `runsmall` / small runner nodepool; associated `github-runner-small` workload label |
-| Medium | `fusionhub-k8s-medium` | min 0, max 3 | `runmedium` / medium runner nodepool; associated `github-runner-medium` workload label |
+| Small | `order-portal-k8s-small` | min 0, max 6 | `runsmall` / small runner nodepool; associated `github-runner-small` workload label |
+| Medium | `order-portal-k8s-medium` | min 0, max 3 | `runmedium` / medium runner nodepool; associated `github-runner-medium` workload label |
 
 Sources discussed `gha-runner-scale-set` chart `0.14.2`, DinD (`dind`) runner mode, GitHub target `HON-IA/elastic_runners_arc_poc`, `arc-github-secret`, runner image and label-based `runs-on` routing. Treat names/version as specific snapshot, not necessarily current rollout. **[CONVERSATION]**
 
@@ -1344,7 +1344,7 @@ A `deny-imds` NetworkPolicy in `arc-runners` was discussed to prevent runner Pod
 
 ### 15.9 ARC rollout/testing tasks and blockers
 
-- Preserve existing `fusionhub-k8s-small` and medium workloads during namespace/team migration.
+- Preserve existing `order-portal-k8s-small` and medium workloads during namespace/team migration.
 - Separate controller and runner-scale-set Helm releases, and do not confuse a release chart upgrade with a controller update.
 - Verify `helm template`, AutoscalingRunnerSet, EphemeralRunnerSet, runner Pod, SA annotation and injected token env/volume as permitted.
 - Run sample manual workflow with correct `runs-on`, plus concurrency and fallback tests.
@@ -1416,7 +1416,7 @@ Induction discussed adding a **self-service portal** capability as a dashboard/m
 A proposed architectural flow (not a deployed implementation):
 
 ```text
-FusionHub dashboard / self-service UI
+order-portal dashboard / self-service UI
              |
           User request
              |
@@ -1513,12 +1513,12 @@ Codex should:
 
 The user remains the architect and learner; Codex is a controlled pair-programmer, not an unreviewed autonomous production operator.
 
-### 18.5 Existing FusionLab draft: important correction
+### 18.5 Existing order-processing-lab draft: important correction
 
-A prior assistant generated a **separate starter project** named `fusionlab-local-platform` containing 29 source/guide files and a ZIP archive, including:
+A prior assistant generated a **separate starter project** named `order-processing-local-platform` containing 29 source/guide files and a ZIP archive, including:
 
 ```text
-fusionlab-local-platform/
+order-processing-local-platform/
 +-- README.md
 +-- iac/       Terragrunt + Terraform module for Kind cluster
 +-- k8s/       frontend/backend Deployments and Kustomize
@@ -1614,7 +1614,7 @@ minikube   Ready    control-plane
 ```bash
 kubectl config current-context
 kubectl -n frontend get deploy,pods,svc
-kubectl -n frontend describe deploy ips-fusionhub-agent-api
+kubectl -n frontend describe deploy order-portal-agent-api
 kubectl -n frontend get pods -o wide
 kubectl -n platform-ingress get gateways,virtualservices
 ```
@@ -1766,17 +1766,17 @@ This section is intentionally explicit. **Do not silently select the most conven
 | Topic | Snapshot A | Snapshot B | How to resolve |
 |---|---|---|---|
 | AKS Kubernetes version | `1.34.4` in an IaC screenshot | `1.35.6` portal summary | Identify screenshot timestamps/module ref and query live AKS version/change history |
-| `ipsfusionhub` node count | `node_count=1` in IaC source | Portal target 2 | Autoscaler may alter live node count; inspect min/max/desired and events |
+| `order-portal` node count | `node_count=1` in IaC source | Portal target 2 | Autoscaler may alter live node count; inspect min/max/desired and events |
 | Workload Identity on platform AKS | Terraform AKS-002 excerpt: `workload_identity_enabled=false` | Later runner chat states WI available/enabled for a runner scenario | These could be **different clusters and dates**; inspect exact target AKS resource |
 | Argo CD sync mode | Argo setup README says auto-sync disabled/manual or controlled sync | Merge/push GitHub workflow triggers Argo sync | Manual Argo sync requested by GitHub Actions can coexist with no auto-sync; inspect individual Application and CD workflow |
 | Application GitOps repository name | `pss_cf_platform_mod_gitops` in platform README | `pss_cf_git_ops_deployment` in Argo README; `pss_cf_mod_gitops` in other contexts | Verify exact `repoURL` and `path` per ApplicationSet/target |
 | Argo repo tree | One summary places definitions under `argocd/` | Later summary includes top-level `applicationsets/`, `bootstrap/`, `install/` | Use actual `git ls-tree -r` at pinned commit |
 | Argo chart/manifests | Conversation notes upstream Argo v3.4.4 | No current pinned artifact verified in text export | Read install overlay source/ref and running image tags |
 | Cert delivery | AKS CSI secret rotation interval 2m | Shared workflow creates ingress TLS Secret | Separate paths; trace specific consumer and workflow |
-| Portal node pool setup | `AKS/` older reactpool | `AKS-002/` current ipsfusionhub | Keep instance/resource naming distinct |
+| Portal node pool setup | `AKS/` older reactpool | `AKS-002/` current order-portal | Keep instance/resource naming distinct |
 | DAST environments | QA has populated configuration | Nonprod/prod placeholders in screenshot | Current branch/config at runtime may differ; check repo/variables before scanning |
 | Security scanner semantics | Docker Bench described in an image list flow | Standard Docker Bench checks often concern host/runtime configuration | Validate reusable implementation, not generic scanner marketing name |
-| Local lab cluster | Earlier generated FusionLab uses **Kind** | User later confirms **Minikube already installed** | Minikube is preferred for Phase 1, earlier starter is superseded for provisioning |
+| Local lab cluster | Earlier generated order-processing-lab uses **Kind** | User later confirms **Minikube already installed** | Minikube is preferred for Phase 1, earlier starter is superseded for provisioning |
 | LocalStack | Considered as AWS simulator | No explicit decision to install immediately | Keep as optional later exercise |
 | GitHub OIDC and AKS WI | GitHub job-token subject mismatch | AKS SA token federation proposed | Separate identity flows and FIC trust issuers |
 | ARC rollout mode | Early manual pilot, avoid Argo changes | Later shared Helm values/GitOps work | Treat as phases; verify actual current deployment owner |
@@ -1787,9 +1787,9 @@ The table is a **reconciliation backlog**, not a claim that resources are miscon
 
 | Approximate date | Source-backed/conversation event | Status |
 |---|---|---|
-| 2026-09-10 | Induction/new enterprise project delivery; Fusion portal and potential self-service functionality discussed | CONVERSATION |
+| 2026-09-10 | Induction/new enterprise project delivery; order-portal portal and potential self-service functionality discussed | CONVERSATION |
 | 2026-09-13 | Personal system knowledge and first-90-days documentation plan | CONVERSATION |
-| 2026-09-15 | First substantial IPS Fusion KT: eight app repos, Kustomize, ACR, GitHub build/promote, Argo and Keycloak | DOCUMENTED in S1/S2 |
+| 2026-09-15 | First substantial order-portal KT: eight app repos, Kustomize, ACR, GitHub build/promote, Argo and Keycloak | DOCUMENTED in S1/S2 |
 | 2026-09-15–17 | SSL certificate task, DNS/hostname, ingress, Key Vault connection, Kubernetes resource map and AKS node-pool walkthrough | DOCUMENTED in S2/S4/S8/S9 |
 | 2026-09-16–17 | Terragrunt/Terraform repo and HCL inheritance mapped; `AKS-002` and other resource families examined | DOCUMENTED in S3/S5 |
 | 2026-09-17–20 | Argo control-plane repository, Hub/Spoke registration/installer, root app, AppProject and ApplicationSet learning | DOCUMENTED in S6; later chat details |
@@ -1856,8 +1856,8 @@ The table is a **reconciliation backlog**, not a claim that resources are miscon
 
 ### Implementation
 
-- **Performed in this documentation session:** Inspected ten mounted project `.txt` sources; searched accessible project file index; reviewed relevant prior conversation context; inspected generated FusionLab starter tree/README; authored this consolidated Markdown file.
-- **Earlier assistant artifact:** Separate **Kind-based** educational FusionLab ZIP and README were generated previously; its cluster has not been deployed by this assistant on the user's machine.
+- **Performed in this documentation session:** Inspected ten mounted project `.txt` sources; searched accessible project file index; reviewed relevant prior conversation context; inspected generated order-processing-lab starter tree/README; authored this consolidated Markdown file.
+- **Earlier assistant artifact:** Separate **Kind-based** educational order-processing-lab ZIP and README were generated previously; its cluster has not been deployed by this assistant on the user's machine.
 - **Planned local implementation:** Minikube namespace via Terraform, then Terragrunt wrapper, then app/Argo/Kustomize, then Istio, later optional LocalStack/hub-spoke.
 
 ### Execution
@@ -1938,7 +1938,7 @@ The following pointers refer to **line numbers within the accessible text files*
 | Internal DNS, Key Vault workflow and TLS Secret | `Readme.txt`, roughly L5–L616 |
 | High-level current platform knowledge graph | `Current system knowledge graph(16-9-26).txt`, L1–L71 |
 | ARC runner design, identities and golden-image hardening | Relevant Sep–Oct prior KE project conversations, recovered as **conversation context**; no archived ARC source file directly attached in this compilation |
-| Local lab planning and Minikube/Codex decision | Current conversation on 2026-10-10; FusionLab starter on filesystem inspected in this session |
+| Local lab planning and Minikube/Codex decision | Current conversation on 2026-10-10; order-processing-lab starter on filesystem inspected in this session |
 
 ### 25.1 What to capture next as authoritative primary evidence
 

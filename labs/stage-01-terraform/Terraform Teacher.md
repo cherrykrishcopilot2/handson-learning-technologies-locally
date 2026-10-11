@@ -182,6 +182,30 @@ Terraform saves updated state after a successful apply.
 The saved plan is a proposal for that operation.
 It is not the live namespace.
 
+### See how Terraform finds drift
+
+Drift means that the live object differs from the declared configuration.
+The arrows show the inputs to a normal plan and the proposed repair.
+An apply is a separate action after you review the plan.
+
+```mermaid
+flowchart LR
+  %% A manual change affects the live label first.
+  MANUAL["kubectl changes the live label"] --> LIVE["Kubernetes: changed label"]
+  CONFIG["Configuration: exercise is baseline"] --> PLAN["Normal Terraform plan"]
+  STATE["Stored state: managed namespace mapping"] --> PLAN
+  LIVE -->|"provider reads the live object"| PLAN
+  PLAN --> REVIEW["Review the saved repair plan"]
+  REVIEW --> APPLY["Apply: restore the baseline label"]
+  APPLY --> FIXED["Kubernetes: baseline label restored"]
+  APPLY --> UPDATED["State: record the apply result"]
+```
+
+The manual change does not edit the HCL files.
+The next normal plan reads the live object through the provider.
+The plan proposes a change. Apply performs that change.
+This diagram assumes the normal refresh behavior used by this lesson.
+
 ## 5. Take a tour of every file
 
 Terraform reads the .tf files in this directory together.
@@ -352,6 +376,32 @@ The root ignore rules keep generated local files outside Git.
 They do not stop Terraform from writing local state.
 
 ## 7. Learn the lifecycle one operation at a time
+
+### Read the practice route
+
+Follow this route one operation at a time.
+Each plan is a proposal. Read it before you apply it.
+
+```mermaid
+flowchart TD
+  %% Preparation checks the directory before resource changes.
+  PREP["A: init, format check, and validate"] --> CREATE["B: save and review creation plan"]
+  CREATE --> APPLY["C: apply creation plan"]
+  APPLY --> VERIFY["Inspect the live namespace and stored state"]
+  VERIFY --> MATCH["D: plan shows no changes"]
+  MATCH --> DRIFT["E: change one live label with kubectl"]
+  DRIFT --> REPAIR["Save and review the repair plan"]
+  REPAIR --> RESTORE["F: apply the repair and verify the label"]
+  RESTORE --> CLEAN["Plan shows no changes again"]
+  CLEAN --> REMOVE["G: save and review the destroy plan"]
+  REMOVE --> DESTROY["Apply the destroy plan"]
+  DESTROY --> CHECK["Verify namespace absent and managed state empty"]
+```
+
+The repair changes a label in place.
+The destroy step removes only the empty practice namespace.
+Refresh readable copies after a saved plan or state change, as described in Section 8.
+The chart explains the exercise. It does not run these operations.
 
 ### Step A: Prepare the directory
 

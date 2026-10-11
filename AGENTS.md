@@ -23,6 +23,10 @@ Use a study route, defined terms, guided file reading, predictions, expected res
 Use simple English based on ASD-STE100. Explain each code example.
 Keep README concise and link it to the teaching lesson.
 Update the lesson when related code or learning decisions change.
+Add Mermaid flowcharts when they help explain architecture, dependencies, lifecycle, or failure recovery.
+Use clear labels and short explanations based on ASD-STE100 beside each chart.
+Explain arrow meanings and distinguish target architecture from observed deployment.
+Use Order Processing Lab as the project name and order-processing-lab for example lab identifiers.
 Keep observed execution separate from proposed practice.
 
 ## Readable generated files

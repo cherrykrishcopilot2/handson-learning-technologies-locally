@@ -18,7 +18,7 @@ aks-platform-nonprod-westus-002
         ├── system node pool
         ├── argocd node pool
         ├── keycloak node pool
-        └── ipsfusionhub node pool
+        └── order-portal node pool
         │
         ▼
 Kubernetes
@@ -265,7 +265,7 @@ additional_node_pools
         │
         ├── argocd
         ├── keycloak
-        └── ipsfusionhub
+        └── order-portal
 
 Which produces:
 
@@ -274,7 +274,7 @@ aks-platform-nonprod-westus-002
 ├── system
 ├── argocd
 ├── keycloak
-└── ipsfusionhub
+└── order-portal
 
 That matches the four node pools we identified from the actual cluster material.
 
@@ -399,12 +399,12 @@ Keycloak Pod
 
 That is IaC and application configuration shaking hands. 🤝
 
-ipsfusionhub pool
+order-portal pool
 
 This one shows:
 
-"ipsfusionhub" = {
-    name                 = "ipsfusionhub"
+"order-portal" = {
+    name                 = "order-portal"
     vm_size              = "Standard_D4s_v3"
     node_count           = 1
     auto_scaling_enabled = true
@@ -419,7 +419,7 @@ This one shows:
 
 So:
 
-ipsfusionhub
+order-portal
 │
 ├── Standard_D4s_v3
 ├── autoscaling ON
@@ -431,9 +431,9 @@ ipsfusionhub
 And Kubernetes application manifests use:
 
 nodeSelector:
-  agentpool: ipsfusionhub
+  agentpool: order-portal
 
-So your FusionHub applications are steered toward this pool.
+So your order-portal applications are steered toward this pool.
 
 Node labels are also IaC
 
@@ -455,7 +455,7 @@ node_labels = {
         team        = "devops"
     }
 
-    ipsfusionhub = {
+    order-portal = {
         environment = "nonprod"
         team        = "devops"
     }
@@ -568,7 +568,7 @@ Sync Key Vault Secrets To Kubernetes
 
 which creates/updates:
 
-tls-dev-ipsfusionhub-honeywell-com
+tls-orders-example-test
 
 in:
 
@@ -641,7 +641,7 @@ pss_devops_...                pss_cf_platform_...
         ├── system
         ├── argocd
         ├── keycloak
-        └── ipsfusionhub
+        └── order-portal
                │
                ▼
              Pods
@@ -655,7 +655,7 @@ User
  ↓
 Internal DNS
  ↓
-dev.ipsfusionhub.honeywell.com
+orders.example.test
  ↓
 Internal Istio Gateway
  ↓
@@ -679,11 +679,11 @@ UIER
 
 Understanding: terragrunt.hcl describes what this specific AKS-002 environment should look like, while the reusable Terraform AKS module contains the actual infrastructure implementation.
 
-Implementation: It configures the private AKS cluster, Azure networking, user-assigned identity, system pool, dedicated Argo CD and Keycloak pools, FusionHub pool, Istio, RBAC, Azure Policy and Key Vault secrets provider.
+Implementation: It configures the private AKS cluster, Azure networking, user-assigned identity, system pool, dedicated Argo CD and Keycloak pools, order-portal pool, Istio, RBAC, Azure Policy and Key Vault secrets provider.
 
 Execution: Terragrunt resolves inherited configuration, downloads/references the reusable Terraform module and Terraform reconciles those desired settings with Azure.
 
-Results: Azure gets aks-platform-nonprod-westus-002 with the four pools system, argocd, keycloak, and ipsfusionhub. After that, Argo CD takes over the Kubernetes/application layer and deploys the platform workloads into the infrastructure Terragrunt created.
+Results: Azure gets aks-platform-nonprod-westus-002 with the four pools system, argocd, keycloak, and order-portal. After that, Argo CD takes over the Kubernetes/application layer and deploys the platform workloads into the infrastructure Terragrunt created.
 
 Common.hcl
 DB: 
@@ -1176,7 +1176,7 @@ pss_devops_modernization_iac
 │         ├── system
 │         ├── argocd
 │         ├── keycloak
-│         └── ipsfusionhub
+│         └── order-portal
 │
 ├── Databases-002/PostgresSQL
 │     └── PostgreSQL Flexible Server
@@ -1388,7 +1388,7 @@ aks-platform-nonprod-westus-002
       ▼
 Kubernetes
 
-And that cluster is the one hosting the IPS FusionHub platform configuration we have been studying.
+And that cluster is the one hosting the order-portal platform configuration we have been studying.
 
 That gives us a concrete image-delivery chain:
 
@@ -1411,7 +1411,7 @@ aks-platform-nonprod-westus-002
    ▼
 Pod
 
-This connects directly to your original IPS Fusion KT, where developers build Docker images, push them to ACR, and the deployment configuration later changes the image tag used by Kubernetes.
+This connects directly to your original order-portal KT, where developers build Docker images, push them to ACR, and the deployment configuration later changes the image tag used by Kubernetes.
 
 4. Why ACR names don't follow the normal hyphenated naming format
 
@@ -1572,7 +1572,7 @@ acrplatformnonprodwestus002
 cluster:
 aks-platform-nonprod-westus-002
 
-The second pair is the one we've directly tied to the current IPS FusionHub cluster material.
+The second pair is the one we've directly tied to the current order-portal cluster material.
 
 10. How ACR fits into your whole platform
 
@@ -1647,7 +1647,7 @@ pss_devops_modernization_iac
 │   └── system / argocd / keycloak / reactpool
 │
 ├── AKS-002
-│   └── system / argocd / keycloak / ipsfusionhub
+│   └── system / argocd / keycloak / order-portal
 │
 ├── Databases-002/PostgresSQL
 │   └── PostgreSQL

@@ -8,7 +8,7 @@ The review above is the original planning snapshot. Current learning progress is
 
 ## Goal
 
-Build a small local platform that teaches the workflow in the supplied IPS FusionHub notes: infrastructure configuration, containers, Kubernetes, GitOps, routing, identity, certificates, and operations. Start with one frontend and one backend. Expand only after their behavior is understood.
+Build a small local platform that teaches the workflow in the supplied order-portal notes: infrastructure configuration, containers, Kubernetes, GitOps, routing, identity, certificates, and operations. Start with one frontend and one backend. Expand only after their behavior is understood.
 
 At the end, we should be able to explain and demonstrate:
 
@@ -88,7 +88,7 @@ Stages 0–7 are the core course. Expect roughly 10–14 sessions, allowing extr
 | Argo CD, after adoption | App namespace, Deployments, Services, app ConfigMaps/ServiceAccounts, and declared Istio routes |
 | One documented installer per component | Argo CD, Istio, and other platform components; decide ownership before bringing their installation under GitOps |
 
-Do not let Terraform and Argo CD manage the same namespace or ConfigMap. Keeping the first Terraform namespace separate avoids conflict with the ZIP's `fusionlab` Namespace manifest and prevents a Terraform sandbox destroy from deleting the application platform.
+Do not let Terraform and Argo CD manage the same namespace or ConfigMap. Keeping the first Terraform namespace separate avoids conflict with the ZIP's `order-processing-lab` Namespace manifest and prevents a Terraform sandbox destroy from deleting the application platform.
 
 Argo CD does not build images. Initially, Docker builds them and Minikube loads them. Later, CI builds immutable tags and publishes to a registry the cluster can reach; Git then references that image. A hosted GitHub runner cannot directly access laptop Minikube unless a deliberate connectivity/runner design is added.
 
@@ -143,4 +143,4 @@ The first visible outcome should be a namespace we can create, inspect, change, 
 - `Knowledge_base/Githubworkflow setup in modgitops.txt`: validation gates, promotion, and security workflows.
 - `Knowledge_base/KT Chat conversation.txt`, `KT CHAT whole.txt`, and `2nd KT video+ portal images.txt`: application/Kubernetes/identity and node-pool notes.
 - `Knowledge_base/Cluster aks-platform-nonprod-westus.txt`, `Readme.txt`, and `Current system knowledge graph(16-9-26).txt`: routing, TLS/certificate delivery, and system map.
-- `Knowledge_base/README.md` and `fusionlab-local-platform.zip`: actual starter design and implementation reviewed here.
+- `Knowledge_base/README.md` and `order-processing-local-platform.zip`: actual starter design and implementation reviewed here.

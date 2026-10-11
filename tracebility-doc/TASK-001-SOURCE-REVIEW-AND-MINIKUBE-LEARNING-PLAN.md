@@ -16,7 +16,7 @@ Constraints: Approximately 15 GiB host RAM; Docker reports approximately 7.2 GiB
 
 ## Implementation
 
-Workspace: `C:\Users\CharanSaiM\OneDrive - KnackForge Soft Solutions Pvt Ltd\Documents\knackforge docs\SOW2\project 1- IPFusionHub\2) Hands-on_learning`.
+Workspace: this learning repository root; its parent directory is outside this repository.
 
 Repository/branch/revision: `git rev-parse --show-toplevel` and `git branch --show-current` both reported that this folder is not a Git repository. No branch, base commit, tested commit, or implementation commit exists for this work. Changes are local, unversioned documentation; nothing was committed or pushed.
 
@@ -25,7 +25,7 @@ Files:
 - Created [LEARNING_PLAN.md](../Goal/LEARNING_PLAN.md) in the preceding planning turn: course stages, practical checkpoints, workstation findings, ZIP adaptations, ownership boundaries, and the first proposed implementation slice.
 - Created this record using the next unused workspace task ID, `001`, and the skill's default path convention.
 - Added a dated follow-up and link to [Progressive.md](../Knowledge_base/Progressive.md), preserving its earlier results and sequence as historical evidence.
-- Left the original [ZIP](../Knowledge_base/fusionlab-local-platform.zip) and other source notes unchanged.
+- Left the original [ZIP](../Knowledge_base/order-processing-local-platform.zip) and other source notes unchanged.
 
 The plan separates Terraform's `platform-iac-lab` resources from the future Argo-managed application namespace. Minikube CLI owns cluster lifecycle. The Kind module cannot provision Minikube; its infrastructure and image-loading scripts must be adapted during implementation.
 

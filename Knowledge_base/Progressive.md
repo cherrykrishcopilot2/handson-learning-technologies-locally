@@ -16,7 +16,7 @@ Create a hands-on, fundamentals-first local platform engineering learning enviro
 - **10 Oct 2026:** User asked to explore LocalStack running on or alongside **Minikube**, covering AWS, Kubernetes, Terraform/Terragrunt, Argo CD and service mesh through hands-on work from fundamentals.
 - Preserve user's supplied conversation heading exactly: `Learning: terragrunt, kubernetes,argocd,service mesh by creating locally`.
 - Make learning incremental, explain concepts before commands, show expected outputs and failure cases, use local reproducible experiments, and close implementation plans using UIER (Understanding, Implementation, Execution, Results).
-- **Existing baseline:** Earlier generated `/mnt/data/fusionlab-local-platform.zip` and its `README.md` were inspected. This 41-file starter targets a Terraform-managed **Kind** cluster, with two example apps, Kustomize overlays, Argo CD, and Istio. It does *not* implement Minikube or LocalStack. Therefore the starter must not be misrepresented as a finished Minikube/LocalStack lab.
+- **Existing baseline:** Earlier generated `/mnt/data/order-processing-local-platform.zip` and its `README.md` were inspected. This 41-file starter targets a Terraform-managed **Kind** cluster, with two example apps, Kustomize overlays, Argo CD, and Istio. It does *not* implement Minikube or LocalStack. Therefore the starter must not be misrepresented as a finished Minikube/LocalStack lab.
 - **Proposed architecture choice, pending user trial:** Make Minikube the primary learning cluster; run a basic LocalStack container in Docker first, then try deploying LocalStack inside Minikube with Helm. Run only one Kubernetes cluster (Kind **or** Minikube) at a time on resource-constrained machines. Keep the earlier Kind variant as an optional alternative and reference.
 
 ### Mental models
@@ -63,14 +63,14 @@ Create a hands-on, fundamentals-first local platform engineering learning enviro
 ```text
 Windows laptop
 └── WSL2 Ubuntu + Docker Desktop (Linux containers)
-    ├── Git repository: fusionlab (desired state)
+    ├── Git repository: order-processing-lab (desired state)
     ├── Terraform + Terragrunt running in WSL
     │    ├── local Kubernetes lab configuration (separate from Kind module)
     │    └── aws-sandbox/ Terraform AWS provider => LocalStack endpoint
-    ├── Minikube: profile fusionlab
+    ├── Minikube: profile order-processing-lab
     │    ├── argocd namespace: Application + reconciliation
     │    ├── istio-system namespace: Istio control plane + ingress gateway
-    │    ├── fusionlab namespace: frontend, backend, workers
+    │    ├── order-processing-lab namespace: frontend, backend, workers
     │    └── localstack namespace: optional Helm-based LocalStack instance
     └── [Option A] LocalStack Docker container outside Minikube
          └── :4566 => S3, SQS, DynamoDB API emulation
@@ -120,8 +120,8 @@ aws --version
 **Expected characteristics (example, not validated on user's computer):** Docker reports `linux` OS type; each installed CLI prints a version. If `command not found`, install that tool through its official platform-specific instructions.
 
 ```bash
-minikube start --profile fusionlab --driver=docker --cpus=4 --memory=8192
-kubectl config use-context fusionlab
+minikube start --profile order-processing-lab --driver=docker --cpus=4 --memory=8192
+kubectl config use-context order-processing-lab
 kubectl get nodes
 kubectl get namespaces
 ```
@@ -129,9 +129,9 @@ kubectl get namespaces
 **Example successful output:**
 
 ```text
-Switched to context "fusionlab".
+Switched to context "order-processing-lab".
 NAME       STATUS   ROLES           AGE   VERSION
-fusionlab  Ready    control-plane   ...   v1.xx.x
+order-processing-lab  Ready    control-plane   ...   v1.xx.x
 ```
 
 > A local single-node setup is intentional for basics. Suggested allocation: four CPUs and eight GiB *if available*. Running Istio, Argo CD, and LocalStack at once may require more memory (and Docker/WSL resources). On smaller machines, stop one layer before launching the next; no cluster has yet been started by the assistant.
@@ -149,15 +149,15 @@ export AWS_DEFAULT_REGION=us-east-1
 export AWS_EC2_METADATA_DISABLED=true
 export LOCALSTACK_URL=http://127.0.0.1:4566
 
-aws --endpoint-url="$LOCALSTACK_URL" s3api create-bucket --bucket fusionlab-cli-bucket
+aws --endpoint-url="$LOCALSTACK_URL" s3api create-bucket --bucket order-processing-lab-cli-bucket
 aws --endpoint-url="$LOCALSTACK_URL" s3api list-buckets --query 'Buckets[].Name'
-aws --endpoint-url="$LOCALSTACK_URL" sqs create-queue --queue-name fusionlab-cli-jobs
+aws --endpoint-url="$LOCALSTACK_URL" sqs create-queue --queue-name order-processing-lab-cli-jobs
 ```
 
 **Example expected result:**
 
 ```text
-["fusionlab-cli-bucket"]
+["order-processing-lab-cli-bucket"]
 ```
 
 If an SDK, AWS CLI, or Terraform operation attempts a real AWS endpoint, stop and inspect the provider/endpoint/environment immediately. Never put a real AWS credential in the lab. S3/SQS/DynamoDB availability is plan-dependent; currently listed for Hobby as of research date.
@@ -169,7 +169,7 @@ If an SDK, AWS CLI, or Terraform operation attempts a real AWS endpoint, stop an
 In WSL:
 
 ```bash
-kubectl config use-context fusionlab
+kubectl config use-context order-processing-lab
 kubectl create namespace localstack
 helm repo add localstack https://localstack.github.io/helm-charts
 helm repo update
@@ -240,12 +240,12 @@ The Deployment name is based on the upstream Helm chart; if `deployment/localsta
 curl -fsS http://127.0.0.1:4566/_localstack/health
 export AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1
 aws --endpoint-url=http://127.0.0.1:4566 s3api create-bucket \
-  --bucket fusionlab-k8s-bucket
+  --bucket order-processing-lab-k8s-bucket
 aws --endpoint-url=http://127.0.0.1:4566 s3api list-buckets \
   --query 'Buckets[].Name'
 ```
 
-**Example expected CLI result:** `['fusionlab-k8s-bucket']` in textual display or JSON array depending on AWS CLI output format. Actual outputs depend on CLI config. To prove cluster-internal networking, run a separate short-lived Pod or backend application and query `http://localstack.localstack.svc.cluster.local:4566/_localstack/health` (a WSL port-forward is unnecessary for Pod-to-Service traffic).
+**Example expected CLI result:** `['order-processing-lab-k8s-bucket']` in textual display or JSON array depending on AWS CLI output format. Actual outputs depend on CLI config. To prove cluster-internal networking, run a separate short-lived Pod or backend application and query `http://localstack.localstack.svc.cluster.local:4566/_localstack/health` (a WSL port-forward is unnecessary for Pod-to-Service traffic).
 
 **Troubleshooting:**
 
@@ -261,7 +261,7 @@ aws --endpoint-url=http://127.0.0.1:4566 s3api list-buckets \
 Proposed repo structure, separate from the Kind module in the existing ZIP:
 
 ```text
-fusionlab/
+order-processing-lab/
 ├── apps/
 │   ├── frontend/
 │   └── backend/
@@ -317,11 +317,11 @@ provider "aws" {
 }
 
 resource "aws_s3_bucket" "artifacts" {
-  bucket = "fusionlab-tf-artifacts"
+  bucket = "order-processing-lab-tf-artifacts"
 }
 
 resource "aws_sqs_queue" "jobs" {
-  name = "fusionlab-tf-jobs"
+  name = "order-processing-lab-tf-jobs"
 }
 ```
 
@@ -340,8 +340,8 @@ resource "aws_sqs_queue" "jobs" {
 
 **10 Oct 2026, initial conversation**
 
-- **Observed:** Previous FusionLab Kind starter artifact is present at `/mnt/data/fusionlab-local-platform.zip`, together with an extracted 41-file project and README.
-- **Inspected:** `/mnt/data/fusionlab-local-platform/README.md`; verified its stated setup is Windows/WSL2/Docker Desktop, Kind via Terraform/Terragrunt, app manifests, Kustomize, Argo CD, and Istio.
+- **Observed:** Previous order-processing-lab Kind starter artifact is present at `/mnt/data/order-processing-local-platform.zip`, together with an extracted 41-file project and README.
+- **Inspected:** `/mnt/data/order-processing-local-platform/README.md`; verified its stated setup is Windows/WSL2/Docker Desktop, Kind via Terraform/Terragrunt, app manifests, Kustomize, Argo CD, and Istio.
 - **Not executed:** No Docker/Kind/Minikube/Terraform deployment is executed on the user's laptop by the assistant in this session.
 
 **10 Oct 2026, current expansion request**
@@ -358,7 +358,7 @@ resource "aws_sqs_queue" "jobs" {
 
 - **Completed:** Reviewed existing project starter, compared deployment choices, verified relevant LocalStack product changes, drafted an end-to-end learning plan, concrete basic installation commands, sample AWS CLI calls, Terraform provider approach, troubleshooting checks, and expected outputs.
 - **Not completed:** No real environment install or runtime validation on Cherry's Windows/WSL2 laptop has occurred.
-- **Artifact:** `Progressive.md` is the primary progressive Markdown log; original `fusionlab-local-platform.zip` remains the Kind-based starter, not the Minikube/LocalStack implementation.
+- **Artifact:** `Progressive.md` is the primary progressive Markdown log; original `order-processing-local-platform.zip` remains the Kind-based starter, not the Minikube/LocalStack implementation.
 - **Practical default:** Learn LocalStack in a standalone Docker container before in-cluster Helm. Use S3, SQS and DynamoDB first; do not rely on advanced AWS emulation or on local persistence in the free Hobby plan.
 
 ### Success / failure / edge cases to verify

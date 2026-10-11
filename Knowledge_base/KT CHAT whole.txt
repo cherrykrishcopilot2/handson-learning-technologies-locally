@@ -15,7 +15,7 @@ Because it's picking all the files which I write. Once it connected, I will tell
 If you are having any calls as a client means that we can go there and.
 
 02:59
-So, we are building one portal okay. IPS Fusion on the table, uh, we're going to planning to change the name asset. Okay, so initially we need to explainer. It was. So it contains.
+So, we are building one portal okay. order-portal on the table, uh, we're going to planning to change the name asset. Okay, so initially we need to explainer. It was. So it contains.
 
 03:25
 Agent.
@@ -285,7 +285,7 @@ A little bit better.
 Okay.
 
 32:08
-Anything he cannot feed. Oh no, no, you can take like this IPS Fusion, huh? But then, you, you will get all the eight IPS underscore fusion of.
+Anything he cannot feed. Oh no, no, you can take like this order-portal, huh? But then, you, you will get all the eight IPS underscore order-portal of.
 
 32:25
 So we, uh, we need we are going to maintain this.
@@ -341,9 +341,9 @@ Yeah, fine. Okay, yeah.
 38:24
 Okay, please wait to reach me.
 
-Cherry ❤️, this KT is actually very useful. It gives you the complete deployment architecture and day-to-day operating procedure for the IPS Fusion portal. The transcript is messy because of speech-to-text, so I've cleaned it up into an engineer-friendly mental model.
+Cherry ❤️, this KT is actually very useful. It gives you the complete deployment architecture and day-to-day operating procedure for the order-portal portal. The transcript is messy because of speech-to-text, so I've cleaned it up into an engineer-friendly mental model.
 
-🧠 IPS Fusion Portal KT: Your System Knowledge
+🧠 order-portal Portal KT: Your System Knowledge
 
 The easiest way to remember the whole thing is:
 
@@ -383,7 +383,7 @@ Developers manufacture the application image.
 The deployment repo tells Kubernetes which image to run and how to run it.
 Argo CD acts as the delivery robot that keeps Kubernetes synchronized with Git.
 
-1. What exactly is IPS Fusion?
+1. What exactly is order-portal?
 
 The company is building a portal application.
 
@@ -404,7 +404,7 @@ Traffic routing	Ingress
 
 The portal has different areas such as:
 
-IPS Fusion
+order-portal
 │
 ├── Dashboard
 ├── Agent
@@ -621,7 +621,7 @@ appsettings.json
 Example conceptually:
 
 {
-  "ApplicationName": "IPS Fusion API",
+  "ApplicationName": "order-portal API",
   "Environment": "NonProd"
 }
 
@@ -716,7 +716,7 @@ Think:
 
 User
  ↓
-IPS Fusion
+order-portal
  ↓
 Keycloak
  ↓
@@ -726,7 +726,7 @@ Determine roles
  ↓
 Return authentication information
  ↓
-IPS Fusion
+order-portal
 
 The KT specifically mentioned roles such as:
 
@@ -1483,7 +1483,7 @@ pss_devops_modernization_iac/
 │   └── older / first platform configuration
 │
 └── AKS-002/
-    └── current IPS FusionHub configuration
+    └── current order-portal configuration
 
 The project cluster we've been focusing on is:
 
@@ -1511,7 +1511,7 @@ AKS-002
 ├── system
 ├── argocd
 ├── keycloak
-└── ipsfusionhub
+└── order-portal
 
 That is probably the single most useful distinction.
 
@@ -1533,9 +1533,9 @@ reactpool
 
 while the newer cluster has:
 
-FusionHub workloads
+order-portal workloads
         ↓
-ipsfusionhub
+order-portal
 
 That looks like a platform evolution rather than just a rename.
 
@@ -1548,7 +1548,7 @@ VNET-SHARED-QA-WESTUS-002
 and subnet names such as:
 
 argocd-nodepool-001
-ips-fusionhub-shell_subnet
+order-portal-shell_subnet
 
 The newer AKS-002/ consumes network values much more centrally through:
 
@@ -1729,11 +1729,11 @@ pss_devops_modernization_iac
 │       └── reactpool                                   │
 │                                                       │
 ├── AKS-002/                                            │
-│   └── current FusionHub cluster                       │
+│   └── current order-portal cluster                       │
 │       ├── system                                      │
 │       ├── argocd                                      │
 │       ├── keycloak                                    │
-│       └── ipsfusionhub                                │
+│       └── order-portal                                │
 │                                                       │
 ├── ACR / ACR-002                                       │
 ├── KeyVault                                            │
@@ -1755,7 +1755,7 @@ pss_devops_modernization_iac
             └── HNS / ADLS Gen2-style storage           │
                                                         │
 └───────────────────────────────────────────────────────┘
-And for your actual IPS FusionHub work
+And for your actual order-portal work
 
 Keep your attention on this branch:
 
@@ -1766,15 +1766,15 @@ aks-platform-nonprod-westus-002
         ├── system
         ├── argocd
         ├── keycloak
-        └── ipsfusionhub
+        └── order-portal
 
-The AKS/ folder is still useful because it shows how the platform evolved, but you don't want to accidentally troubleshoot the reactpool configuration when your live FusionHub cluster uses ipsfusionhub.
+The AKS/ folder is still useful because it shows how the platform evolved, but you don't want to accidentally troubleshoot the reactpool configuration when your live order-portal cluster uses order-portal.
 
 That's the kind of repo banana peel that quietly eats half a debugging afternoon. 🍌
 
 UIER
 
-Understanding: The repo contains two AKS configurations. AKS/ uses a reactpool and older hard-coded networking, while AKS-002/ is the current FusionHub cluster using ipsfusionhub and more centralized environment configuration.
+Understanding: The repo contains two AKS configurations. AKS/ uses a reactpool and older hard-coded networking, while AKS-002/ is the current order-portal cluster using order-portal and more centralized environment configuration.
 
 Implementation: Both use the reusable AKS Terraform module, dedicated Argo CD/Keycloak pools, Azure networking and managed identities. Databricks separately uses VNet injection with dedicated public/private workspace subnets.
 
@@ -1808,7 +1808,7 @@ The updated platform relationship now looks like this:
         │                      │
         │                      └── secrets / certs
         │
-        └── system / argocd / keycloak / ipsfusionhub
+        └── system / argocd / keycloak / order-portal
 Managed Identity
 
 The Managed-Identity/terragrunt.hcl uses the shared reusable module:
@@ -2173,7 +2173,7 @@ Now the project looks like this:
                    │ system                      │
                    │ argocd                      │
                    │ keycloak                    │
-                   │ ipsfusionhub                │
+                   │ order-portal                │
                    └─────────────┬───────────────┘
                                  │
                                  ▼
@@ -2183,7 +2183,7 @@ Now the project looks like this:
                         AKS-managed Istio
                                  │
                                  ▼
-                    dev.ipsfusionhub.honeywell.com
+                    orders.example.test
 
 And separately, but still in the same IaC estate:
 
@@ -2253,7 +2253,7 @@ Execution: Terragrunt → Terraform module → Azure resource creation → AKS w
 
 Results: We can now trace Keycloak from Pod → Key Vault secrets → private PostgreSQL, and the platform from AKS → Managed Identity → Azure resources, while also identifying a few KT items such as the PostgreSQL DNS-zone placement and exact role assignments.
 
-Yep, Cherry. I went through these new screenshots. They essentially give us the complete AKS-002/terragrunt.hcl configuration, so we can now treat this as the main IaC definition for the FusionHub cluster rather than relying on inference.
+Yep, Cherry. I went through these new screenshots. They essentially give us the complete AKS-002/terragrunt.hcl configuration, so we can now treat this as the main IaC definition for the order-portal cluster rather than relying on inference.
 
 The most important finding is that AKS-002 maps cleanly to:
 
@@ -2277,7 +2277,7 @@ Azure
         ├── system node pool
         ├── argocd node pool
         ├── keycloak node pool
-        └── ipsfusionhub node pool
+        └── order-portal node pool
 Cluster-level configuration
 
 From the screenshots:
@@ -2384,7 +2384,7 @@ system
   │
   └── Kubernetes/platform system workloads
 
-This pool isn't intended for your main FusionHub applications.
+This pool isn't intended for your main order-portal applications.
 
 Node pool 2: Argo CD
 
@@ -2474,11 +2474,11 @@ Keycloak StatefulSet
               │
               ▼
        keycloak-nodepool subnet
-Node pool 4: IPS FusionHub
+Node pool 4: order-portal
 
 This is the actual application workload pool:
 
-ipsfusionhub
+order-portal
 
 The screenshots confirm:
 
@@ -2494,18 +2494,18 @@ max_pods    = 15
 
 Network placement:
 
-SUBNET-SHARED-IPS-FUSION
+SUBNET-SHARED-order-portal
 
 So:
 
-ipsfusionhub
+order-portal
 ├── autoscaling 1 → 3
 ├── Standard_D4s_v3
 ├── max 15 pods/node
 ├── Ubuntu
 ├── User pool
 ├── no custom taint
-└── SUBNET-SHARED-IPS-FUSION
+└── SUBNET-SHARED-order-portal
 
 That explains why the Azure Portal showed:
 
@@ -2537,7 +2537,7 @@ So:
 system
 argocd
 keycloak
-ipsfusionhub
+order-portal
 
 all have labels along the lines of:
 
@@ -2707,7 +2707,7 @@ Your definitive AKS-002 compute architecture is now:
 
                            │
                            ▼
-                     ipsfusionhub
+                     order-portal
                         1 → 3
                        D4s_v3
                     autoscaling
@@ -2720,7 +2720,7 @@ Your definitive AKS-002 compute architecture is now:
 
 Then traffic comes in separately:
 
-dev.ipsfusionhub.honeywell.com
+orders.example.test
             │
             ▼
       Internal DNS

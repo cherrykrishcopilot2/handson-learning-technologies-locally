@@ -10,7 +10,7 @@ Previous task: [source review and learning plan](TASK-001-SOURCE-REVIEW-AND-MINI
 
 ## Implementation
 
-Local project: `project 1- IPFusionHub/2) Hands-on_learning`.
+Local project: this learning repository root.
 
 Selected repository: `cherrykrishcopilot2/handson-learning-technologies-locally`, visibility private, initial branch `main`. The user corrected the initially proposed name before repository creation.
 

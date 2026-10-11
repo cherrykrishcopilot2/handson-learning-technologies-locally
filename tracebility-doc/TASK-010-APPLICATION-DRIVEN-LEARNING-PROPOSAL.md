@@ -13,7 +13,7 @@ Previous task: [Task 009](TASK-009-PREPARE-READABLE-FILES-AUTOMATICALLY.md).
 
 Repository: handson-learning-technologies-locally, branch main.
 Starting revision from the previous successful push: c5553058b2748c2cf622ac7a211c80a41c129949.
-Created [application learning proposal](../Goal/FUSIONLAB-APPLICATION-LEARNING-PROPOSAL.md).
+Created [application learning proposal](../Goal/ORDER-PROCESSING-APPLICATION-LEARNING-PROPOSAL.md).
 Recommend a small order portal developed through progressive milestones.
 Keep the existing foundation evidence and learner checkpoints.
 Use LocalStack outside Kubernetes initially and decide on Helm after checking entitlement.
@@ -45,4 +45,10 @@ LocalStack account entitlement, endpoint connectivity, and current machine capac
 - Acceptance: the learner can identify what each tool manages and trace one order through the proposed system before implementation starts.
 - Authorization/dependencies: commit/push permission applies to documentation. This proposal does not authorize a new cluster, resource allocation change, or paid subscription.
 
-Next task: Not assigned.
+### Follow-up: 2026-10-11 - Diagrams and generic project names
+
+The proposal was committed and pushed as de40631b824f532b88295a39dadb821f3b695b7d.
+The user requested a generic project name and Mermaid flowcharts in the proposal and teaching files.
+Task 011 records those changes. The application plan remains a proposal.
+
+Next task: 011 - Add learning diagrams and generic project names.

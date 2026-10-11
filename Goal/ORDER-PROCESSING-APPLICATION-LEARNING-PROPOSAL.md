@@ -1,4 +1,4 @@
-# FusionLab: learn through one order-processing application
+# Order Processing Lab: learn through one application
 
 Date: 2026-10-11, Asia/Calcutta.
 Status: proposal for discussion. The current learning plan and stage checklists remain active.
@@ -6,7 +6,7 @@ Status: proposal for discussion. The current learning plan and stage checklists 
 ## Recommendation and reason
 
 Use one small application throughout the course. Add one capability at a time.
-The user clarified that names such as FusionLab are incidental. Focus on learning and application behavior, not naming conventions.
+Use Order Processing Lab as the project name. Example lab identifiers use order-processing-lab.
 The application gives each technology a clear purpose and a visible result.
 Keep short foundation exercises when they make a concept easier to understand.
 The completed Terraform namespace exercise remains useful evidence.
@@ -15,6 +15,76 @@ Stage 0 and Stage 1 learner checkpoints remain open.
 The current plan already introduces a frontend and backend.
 The main change would make the order portal the course project and bring AWS emulation into the main learning path.
 The supplied ZIP has a hello service and static frontend. It is a starting point, not a complete order portal.
+
+## Target architecture
+
+This chart shows the proposed system after the later milestones are complete.
+It does not show the current deployed state.
+LocalStack starts as a Docker container outside Minikube.
+The current shell is PowerShell. Docker Desktop uses its WSL2 backend.
+
+```mermaid
+flowchart TB
+  %% Git supplies the declared application configuration.
+  GIT["Git repository: application manifests"]
+  USER["Browser: submit an order and read its status"]
+
+  subgraph HOST["Local Windows computer: PowerShell and Docker Desktop"]
+    direction TB
+    TG["Terragrunt: module inputs and dependencies"]
+    TF["Terraform: create local AWS resources"]
+    TG --> TF
+
+    subgraph CLUSTER["Existing Minikube cluster: later target"]
+      direction TB
+      ARGO["Argo CD: reconcile application manifests"]
+      MESH["Istio: ingress and traffic policy"]
+      FRONT["Frontend Pod: serve the web interface"]
+      API["API Pod: validate and accept orders"]
+      WORKER["Worker Pod: process queued orders"]
+      MESH -->|"web requests"| FRONT
+      MESH -->|"API requests"| API
+      %% Deployment arrows are separate from application requests.
+      ARGO -.-> FRONT
+      ARGO -.-> API
+      ARGO -.-> WORKER
+    end
+
+    subgraph EMULATOR["LocalStack Docker container: emulated AWS services"]
+      direction LR
+      DB["DynamoDB: order records"]
+      QUEUE["SQS: processing messages"]
+      FILES["S3: receipt files"]
+    end
+
+    API -->|"store and read orders"| DB
+    API -->|"enqueue order ID"| QUEUE
+    WORKER -->|"receive and acknowledge messages"| QUEUE
+    WORKER -->|"update order status"| DB
+    WORKER -->|"save receipt"| FILES
+    %% Terraform creates the infrastructure used by the application.
+    TF -.-> DB
+    TF -.-> QUEUE
+    TF -.-> FILES
+  end
+
+  GIT -.-> ARGO
+  USER -->|"HTTP requests"| MESH
+  classDef app fill:#dcfce7,stroke:#16a34a,color:#14532d;
+  classDef platform fill:#ede9fe,stroke:#7c3aed,color:#3b0764;
+  classDef aws fill:#fef3c7,stroke:#d97706,color:#78350f;
+  class FRONT,API,WORKER app;
+  class ARGO,MESH,TG,TF platform;
+  class DB,QUEUE,FILES aws;
+```
+
+Solid arrows show application requests or tool input.
+Dotted arrows show resource management or Git reconciliation.
+The browser runs the frontend code and sends API requests through the ingress.
+Argo CD controls deployment. Istio controls application traffic.
+Terraform creates the table, queue, and bucket. The API and worker write their contents.
+Image building and loading are separate Docker steps covered in the application milestones.
+The first Docker and Kubernetes lessons use direct ports or port-forwarding before Istio is installed.
 
 ## Application scope
 
@@ -88,7 +158,7 @@ Keep the numbered task records as the current audit and handover system.
 The recent screenshot shows a target architecture; it does not establish a running stack.
 
 Our dated inventory recorded native PowerShell, the existing minikube profile, approximately 14.9 GiB host RAM, and approximately 7.2 GiB Docker daemon memory.
-Do not copy the historical WSL/fusionlab/8192 MiB command unchanged.
+Do not copy the historical WSL/order-processing-lab/8192 MiB command unchanged.
 Recheck capacity and component compatibility before changing allocations or installing later platform tools.
 Keep the current shell and explicit context unless we deliberately choose and verify a WSL migration.
 

@@ -127,19 +127,19 @@ node pool.
 
 ---
 
-## IPS FusionHub application node pool
+## order-portal application node pool
 
 The Shell API has:
 
 ```yaml
 nodeSelector:
-  agentpool: ipsfusionhub
+  agentpool: order-portal
 ```
 
 Therefore its Pods are intended to run on:
 
 ```text
-ipsfusionhub
+order-portal
 ```
 
 node pool. 
@@ -152,13 +152,13 @@ AKS Cluster
 ├── agentpool: keycloak
 │      └── Keycloak
 │
-└── agentpool: ipsfusionhub
-       └── IPS FusionHub applications
+└── agentpool: order-portal
+       └── order-portal applications
 ```
 
 ---
 
-# 3. What does `agentpool: ipsfusionhub` actually mean?
+# 3. What does `agentpool: order-portal` actually mean?
 
 This is important, Cherry.
 
@@ -166,12 +166,12 @@ When you see:
 
 ```yaml
 nodeSelector:
-  agentpool: ipsfusionhub
+  agentpool: order-portal
 ```
 
 Kubernetes is effectively being told:
 
-> "Only schedule this Pod onto nodes carrying the label `agentpool=ipsfusionhub`."
+> "Only schedule this Pod onto nodes carrying the label `agentpool=order-portal`."
 
 So the relationship is:
 
@@ -182,7 +182,7 @@ Pod
  │
  ▼
 Node with:
-agentpool=ipsfusionhub
+agentpool=order-portal
 ```
 
 For Keycloak:
@@ -230,9 +230,9 @@ Keycloak
    ↓
 keycloak node pool
 
-IPS FusionHub
+order-portal
    ↓
-ipsfusionhub node pool
+order-portal node pool
 ```
 
 This provides workload isolation and lets the platform team size/manage infrastructure according to workload requirements.
@@ -317,7 +317,7 @@ AZURE
               │      │
               │      └── Keycloak Pod
               │
-              ├── Node Pool: ipsfusionhub
+              ├── Node Pool: order-portal
               │      │
               │      ├── Shell API Pods
               │      ├── Agent Pods
@@ -373,7 +373,7 @@ This is where your Azure Portal KT becomes useful.
 Suppose you see:
 
 ```text
-ips-fusionhub-shell-api-xxxxx
+order-portal-shell-api-xxxxx
 ```
 
 running in Kubernetes.
@@ -384,9 +384,9 @@ The chain is:
 Shell API Pod
      │
      │ nodeSelector:
-     │ agentpool=ipsfusionhub
+     │ agentpool=order-portal
      ▼
-ipsfusionhub Node Pool
+order-portal Node Pool
      │
      ▼
 AKS Node / VM
@@ -579,7 +579,7 @@ The known non-prod Key Vault and AKS details are documented in the KT material.
         │                  │          ┌───────┴────────┐
         │                  │          │                │
         │                  │          ▼                ▼
-        │                  │    Keycloak Pool    IPSFusionHub Pool
+        │                  │    Keycloak Pool    order-portal Pool
         │                  │          │                │
         │                  │          ▼                ▼
         │                  │      Keycloak          APIs/MFEs
@@ -637,7 +637,7 @@ We **do** have confirmed workload placement for:
 
 ```text
 agentpool=keycloak
-agentpool=ipsfusionhub
+agentpool=order-portal
 ```
 
 from the Kubernetes manifests.  
@@ -683,7 +683,7 @@ And when you look at a Kubernetes YAML:
 
 ```yaml
 nodeSelector:
-  agentpool: ipsfusionhub
+  agentpool: order-portal
 ```
 
 you should immediately think:
@@ -745,7 +745,7 @@ Pods
                │
         ┌──────┴──────┐
         │             │
-    Keycloak       IPS Fusion
+    Keycloak       order-portal
     StatefulSet    Deployments
         │             │
         └──────┬──────┘
@@ -804,7 +804,7 @@ AKS Cluster
 | **Container Registry**    | `acrplatformnonprodwestus002`        |
 | **Created**               | Aug 19, 2026                         |
 
-So this isn't just a generic AKS cluster. This is the **non-production platform cluster** hosting the IPS FusionHub platform workloads.
+So this isn't just a generic AKS cluster. This is the **non-production platform cluster** hosting the order-portal platform workloads.
 
 ---
 
@@ -816,7 +816,7 @@ The screenshot gives us the exact four:
 aks-platform-nonprod-westus-002
 │
 ├── system
-├── ipsfusionhub
+├── order-portal
 ├── keycloak
 └── argocd
 ```
@@ -855,14 +855,14 @@ You generally don't want your application workloads randomly consuming the same 
 
 ---
 
-# 4. `ipsfusionhub` node pool ⭐
+# 4. `order-portal` node pool ⭐
 
 This is the important one for your application workloads.
 
 From the screenshot:
 
 ```text
-Node pool: ipsfusionhub
+Node pool: order-portal
 Mode: User
 Target nodes: 2
 Scale method: Autoscale
@@ -873,7 +873,7 @@ Maximum: 3
 So:
 
 ```text
-             ipsfusionhub
+             order-portal
                   │
           ┌───────┴───────┐
           │               │
@@ -929,7 +929,7 @@ That matches perfectly.
 
 ---
 
-# 5. `ipsfusionhub` configuration
+# 5. `order-portal` configuration
 
 The other screenshot gives us more details.
 
@@ -954,7 +954,7 @@ Ingress / Gateway
    ▼
 AKS
    │
-   ├── ipsfusionhub nodes
+   ├── order-portal nodes
    ├── keycloak node
    └── argocd node
 ```
@@ -1001,7 +1001,7 @@ Not enough node capacity
        ↓
 Cluster Autoscaler
        ↓
-ipsfusionhub node pool
+order-portal node pool
        ↓
 2 nodes → 3 nodes
 ```
@@ -1024,7 +1024,7 @@ These are node labels.
 So conceptually:
 
 ```text
-ipsfusionhub node
+order-portal node
 │
 ├── environment = nonprod
 └── team = devops
@@ -1042,7 +1042,7 @@ Labels can be used for:
 
 # 7. OS and Kubernetes version
 
-The `ipsfusionhub` pool shows:
+The `order-portal` pool shows:
 
 ```text
 Operating system: Ubuntu Linux
@@ -1057,7 +1057,7 @@ The **cluster overview** shows:
 Kubernetes version: 1.35.6
 ```
 
-while the **ipsfusionhub node pool** screenshot shows:
+while the **order-portal node pool** screenshot shows:
 
 ```text
 Kubernetes version: 1.34.4
@@ -1080,10 +1080,10 @@ So our current architecture becomes:
        ┌───────────────────┼───────────────────┐
        │                   │                   │
        ▼                   ▼                   ▼
-    system           ipsfusionhub           keycloak
+    system           order-portal           keycloak
        │                   │                   │
     system              APIs/MFEs          Keycloak
-   workloads            FusionHub          identity
+   workloads            order-portal          identity
                            │
                            │
                            ▼
@@ -1097,7 +1097,7 @@ With **4 pools total**:
 
 ```text
 system       → system workloads
-ipsfusionhub → IPS FusionHub workloads
+order-portal → order-portal workloads
 keycloak     → Keycloak
 argocd       → Argo CD
 ```
@@ -1130,11 +1130,11 @@ agentpool=keycloak
 keycloak node pool
 ```
 
-Similarly, your IPS FusionHub Shell API had:
+Similarly, your order-portal Shell API had:
 
 ```yaml
 nodeSelector:
-  agentpool: ipsfusionhub
+  agentpool: order-portal
 ```
 
 So:
@@ -1144,10 +1144,10 @@ Shell API Pod
      │
      │ nodeSelector
      ▼
-agentpool=ipsfusionhub
+agentpool=order-portal
      │
      ▼
-ipsfusionhub node pool
+order-portal node pool
 ```
 
 🔥 **This is the connection you should remember.**
@@ -1242,14 +1242,14 @@ they have:
        ▼              ▼              ▼
    IPS apps        Keycloak        Argo CD
        │              │              │
- ipsfusionhub      keycloak        argocd
+ order-portal      keycloak        argocd
 ```
 
 This provides workload isolation and allows each pool to have different characteristics.
 
 For example:
 
-### IPS FusionHub
+### order-portal
 
 ```text
 User workload
@@ -1293,7 +1293,7 @@ and:
 
 ```yaml
 nodeSelector:
-  agentpool: ipsfusionhub
+  agentpool: order-portal
 ```
 
 So Kubernetes sees:
@@ -1306,10 +1306,10 @@ Deployment
         │
         ▼
 nodeSelector
-agentpool=ipsfusionhub
+agentpool=order-portal
         │
         ▼
-ipsfusionhub node pool
+order-portal node pool
         │
         ├── Node 1
         └── Node 2
@@ -1363,7 +1363,7 @@ rg-ips-platform-nonprod-westus-001
 aks-platform-nonprod-westus-002
           ↓
 ┌─────────┬──────────────┬──────────┬────────┐
-│ system  │ ipsfusionhub │ keycloak │ argocd │
+│ system  │ order-portal │ keycloak │ argocd │
 └─────────┴──────────────┴──────────┴────────┘
                  ↓             ↓
              IPS Apps       Keycloak
@@ -1417,7 +1417,7 @@ Once those three maps are in your head, the rest of the YAML stops looking like 
 
 If someone tells you:
 
-> "The IPS FusionHub Shell API isn't getting scheduled."
+> "The order-portal Shell API isn't getting scheduled."
 
 Your first mental path should be:
 
@@ -1426,7 +1426,7 @@ Pod
  ↓
 nodeSelector?
  ↓
-agentpool=ipsfusionhub?
+agentpool=order-portal?
  ↓
 Does that node pool exist?
  ↓
@@ -1449,5 +1449,5 @@ That is how you troubleshoot it instead of immediately restarting things.
 
 **Execution:** GitOps/Argo CD deploys the manifests, Kubernetes schedules Pods onto the appropriate AKS nodes.
 
-**Results:** IPS FusionHub uses `ipsfusionhub`, Keycloak uses `keycloak`, while `system` and `argocd` are separate pools. The `ipsfusionhub` pool currently shows autoscaling from **1 to 3 nodes**, with **Standard_D4s_v3** VMs.
+**Results:** order-portal uses `order-portal`, Keycloak uses `keycloak`, while `system` and `argocd` are separate pools. The `order-portal` pool currently shows autoscaling from **1 to 3 nodes**, with **Standard_D4s_v3** VMs.
 

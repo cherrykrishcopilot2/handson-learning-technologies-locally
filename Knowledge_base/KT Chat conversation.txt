@@ -15,7 +15,7 @@ Because it's picking all the files which I write. Once it connected, I will tell
 If you are having any calls as a client means that we can go there and.
 
 02:59
-So, we are building one portal okay. IPS Fusion on the table, uh, we're going to planning to change the name asset. Okay, so initially we need to explainer. It was. So it contains.
+So, we are building one portal okay. order-portal on the table, uh, we're going to planning to change the name asset. Okay, so initially we need to explainer. It was. So it contains.
 
 03:25
 Agent.
@@ -285,7 +285,7 @@ A little bit better.
 Okay.
 
 32:08
-Anything he cannot feed. Oh no, no, you can take like this IPS Fusion, huh? But then, you, you will get all the eight IPS underscore fusion of.
+Anything he cannot feed. Oh no, no, you can take like this order-portal, huh? But then, you, you will get all the eight IPS underscore order-portal of.
 
 32:25
 So we, uh, we need we are going to maintain this.
@@ -341,9 +341,9 @@ Yeah, fine. Okay, yeah.
 38:24
 Okay, please wait to reach me.
 
-Cherry ❤️, this KT is actually very useful. It gives you the complete deployment architecture and day-to-day operating procedure for the IPS Fusion portal. The transcript is messy because of speech-to-text, so I've cleaned it up into an engineer-friendly mental model.
+Cherry ❤️, this KT is actually very useful. It gives you the complete deployment architecture and day-to-day operating procedure for the order-portal portal. The transcript is messy because of speech-to-text, so I've cleaned it up into an engineer-friendly mental model.
 
-🧠 IPS Fusion Portal KT: Your System Knowledge
+🧠 order-portal Portal KT: Your System Knowledge
 
 The easiest way to remember the whole thing is:
 
@@ -383,7 +383,7 @@ Developers manufacture the application image.
 The deployment repo tells Kubernetes which image to run and how to run it.
 Argo CD acts as the delivery robot that keeps Kubernetes synchronized with Git.
 
-1. What exactly is IPS Fusion?
+1. What exactly is order-portal?
 
 The company is building a portal application.
 
@@ -404,7 +404,7 @@ Traffic routing	Ingress
 
 The portal has different areas such as:
 
-IPS Fusion
+order-portal
 │
 ├── Dashboard
 ├── Agent
@@ -621,7 +621,7 @@ appsettings.json
 Example conceptually:
 
 {
-  "ApplicationName": "IPS Fusion API",
+  "ApplicationName": "order-portal API",
   "Environment": "NonProd"
 }
 
@@ -716,7 +716,7 @@ Think:
 
 User
  ↓
-IPS Fusion
+order-portal
  ↓
 Keycloak
  ↓
@@ -726,7 +726,7 @@ Determine roles
  ↓
 Return authentication information
  ↓
-IPS Fusion
+order-portal
 
 The KT specifically mentioned roles such as:
 
@@ -1458,7 +1458,7 @@ Yes, Cherry. From the screenshots, I can see three namespaces defined under envi
 
 1. frontend
 
-From namespace-ips-fusion.yaml:
+From namespace-order-portal.yaml:
 
 kind: Namespace
 metadata:
@@ -1549,11 +1549,11 @@ For example, the platform-ingress namespace is owned by the platform team and ac
 
 One thing I would verify
 
-Your screenshot's namespace-ips-fusion.yaml says:
+Your screenshot's namespace-order-portal.yaml says:
 
 name: frontend
 
-despite the filename containing ips-fusion.
+despite the filename containing order-portal.
 
 So don't assume the filename tells you the namespace. Again, Kubernetes trusts:
 
@@ -1601,7 +1601,7 @@ type: kubernetes.io/tls
 
 Secret named:
 
-tls-dev-ipsfusionhub-honeywell-com
+tls-orders-example-test
 
 in:
 
@@ -1617,7 +1617,7 @@ AKS Cluster
 │
 ├── aks-istio-ingress
 │     └── TLS Secret
-│          └── tls-dev-ipsfusionhub-honeywell-com
+│          └── tls-orders-example-test
 │
 ├── platform-ingress
 │     └── Gateway / VirtualService
@@ -1631,7 +1631,7 @@ AKS Cluster
 
 Suppose a user accesses:
 
-https://dev.ipsfusionhub.honeywell.com
+https://orders.example.test
 
 The flow is approximately:
 
@@ -1691,7 +1691,7 @@ kv-ips-dev-westus-001
 
 And the target Kubernetes Secret is:
 
-tls-dev-ipsfusionhub-honeywell-com
+tls-orders-example-test
 
 inside:
 
@@ -1780,7 +1780,7 @@ A TLS Secret is namespace-scoped.
 For example:
 
 aks-istio-ingress
-    └── tls-dev-ipsfusionhub-honeywell-com
+    └── tls-orders-example-test
 
 is not automatically available to a Gateway in another namespace.
 
@@ -1798,11 +1798,11 @@ Which namespace?
 
 Because:
 
-kubectl get secret tls-dev-ipsfusionhub-honeywell-com
+kubectl get secret tls-orders-example-test
 
 and:
 
-kubectl get secret tls-dev-ipsfusionhub-honeywell-com -n aks-istio-ingress
+kubectl get secret tls-orders-example-test -n aks-istio-ingress
 
 are not necessarily looking at the same place.
 
@@ -1888,9 +1888,9 @@ That's the rabbit hole I'd go down next, Cherry. 🐇🔐
 Today 11:23 AM
 tell me everything u have for now...
 
-Absolutely, Cherry. Let me consolidate everything we have established so far from the screenshots and our discussion into one system map. Think of this as your current IPS FusionHub / PSS CF Platform knowledge base v0.1. 🧠☁️
+Absolutely, Cherry. Let me consolidate everything we have established so far from the screenshots and our discussion into one system map. Think of this as your current order-portal / PSS CF Platform knowledge base v0.1. 🧠☁️
 
-🏗️ IPS FusionHub Platform: Everything We Have So Far
+🏗️ order-portal Platform: Everything We Have So Far
 
 The repository you're looking at is:
 
@@ -1967,7 +1967,7 @@ base/
 │   ├── serviceaccount.yaml
 │   └── statefulset.yaml
 │
-└── ips_fusionhub_shell_api/
+└── order-portal_shell_api/
     ├── deployment.yaml
     ├── kustomization.yaml
     ├── networkpolicy.yaml
@@ -1977,17 +1977,17 @@ base/
 
 environments/
 └── nonprod/
-    ├── ips_fusionhub_admin_api/
-    ├── ips_fusionhub_admin_mfe/
-    ├── ips_fusionhub_agent_api/
-    ├── ips_fusionhub_agent_mfe/
-    ├── ips_fusionhub_dashboard_api/
-    ├── ips_fusionhub_dashboard_mfe/
-    ├── ips_fusionhub_shell/
-    ├── ips_fusionhub_shell_api/
+    ├── order-portal_admin_api/
+    ├── order-portal_admin_mfe/
+    ├── order-portal_agent_api/
+    ├── order-portal_agent_mfe/
+    ├── order-portal_dashboard_api/
+    ├── order-portal_dashboard_mfe/
+    ├── order-portal_shell/
+    ├── order-portal_shell_api/
     ├── keycloak/
     ├── kustomization.yaml
-    ├── namespace-ips-fusion.yaml
+    ├── namespace-order-portal.yaml
     ├── namespace-keycloak.yaml
     └── namespace-platform-ingress.yaml
 
@@ -2667,13 +2667,13 @@ serviceAccountName: keycloak
 
 That's good Kubernetes hygiene and also matters for workload identity / cloud access patterns.
 
-25. IPS FusionHub Shell API
+25. order-portal Shell API
 
 Now the other workload.
 
 Path:
 
-base/ips_fusionhub_shell_api/
+base/order-portal_shell_api/
 
 It contains:
 
@@ -2691,7 +2691,7 @@ kind: Deployment
 
 Name:
 
-ips-fusionhub-shell-api
+order-portal-shell-api
 26. Shell API replicas
 
 The Deployment specifies:
@@ -2714,9 +2714,9 @@ That's why a Deployment is appropriate.
 It uses:
 
 nodeSelector:
-  agentpool: ipsfusionhub
+  agentpool: order-portal
 
-So the application is scheduled onto an IPS FusionHub-specific node pool.
+So the application is scheduled onto an order-portal-specific node pool.
 
 Conceptually:
 
@@ -2725,8 +2725,8 @@ AKS
 ├── Keycloak node pool
 │     └── Keycloak
 │
-└── ipsfusionhub node pool
-      └── IPS FusionHub workloads
+└── order-portal node pool
+      └── order-portal workloads
 28. Shell API security
 
 It also runs as non-root:
@@ -2753,7 +2753,7 @@ So the same general security-hardening philosophy is being applied.
 
 The image shown was:
 
-acrplatformnonprodwestus002.azurecr.io/ips_fusionhub_shell_api:1.0.0
+acrplatformnonprodwestus002.azurecr.io/order-portal_shell_api:1.0.0
 
 and:
 
@@ -2765,13 +2765,13 @@ This means Kubernetes will always attempt to pull the specified image when creat
 
 The container gets configuration from:
 
-ips-fusionhub-shell-api-config
+order-portal-shell-api-config
 
 through:
 
 envFrom:
   - configMapRef:
-      name: ips-fusionhub-shell-api-config
+      name: order-portal-shell-api-config
 
 So:
 
@@ -2905,7 +2905,7 @@ Discovery service	No special discovery shown	Yes
 Headless service	No	Yes
 JGroups	No	Yes
 Database	Not shown	PostgreSQL
-Dedicated node pool	ipsfusionhub	keycloak
+Dedicated node pool	order-portal	keycloak
 Health	/health	Keycloak management health
 Secrets	CSI/Key Vault	CSI/Key Vault
 PDB	Yes	Yes
@@ -2932,7 +2932,7 @@ It says the Gateway certificate is a Kubernetes TLS Secret.
 
 Secret name:
 
-tls-dev-ipsfusionhub-honeywell-com
+tls-orders-example-test
 
 Namespace:
 
@@ -2983,7 +2983,7 @@ the certificate object name in Key Vault
 
 The target Secret is:
 
-tls-dev-ipsfusionhub-honeywell-com
+tls-orders-example-test
 
 The namespace:
 
@@ -3079,7 +3079,7 @@ But we can already infer that the public hostname must resolve toward the ingres
 
 Conceptually:
 
-dev.ipsfusionhub.honeywell.com
+orders.example.test
              │
              ▼
             DNS
@@ -3152,7 +3152,7 @@ That's a beautiful little Kubernetes clue.
 
 For the Shell API, you'd expect something conceptually like:
 
-ips-fusionhub-shell-api.<namespace>.svc
+order-portal-shell-api.<namespace>.svc
 
 depending on the environment's actual namespace.
 
@@ -3479,7 +3479,7 @@ PSS CF PLATFORM
 │   ├── PDB
 │   └── Dedicated node pool
 │
-├── IPS FusionHub Shell API
+├── order-portal Shell API
 │   ├── Deployment
 │   ├── 2 replicas
 │   ├── Service
@@ -3503,7 +3503,7 @@ PSS CF PLATFORM
     │   └── aks-istio-ingress
     │
     ├── Kubernetes TLS Secret
-    │   └── tls-dev-ipsfusionhub-honeywell-com
+    │   └── tls-orders-example-test
     │
     └── Istio Gateway
         └── TLS termination
@@ -3533,7 +3533,7 @@ The next missing pieces are the ones I'd investigate before touching your SSL ta
 
 The actual Istio Gateway YAML
 The actual VirtualService YAML
-Where tls-dev-ipsfusionhub-honeywell-com is referenced
+Where tls-orders-example-test is referenced
 The SecretProviderClass YAML
 The certificate-sync workflow
 The DNS configuration

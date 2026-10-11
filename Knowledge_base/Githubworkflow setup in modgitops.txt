@@ -540,7 +540,7 @@ This tells us Nuclei is being used against configured target endpoints.
 
 For example conceptually:
 
-https://dev.ipsfusionhub...
+https://orders.example.test
 https://some-api...
 
 with configured severity/tag filters.
@@ -682,7 +682,7 @@ Is the deployed environment exposing security weaknesses?
 
 This gives us a surprisingly complete picture of your project.
 
-Your IaC material establishes that Terraform/Terragrunt creates the AKS infrastructure, including the system, argocd, keycloak, and ipsfusionhub pools.
+Your IaC material establishes that Terraform/Terragrunt creates the AKS infrastructure, including the system, argocd, keycloak, and order-portal pools.
 
 Therefore:
 
@@ -702,7 +702,7 @@ pss_devops_modernization_iac
               │
  ┌────────────┼───────────────┐
  ▼            ▼               ▼
-system      argocd        keycloak      ipsfusionhub
+system      argocd        keycloak      order-portal
 
 
                    GITOPS WORLD
@@ -2010,7 +2010,7 @@ The AKS infrastructure itself is known to have four node pools:
 system
 argocd
 keycloak
-ipsfusionhub
+order-portal
 
 from the IaC configuration.
 
@@ -2020,10 +2020,10 @@ I am intentionally not reproducing the Azure subscription GUID from your screens
 
 Nuclei is configured against URLs including:
 
-https://dev.ipsfusionhub.honeywell.com/shell/
-https://dev.ipsfusionhub.honeywell.com/agent/
-https://dev.ipsfusionhub.honeywell.com/admin/
-https://dev.ipsfusionhub.honeywell.com/dashboard/
+https://orders.example.test/shell/
+https://orders.example.test/agent/
+https://orders.example.test/admin/
+https://orders.example.test/dashboard/
 
 The configured severities shown are:
 
@@ -2380,7 +2380,7 @@ This matters because connectivity to internal services such as:
 
 private AKS
 internal Argo CD
-internal FusionHub URL
+internal order-portal URL
 
 may depend heavily on where that runner lives.
 
@@ -2545,7 +2545,7 @@ uses AKS
 
 Suppose the Agent developers create:
 
-ips-fusionhub-agent:7ac92fd
+order-portal-agent:7ac92fd
 
 and push it to ACR.
 

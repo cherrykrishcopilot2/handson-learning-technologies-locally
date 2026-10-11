@@ -102,7 +102,7 @@ Instead:
                          │
            ┌─────────────┼─────────────┐
            ▼             ▼             ▼
-        Keycloak       Argo CD      FusionHub
+        Keycloak       Argo CD      order-portal
 ```
 
 That is considerably cleaner.
@@ -114,7 +114,7 @@ That is considerably cleaner.
 The shared hostname is:
 
 ```text
-dev.ipsfusionhub.honeywell.com
+orders.example.test
 ```
 
 The applications are differentiated by **URL paths**, not separate hostnames.
@@ -136,7 +136,7 @@ And from the VirtualService screenshots we already saw the additional applicatio
 Therefore:
 
 ```text
-dev.ipsfusionhub.honeywell.com
+orders.example.test
 │
 ├── /argocd
 ├── /keycloak
@@ -206,7 +206,7 @@ kubernetes.io/tls Secret
 named:
 
 ```text
-tls-dev-ipsfusionhub-honeywell-com
+tls-orders-example-test
 ```
 
 in namespace:
@@ -226,7 +226,7 @@ You won't find something like this in this GitOps repo:
 ```yaml
 kind: Secret
 metadata:
-  name: tls-dev-ipsfusionhub-honeywell-com
+  name: tls-orders-example-test
 ```
 
 because a separate workflow is responsible for it.
@@ -273,12 +273,12 @@ aks-istio-ingress
         │
         ▼
 kubernetes.io/tls Secret
-tls-dev-ipsfusionhub-honeywell-com
+tls-orders-example-test
         │
         ▼
 Istio Gateway
 credentialName:
-tls-dev-ipsfusionhub-honeywell-com
+tls-orders-example-test
 ```
 
 🎯 **That is the end-to-end relationship you were trying to understand earlier between Key Vault certificates and Kubernetes Secrets.**
@@ -294,7 +294,7 @@ The README even documents what needs to be supplied to the shared workflow.
 | `action`              | `create`                             |
 | `keyvault_name`       | `kv-ips-dev-westus-001`              |
 | `certificate_name`    | Certificate object name in Key Vault |
-| `secret_name`         | `tls-dev-ipsfusionhub-honeywell-com` |
+| `secret_name`         | `tls-orders-example-test` |
 | `namespace`           | `aks-istio-ingress`                  |
 | `aks_resource_group`  | `rg-ips-platform-nonprod-westus-001` |
 | `aks_cluster_name`    | `aks-platform-nonprod-westus-002`    |
@@ -323,7 +323,7 @@ That is something you should identify before doing the certificate task.
 The README says to create/point an **internal A record**:
 
 ```text
-dev.ipsfusionhub.honeywell.com
+orders.example.test
                 │
                 │ A record
                 ▼
@@ -343,7 +343,7 @@ So the traffic path becomes:
 ```text
 User
  │
- │ dev.ipsfusionhub.honeywell.com
+ │ orders.example.test
  ▼
 Internal DNS
  │
@@ -380,20 +380,20 @@ Now DNS, SSL, ingress and application routing all fit together.
 
 There's another important warning in the README:
 
-> The TLS certificate must have a SAN that matches the shared host `dev.ipsfusionhub.honeywell.com`.
+> The TLS certificate must have a SAN that matches the shared host `orders.example.test`.
 
 This is critical.
 
 The certificate needs to be valid for:
 
 ```text
-dev.ipsfusionhub.honeywell.com
+orders.example.test
 ```
 
 For example, when the browser connects:
 
 ```text
-https://dev.ipsfusionhub.honeywell.com
+https://orders.example.test
 ```
 
 it effectively asks:
@@ -404,7 +404,7 @@ Server:
 
 Client:
 "Does this certificate cover
- dev.ipsfusionhub.honeywell.com?"
+ orders.example.test?"
 ```
 
 The certificate SAN needs to match the hostname.
@@ -420,7 +420,7 @@ This deserves attention.
 The README says the hostname:
 
 ```text
-dev.ipsfusionhub.honeywell.com
+orders.example.test
 ```
 
 is **shared across services**.
@@ -441,7 +441,7 @@ Think of those as five gears that must mesh:
 
 ```text
                  Shared hostname
-       dev.ipsfusionhub.honeywell.com
+       orders.example.test
                        │
         ┌──────────────┼──────────────┐
         ▼              ▼              ▼
@@ -464,7 +464,7 @@ dev.newdomain.com
 while certificate SAN remains:
 
 ```text
-dev.ipsfusionhub.honeywell.com
+orders.example.test
 ```
 
 would create a TLS hostname mismatch.
@@ -526,7 +526,7 @@ This is the one I'd want you to memorize, Cherry:
                    │
                    ▼
           Kubernetes Secret
- tls-dev-ipsfusionhub-honeywell-com
+ tls-orders-example-test
                    │
                    ▼
              Istio Gateway
@@ -537,7 +537,7 @@ This is the one I'd want you to memorize, Cherry:
 
                    TRAFFIC SIDE
 
- dev.ipsfusionhub.honeywell.com
+ orders.example.test
                    │
                    ▼
              Internal DNS
@@ -553,7 +553,7 @@ This is the one I'd want you to memorize, Cherry:
                    │
        ┌───────────┼────────────┐
        ▼           ▼            ▼
-    Keycloak     Argo CD     FusionHub
+    Keycloak     Argo CD     order-portal
 ```
 
 The certificate side and traffic side **meet at the Istio Gateway**.
@@ -566,7 +566,7 @@ At this point, you have enough evidence to write this as the environment's certi
 
 ```text
 Hostname
-dev.ipsfusionhub.honeywell.com
+orders.example.test
 
 DNS
 Internal A record
@@ -591,7 +591,7 @@ Kubernetes Namespace
 aks-istio-ingress
 
 TLS Secret
-tls-dev-ipsfusionhub-honeywell-com
+tls-orders-example-test
 
 Secret Type
 kubernetes.io/tls
@@ -619,8 +619,8 @@ The **next repo I would inspect is `pss_cf_shared_workflows`**, specifically **`
 
 **Understanding:** The README confirms that one internal Istio Gateway fronts the platform and terminates TLS.
 
-**Implementation:** Key Vault stores the source certificate; a shared workflow creates/updates `tls-dev-ipsfusionhub-honeywell-com` in `aks-istio-ingress`; the Istio Gateway references that credential.
+**Implementation:** Key Vault stores the source certificate; a shared workflow creates/updates `tls-orders-example-test` in `aks-istio-ingress`; the Istio Gateway references that credential.
 
-**Execution:** Internal DNS resolves `dev.ipsfusionhub.honeywell.com` to `10.47.180.223`, HTTPS reaches Istio, TLS terminates, and the VirtualService performs path-based routing.
+**Execution:** Internal DNS resolves `orders.example.test` to `10.47.180.223`, HTTPS reaches Istio, TLS terminates, and the VirtualService performs path-based routing.
 
 **Results:** We now have almost the entire SSL architecture. The remaining operational detail is the **exact Key Vault certificate object and the implementation of the shared sync workflow**.

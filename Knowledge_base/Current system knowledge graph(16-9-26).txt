@@ -41,7 +41,7 @@ PSS CF PLATFORM
 │   ├── PDB
 │   └── Dedicated node pool
 │
-├── IPS FusionHub Shell API
+├── order-portal Shell API
 │   ├── Deployment
 │   ├── 2 replicas
 │   ├── Service
@@ -65,7 +65,7 @@ PSS CF PLATFORM
     │   └── aks-istio-ingress
     │
     ├── Kubernetes TLS Secret
-    │   └── tls-dev-ipsfusionhub-honeywell-com
+    │   └── tls-orders-example-test
     │
     └── Istio Gateway
         └── TLS termination

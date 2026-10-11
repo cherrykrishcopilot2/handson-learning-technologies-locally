@@ -66,12 +66,12 @@ spec:
 
       tls:
         mode: SIMPLE
-        credentialName: tls-dev-ipsfusionhub-honeywell-com
+        credentialName: tls-orders-example-test
         minProtocolVersion: TLSV1_2
         maxProtocolVersion: TLSV1_3
 
       hosts:
-        - dev.ipsfusionhub.honeywell.com
+        - orders.example.test
 ```
 
 And there's also port 80:
@@ -86,7 +86,7 @@ And there's also port 80:
     httpsRedirect: true
 
   hosts:
-    - dev.ipsfusionhub.honeywell.com
+    - orders.example.test
 ```
 
 This gives us the actual certificate relationship.
@@ -99,24 +99,24 @@ Azure Key Vault
       │ certificate synchronization
       ▼
 Kubernetes TLS Secret
-tls-dev-ipsfusionhub-honeywell-com
+tls-orders-example-test
       │
       ▼
 Istio Gateway
 credentialName:
-tls-dev-ipsfusionhub-honeywell-com
+tls-orders-example-test
       │
       ▼
 HTTPS :443
       │
       ▼
-dev.ipsfusionhub.honeywell.com
+orders.example.test
 ```
 
 That `credentialName` is the critical line:
 
 ```yaml
-credentialName: tls-dev-ipsfusionhub-honeywell-com
+credentialName: tls-orders-example-test
 ```
 
 It tells the Istio ingress gateway:
@@ -132,13 +132,13 @@ So if you're eventually asked to troubleshoot the SSL certificate, **this line b
 We can now confirm the application hostname from the screenshots:
 
 ```text
-dev.ipsfusionhub.honeywell.com
+orders.example.test
 ```
 
 The Gateway listens for:
 
 ```text
-https://dev.ipsfusionhub.honeywell.com
+https://orders.example.test
 ```
 
 Port:
@@ -157,7 +157,7 @@ Maximum: TLS 1.3
 And HTTP:
 
 ```text
-http://dev.ipsfusionhub.honeywell.com
+http://orders.example.test
 ```
 
 is redirected to HTTPS.
@@ -231,7 +231,7 @@ metadata:
 
 spec:
   hosts:
-    - dev.ipsfusionhub.honeywell.com
+    - orders.example.test
 
   gateways:
     - platform-ingress/platform-ingress-gateway
@@ -282,7 +282,7 @@ Port:
 Therefore:
 
 ```text
-https://dev.ipsfusionhub.honeywell.com/argocd
+https://orders.example.test/argocd
                     │
                     ▼
               Istio Gateway
@@ -335,7 +335,7 @@ route:
 So:
 
 ```text
-https://dev.ipsfusionhub.honeywell.com/keycloak
+https://orders.example.test/keycloak
                          │
                          ▼
                     Istio Gateway
@@ -383,16 +383,16 @@ Then:
 ```text
 /shell/
  ↓
-ips-fusionhub-shell.frontend.svc.cluster.local:80
+order-portal-shell.frontend.svc.cluster.local:80
 ```
 
 So visiting:
 
 ```text
-https://dev.ipsfusionhub.honeywell.com/
+https://orders.example.test/
 ```
 
-eventually lands on the **FusionHub Shell frontend**.
+eventually lands on the **order-portal Shell frontend**.
 
 The Shell API has a separate route:
 
@@ -407,7 +407,7 @@ with a rewrite:
       ↓
 rewrite URI to /
       ↓
-ips-fusionhub-shell-api.frontend.svc.cluster.local:80
+order-portal-shell-api.frontend.svc.cluster.local:80
 ```
 
 That's classic path-based routing.
@@ -429,7 +429,7 @@ Then:
 ```text
 /admin/
    ↓
-ips-fusionhub-admin-mfe.frontend.svc.cluster.local:80
+order-portal-admin-mfe.frontend.svc.cluster.local:80
 ```
 
 API:
@@ -439,7 +439,7 @@ API:
    ↓
 rewrite /
    ↓
-ips-fusionhub-admin-api.frontend.svc.cluster.local:80
+order-portal-admin-api.frontend.svc.cluster.local:80
 ```
 
 So:
@@ -466,7 +466,7 @@ Frontend:
 ```text
 /agent/
    ↓
-ips-fusionhub-agent-mfe.frontend.svc.cluster.local:80
+order-portal-agent-mfe.frontend.svc.cluster.local:80
 ```
 
 API:
@@ -476,7 +476,7 @@ API:
    ↓
 rewrite /
    ↓
-ips-fusionhub-agent-api.frontend.svc.cluster.local:80
+order-portal-agent-api.frontend.svc.cluster.local:80
 ```
 
 ---
@@ -496,7 +496,7 @@ Frontend:
 ```text
 /dashboard/
    ↓
-ips-fusionhub-dashboard-mfe.frontend.svc.cluster.local:80
+order-portal-dashboard-mfe.frontend.svc.cluster.local:80
 ```
 
 API:
@@ -506,7 +506,7 @@ API:
    ↓
 rewrite /
    ↓
-ips-fusionhub-dashboard-api.frontend.svc.cluster.local:80
+order-portal-dashboard-api.frontend.svc.cluster.local:80
 ```
 
 ---
@@ -516,7 +516,7 @@ ips-fusionhub-dashboard-api.frontend.svc.cluster.local:80
 Now we can reconstruct this part of the architecture:
 
 ```text
-                   dev.ipsfusionhub.honeywell.com
+                   orders.example.test
                                │
                             HTTPS
                              :443
@@ -527,7 +527,7 @@ Now we can reconstruct this part of the architecture:
                                │
                        TLS TERMINATION
                                │
-          tls-dev-ipsfusionhub-honeywell-com
+          tls-orders-example-test
                                │
                                ▼
                   platform-ingress-gateway
@@ -579,7 +579,7 @@ shared platform edge Gateway
 
 Suppose someone tells you tomorrow:
 
-> "Cherry, the certificate for IPS FusionHub is expiring. Renew it."
+> "Cherry, the certificate for order-portal is expiring. Renew it."
 
 You should mentally see:
 
@@ -594,7 +594,7 @@ Azure Key Vault
 Kubernetes TLS Secret
      │
      ▼
-tls-dev-ipsfusionhub-honeywell-com
+tls-orders-example-test
      │
      │ referenced by
      ▼
@@ -625,7 +625,7 @@ That's the architectural "click" here. 🔐
 We now know the **consumer** of the certificate:
 
 ```yaml
-credentialName: tls-dev-ipsfusionhub-honeywell-com
+credentialName: tls-orders-example-test
 ```
 
 We already know from the KT that Key Vault and the synchronization workflow are involved.
@@ -637,7 +637,7 @@ Key Vault certificate
         ↓
 ???
         ↓
-tls-dev-ipsfusionhub-honeywell-com
+tls-orders-example-test
         ↓
 aks-istio-ingress
 ```
@@ -650,7 +650,7 @@ Once we inspect that, we'll have the certificate lifecycle **end-to-end**, rathe
 
 **Understanding:** `platform-ingress-gateway.yaml` is the HTTPS front door, while `platform-ingress-vs.yaml` is the path router.
 
-**Implementation:** The Gateway uses `credentialName: tls-dev-ipsfusionhub-honeywell-com` for `dev.ipsfusionhub.honeywell.com`, with TLS 1.2 through 1.3.
+**Implementation:** The Gateway uses `credentialName: tls-orders-example-test` for `orders.example.test`, with TLS 1.2 through 1.3.
 
 **Execution:** HTTPS reaches the Istio ingress, TLS terminates there, and the VirtualService routes `/keycloak`, `/shell`, `/admin`, `/agent`, `/dashboard` and API paths to their Kubernetes Services.
 

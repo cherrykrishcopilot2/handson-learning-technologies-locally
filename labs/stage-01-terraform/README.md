@@ -28,7 +28,7 @@ Terraform describes desired infrastructure, compares it with state and the live 
 | Pin | Terraform 1.16.5 and provider 3.3.0 are exact selected versions. |
 | Lock file | `.terraform.lock.hcl` records the provider selection and package hashes; keep it in Git. |
 
-The provider selects `minikube` explicitly even if your current context changes. Confirm that this kubecontext still points to your laptop Minikube before running. This directory manages only `platform-iac-lab`, separate from application namespace `fusionlab`. Do not import an existing namespace for this exercise.
+The provider selects `minikube` explicitly even if your current context changes. Confirm that this kubecontext still points to your laptop Minikube before running. This directory manages only `platform-iac-lab`, separate from application namespace `order-processing-lab`. Do not import an existing namespace for this exercise.
 
 State is local to this directory. Never commit state, kubeconfig or saved plans. Check the repository's ignore rules. Do not copy another lab's state into this directory.
 

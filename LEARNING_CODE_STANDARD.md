@@ -53,7 +53,7 @@ Review words and grammar as well as sentence length.
 | JSON | Use a separate field guide. Standard JSON does not permit comments. |
 | Generated file | Keep the generator's output intact. Add a field guide and link it from the exercise. |
 
-Preserve supplied reference materials as historical sources.
+Preserve reference context and historical execution evidence. Clearly label any user-requested naming adaptation.
 Apply this rule when we create their working variants.
 
 ## Teach each stage
@@ -68,6 +68,16 @@ Guide the learner through prediction, execution, observation, and explanation.
 Include common mistakes, recovery steps, and checks of understanding.
 Link the lesson to the stage checklist and task evidence.
 Update the lesson when related code changes.
+
+## Teach with diagrams
+
+Add a Mermaid flowchart when it makes a teaching concept easier to follow.
+Use diagrams for request paths, resource management, command order, or failure recovery.
+Use short labels. Define new terms in the text beside the diagram.
+Explain the arrows and the boundaries between tools.
+Mark proposed systems as targets. Do not present a diagram as proof of deployment.
+Keep the explanations based on ASD-STE100. A diagram supports the explanation.
+Update diagrams when the related code or architecture changes.
 
 ## Prepare readable copies
 
