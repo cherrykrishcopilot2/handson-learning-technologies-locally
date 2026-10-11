@@ -65,4 +65,8 @@ Comments do not establish that the learner has completed an exercise.
 - Acceptance: record the learner's explanation and observed results before checking the learning goals complete.
 - Authorization/dependencies: the user requested these comments and their use in future files. No additional cluster operations are required.
 
-Next task: Not assigned.
+### Follow-up: 2026-10-11
+
+The code explanations were committed and pushed as `08327fe25dad648a53a1f1c310ceacbe751d67f7`. The user then requested readable saved plans and comments for generated state. [Task 007](TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md) supplies the inspection views and JSONC learning copy.
+
+Next task: 007 - Read saved plans and explain Terraform state.

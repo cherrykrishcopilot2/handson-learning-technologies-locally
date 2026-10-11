@@ -32,3 +32,6 @@ __pycache__/
 Thumbs.db
 
 # Supplied Knowledge_base materials and the original ZIP are intentionally tracked.
+
+# Local readable views of generated plans and state.
+**/.local-inspection/

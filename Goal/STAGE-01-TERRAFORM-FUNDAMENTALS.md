@@ -31,6 +31,7 @@ Status: Runtime lifecycle complete; learner checkpoint pending.
 [Task 006](../tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md) adds explanations beside each HCL setting and guide command.
 Use the [comment standard](../LEARNING_CODE_STANDARD.md) for future files.
 The learner checkpoint remains open.
+[Task 007](../tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md) adds readable saved-plan views and a commented state copy. See the [state and plan guide](../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md).
 
 ## Evidence and completion
 

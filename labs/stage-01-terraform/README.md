@@ -6,7 +6,7 @@
 
 The four HCL files contain explanations beside each block and setting.
 Read the comments before you run a command.
-See the [comment standard](../../LEARNING_CODE_STANDARD.md) and [lock file guide](LOCK_FILE_GUIDE.md).
+See the [comment standard](../../LEARNING_CODE_STANDARD.md), [lock file guide](LOCK_FILE_GUIDE.md), and [state and plan guide](STATE_AND_PLAN_GUIDE.md).
 
 ## What you are learning
 
