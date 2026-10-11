@@ -70,4 +70,15 @@ Stage 0 and Stage 1 learner checkpoints remain open; revisit those explanations 
 Later sequence: write Dockerfiles and run containers together; deploy to Minikube; verify the external LocalStack route; add storage, infrastructure provisioning, worker and GitOps in separate lessons.
 This follow-up records guidance only. No preview, Docker build, Kubernetes operation, storage integration or learner checkpoint was executed.
 
+### Follow-up: recommended technology order, 2026-10-11
+
+The user asked whether to start Docker/Kubernetes or finish Terraform/Terragrunt first.
+Recommendation: finish the short Terraform learner checkpoint (provider, resource, plan, state, apply, drift and destroy); review the application request flow; then write Dockerfiles, build and tag images, load them into the explicit Minikube profile, and learn Deployments/Services through the working application.
+After basic Kubernetes behavior is understood, verify the private route to external LocalStack. Use Terraform to create its bucket, table and queue. Introduce Terragrunt to organize reusable Terraform inputs, units and dependencies. Then connect storage/worker behavior, followed by configuration, Argo CD reconciliation, and Istio routing.
+Reason: the same application gives each new tool a concrete purpose. Terragrunt is useful for infrastructure organization but is not required for the first application deployment.
+Application containers ultimately run inside Minikube. Source editing and initial Docker image builds happen from the laptop; external LocalStack retains its selected placement.
+This order is a recommendation, not an accepted course reordering. Existing stage IDs, checklists and pending learner checkpoints remain unchanged.
+References: [Kubernetes containers](https://kubernetes.io/docs/concepts/containers/) and [Terragrunt overview](https://docs.terragrunt.com/getting-started/overview/).
+No Dockerfile, manifest, runtime operation or infrastructure implementation was performed for this discussion.
+
 Next task: Not assigned.
