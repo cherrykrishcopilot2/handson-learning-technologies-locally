@@ -8,7 +8,7 @@ Request: Review the supplied project sources and ZIP, propose how to learn and i
 
 Scope: Source review, read-only workstation checks, a progressive learning plan, and documentation. The user's latest direction is to plan first. Installation and deployment remain future work.
 
-Previous numbered task: None found in this workspace. Historical reference: [Progressive.md](../../Knowledge_base/Progressive.md), whose earlier LocalStack-first proposal is retained as history. The current [learning plan](../../LEARNING_PLAN.md) starts with Terraform resources inside Minikube and keeps LocalStack optional.
+Previous numbered task: None found in this workspace. Historical reference: [Progressive.md](../Knowledge_base/Progressive.md), whose earlier LocalStack-first proposal is retained as history. The current [learning plan](../LEARNING_PLAN.md) starts with Terraform resources inside Minikube and keeps LocalStack optional.
 
 Decision: Learn through small builds, deliberate reversible failures, diagnosis, and recovery. Start with one cluster, a dedicated Terraform namespace, and the ZIP's simple frontend/backend. Add Terragrunt, Kubernetes configuration, Helm, Argo CD, and Istio progressively; add identity, persistence, TLS, and operations afterward. The session estimates are proposals, not an agreed schedule.
 
@@ -22,10 +22,10 @@ Repository/branch/revision: `git rev-parse --show-toplevel` and `git branch --sh
 
 Files:
 
-- Created [LEARNING_PLAN.md](../../LEARNING_PLAN.md) in the preceding planning turn: course stages, practical checkpoints, workstation findings, ZIP adaptations, ownership boundaries, and the first proposed implementation slice.
+- Created [LEARNING_PLAN.md](../LEARNING_PLAN.md) in the preceding planning turn: course stages, practical checkpoints, workstation findings, ZIP adaptations, ownership boundaries, and the first proposed implementation slice.
 - Created this record using the next unused workspace task ID, `001`, and the skill's default path convention.
-- Added a dated follow-up and link to [Progressive.md](../../Knowledge_base/Progressive.md), preserving its earlier results and sequence as historical evidence.
-- Left the original [ZIP](../../Knowledge_base/fusionlab-local-platform.zip) and other source notes unchanged.
+- Added a dated follow-up and link to [Progressive.md](../Knowledge_base/Progressive.md), preserving its earlier results and sequence as historical evidence.
+- Left the original [ZIP](../Knowledge_base/fusionlab-local-platform.zip) and other source notes unchanged.
 
 The plan separates Terraform's `platform-iac-lab` resources from the future Argo-managed application namespace. Minikube CLI owns cluster lifecycle. The Kind module cannot provision Minikube; its infrastructure and image-loading scripts must be adapted during implementation.
 
@@ -63,10 +63,12 @@ Limitations: Existing cluster workloads and health remain uninspected because th
 
 ### Handover
 
-- **Starting point:** Use this workspace, [LEARNING_PLAN.md](../../LEARNING_PLAN.md), this record, and the preserved ZIP. There is no Git branch or verified commit; local documentation is the current state.
+- **Starting point:** Use this workspace, [LEARNING_PLAN.md](../LEARNING_PLAN.md), this record, and the preserved ZIP. There is no Git branch or verified commit; local documentation is the current state.
 - **Remaining work, in order:** When the user moves to implementation, inventory existing Minikube workloads/configuration and choose a profile; locate or install compatible Terraform/Terragrunt versions; define an explicit-context Kubernetes namespace module and local state rules; start the chosen cluster and verify readiness; run and explain the namespace plan, apply, drift, and destroy exercise. Add the Terragrunt wrapper after the raw Terraform lifecycle is understood. Leave Argo CD, Istio, and LocalStack for later stages.
 - **Acceptance for the current task:** UIER sections present; links resolve; observations and plans are distinguished; source artifacts identified; no deployment claimed; handover and footer agree. These documentation checks were completed.
 - **Proposed acceptance for the first implementation task:** Verified local context; Ready node/system workloads; Terraform creates only the dedicated lab namespace; state records it; a harmless change is visible in the plan; destroy removes the sandbox without affecting existing workloads. None of these runtime checks has yet been executed.
 - **Authorization/dependencies:** Current authorization covers planning and documentation. The user still needs to direct the transition to implementation. Installation, cluster changes, repository creation, and publication are not authorized by this handover alone. Resolve tool availability, profile choice, resource headroom, and version compatibility before dependent work. A personal Git repository is needed at the GitOps stage, not for the initial namespace exercise.
 
-Next task: Not assigned.
+Follow-up (2026-10-11): the user authorized Stage 0, requested private repository creation first, and moved this record into tracebility-doc. Earlier observations above remain historical; Task 002 records the repository outcome.
+
+Next task: 002 - Create private learning repository.

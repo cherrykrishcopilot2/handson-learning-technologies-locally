@@ -5,8 +5,8 @@ A progressive hands-on course using Docker, Minikube, Terraform, Terragrunt, Kub
 ## Start here
 
 - [Learning plan](LEARNING_PLAN.md): ordered stages and completion checkpoints.
-- [Task index](tracebility-doc/tasks.md): implementation evidence and handover.
-- [Source review](docs/charan-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md): original planning observations.
+- [Task index](<tracebility-doc/0) task.md>): implementation evidence and handover.
+- [Source review](tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md): original planning observations.
 - [Reference materials](Knowledge_base/): supplied notes, knowledge base and starter ZIP.
 
 Stage 0 covers workstation tools, the existing Minikube profile, explicit cluster context and cluster readiness. Later stages introduce infrastructure as code, applications, GitOps, routing, identity and operations.
