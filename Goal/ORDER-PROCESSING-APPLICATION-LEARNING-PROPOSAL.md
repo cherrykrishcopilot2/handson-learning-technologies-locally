@@ -16,6 +16,25 @@ The current plan already introduces a frontend and backend.
 The main change would make the order portal the course project and bring AWS emulation into the main learning path.
 The supplied ZIP has a hello service and static frontend. It is a starting point, not a complete order portal.
 
+## Where to start next
+
+Start with one short foundation session, using [Terraform Teacher.md](<../labs/stage-01-terraform/Terraform Teacher.md>).
+Read Sections 1–4. Explain the desired configuration, live object, and recorded state.
+Then use Section 5 to connect each HCL file to its purpose.
+Before practising, check the explicit local context and current cluster readiness using Section 6.
+Follow Section 7 one operation at a time: create, inspect, change a label, repair, and destroy the empty sandbox namespace.
+Explain each plan before apply. Confirm the observed result after apply.
+The earlier agent run is evidence of execution, not proof of learner understanding.
+Refresh readable copies after saved plans or state change.
+
+The next application slice is a simple order form and API running in Docker.
+The form sends an item and quantity. The API returns an order ID and allows a status query.
+Use in-memory storage initially and explain what happens when the API restarts.
+Then deploy that same application to the existing Minikube cluster.
+Add LocalStack storage, Terraform/Terragrunt provisioning, and a worker in subsequent milestones.
+Later stages introduce repeatable configuration, GitOps, mesh traffic, and operations.
+This starting route is guidance. No new application code or resource operation was performed for this follow-up.
+
 ## Target architecture
 
 This chart shows the proposed system after the later milestones are complete.

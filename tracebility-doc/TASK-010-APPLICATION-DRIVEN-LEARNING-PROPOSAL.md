@@ -51,4 +51,16 @@ The proposal was committed and pushed as de40631b824f532b88295a39dadb821f3b695b7
 The user requested a generic project name and Mermaid flowcharts in the proposal and teaching files.
 Task 011 records those changes. The application plan remains a proposal.
 
+### Follow-up: 2026-10-11 - Where to start
+
+The user asked for the plan and its immediate starting point.
+Read the current proposal, goal index, task record, and teacher lesson before answering.
+Added a starting route to the proposal: finish the existing foundation explanation and namespace practice, then build a simple Docker order form/API.
+Explain configuration, live resources, and stored state first; connect those concepts to HCL and the plan/apply lifecycle.
+Keep the application's first slice small and use the same application in later Kubernetes and AWS exercises.
+No application implementation, cluster check, or lab resource change occurred for this explanation.
+Learner checkpoints remain open. The active stage files have not been renumbered.
+The naming and diagram update was committed and pushed as 3299e2bce9803a8b93a9eaee92b15e2c31850d29.
+Documentation review and diff checks provide the validation for this prose-only follow-up.
+
 Next task: 011 - Add learning diagrams and generic project names.
