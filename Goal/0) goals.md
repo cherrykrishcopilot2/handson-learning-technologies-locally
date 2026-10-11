@@ -9,7 +9,7 @@ Updated: 2026-10-11 (Asia/Calcutta).
 - [ ] [Stage 0: Workstation and cluster](STAGE-00-WORKSTATION-AND-CLUSTER.md) — runtime checks complete; learner checkpoint pending
 - [ ] [Stage 1: Terraform fundamentals](STAGE-01-TERRAFORM-FUNDAMENTALS.md) — runtime lifecycle complete; learner checkpoint pending
 - [ ] [Stage 2: Terragrunt fundamentals](STAGE-02-TERRAGRUNT-FUNDAMENTALS.md) — not started
-- [ ] [Stage 3: Docker and Kubernetes apps](STAGE-03-DOCKER-AND-KUBERNETES-APPS.md) — not started
+- [ ] [Stage 3: Docker and Kubernetes apps](STAGE-03-DOCKER-AND-KUBERNETES-APPS.md) — application source verified locally; Docker/Kubernetes deferred
 - [ ] [Stage 4: Kustomize and configuration](STAGE-04-KUSTOMIZE-AND-CONFIGURATION.md) — not started
 - [ ] [Stage 5: Helm basics](STAGE-05-HELM-BASICS.md) — not started
 - [ ] [Stage 6: Argo CD and GitOps](STAGE-06-ARGO-CD-AND-GITOPS.md) — not started
@@ -53,3 +53,7 @@ Complete the Stage 0 learner checkpoint using [Task 003](../tracebility-doc/TASK
 LocalStack preparation started early at user request. See [Task 012](../tracebility-doc/TASK-012-LOCALSTACK-SETUP-AND-PORTABILITY.md) and [LocalStack Teacher](<../labs/localstack/LocalStack Teacher.md>). Activation, storage checks and Windows CLI installation passed. The current Terraform learner checkpoint remains open.
 
 Selected architecture: application workloads run inside Minikube; LocalStack remains outside in Docker. Read [Architecture Teacher](<Application Architecture Teacher.md>) and [Task 013](../tracebility-doc/TASK-013-APPLICATION-PLACEMENT-AND-CONNECTIONS.md). No learning checkpoint or application deployment is completed by this documentation decision.
+
+Application source is prepared in [Task 014](../tracebility-doc/TASK-014-FRONTEND-AND-PYTHON-API-SOURCE.md).
+Read [Application Teacher](<../apps/order-processing/Application Teacher.md>) before the next application exercise.
+Dockerfiles and Kubernetes implementation are deferred at the user's request. Stage 0 and Stage 1 learner checkpoints remain open.

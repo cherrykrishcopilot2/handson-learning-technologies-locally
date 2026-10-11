@@ -49,8 +49,8 @@ See the [AWS EKS overview](https://docs.aws.amazon.com/eks/latest/APIReference/W
 | Docker Compose | File and tool on laptop | Start the separate LocalStack container from compose.yaml. | Verified in Task 012 |
 | Minikube | Docker-hosted cluster on laptop | Provide Kubernetes nodes and a control plane. | Runtime recorded; learner checkpoint pending |
 | Kubernetes | Inside Minikube | Run and expose application workloads. | Foundation exercise recorded |
-| HTML/JavaScript frontend and web server | Server Pod inside cluster; downloaded code runs in browser | Serve the order form. Browser code calls the API. | Planned |
-| Python API and AWS SDK | API Pod inside cluster | Validate orders; call DynamoDB and SQS APIs. | Planned |
+| HTML/JavaScript frontend and web server | Server Pod inside cluster; downloaded code runs in browser | Serve the order form. Browser code calls the API. | Source and host preview verified in Task 014; Pod deployment planned |
+| Python API and AWS SDK | API Pod inside cluster | Validate orders; later call DynamoDB and SQS APIs. | Memory-only Python source verified in Task 014; AWS SDK and Pod deployment planned |
 | Python worker and AWS SDK | Worker Pod inside cluster | Receive SQS messages; update DynamoDB; save receipts in S3. | Planned |
 | Deployments, Services, DNS and configuration objects | Kubernetes cluster | Keep Pods running, address them and supply configuration. | Application resources planned |
 | LocalStack | Docker container outside Minikube | Supply local S3, DynamoDB and SQS APIs. | Activated and tested in Task 012 |
@@ -230,7 +230,10 @@ Each lesson includes explanation, prediction, practice, observation, failure rec
 
 Task 012 records activated LocalStack, CLI installation and passing S3/DynamoDB smoke checks.
 SQS is available but its processing exercise has not run.
-The order application, Argo CD, Istio and Pod-to-LocalStack integration remain planned.
+Task 014 adds frontend and memory-only Python API source with a verified laptop preview.
+Read [Application Teacher](<../apps/order-processing/Application Teacher.md>) for the current request path.
+Application containers, Kubernetes manifests, Argo CD, Istio and Pod-to-LocalStack integration remain planned.
+The user requested doing Docker and Kubernetes implementation together in a later hands-on session.
 No runtime operation was performed for this architecture decision.
 
 - Where does the frontend JavaScript execute after the web server returns it?

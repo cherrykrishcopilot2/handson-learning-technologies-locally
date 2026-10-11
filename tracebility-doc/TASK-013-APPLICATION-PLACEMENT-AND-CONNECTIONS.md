@@ -83,4 +83,8 @@ The architecture is a learning analogy. It does not establish production AWS dur
 
 Sources: [Amazon EKS](https://docs.aws.amazon.com/eks/latest/APIReference/Welcome.html), [Argo CD](https://argo-cd.readthedocs.io/en/stable/), [Minikube host access](https://minikube.sigs.k8s.io/docs/handbook/host-access/).
 
-Next task: Not assigned.
+### Follow-up: 2026-10-11
+
+The user requested frontend and Python API source and then deferred Dockerfiles and Kubernetes implementation until the learning session. [Task 014](TASK-014-FRONTEND-AND-PYTHON-API-SOURCE.md) records that implementation. The selected Minikube/external-LocalStack target remains unchanged.
+
+Next task: 014 - Frontend and Python API source.

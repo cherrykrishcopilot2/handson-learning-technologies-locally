@@ -1,7 +1,7 @@
 # Stage 3: Docker and Kubernetes apps
 
 Updated: 2026-10-11 (Asia/Calcutta). Track: core course.
-Status: Not started.
+Status: Frontend and API source prepared; Docker and Kubernetes implementation deferred to the learner session.
 
 [Goals index](<0) goals.md>) · [Learning plan](LEARNING_PLAN.md) · [Task index](<../tracebility-doc/0) task.md>)
 
@@ -12,10 +12,12 @@ Status: Not started.
 
 ## Hands-on work
 
-- [ ] Preserve the original starter ZIP and create a Minikube working variant.
+- [x] Prepare separate order form and Python API source; local HTTP and browser checks passed in Task 014.
+- [ ] Review the source with the learner and explain creation, lookup and restart behavior.
+- [ ] Preserve the original starter ZIP and package the separate working application for Minikube during the hands-on session.
 - [ ] Build frontend/backend images, use explicit-profile image loading and record tags.
 - [ ] Adapt scripts for PowerShell and explicit context; deploy the base manually.
-- [ ] Port-forward each Service and verify backend /hello.
+- [ ] Port-forward the application Services and verify order creation and status lookup.
 
 ## Failure and recovery
 
@@ -30,7 +32,7 @@ Status: Not started.
 
 ## Evidence and completion
 
-No execution task assigned yet. Add a link when work begins; do not mark planned exercises complete.
+[Task 014](../tracebility-doc/TASK-014-FRONTEND-AND-PYTHON-API-SOURCE.md) records source preparation and local verification. Read [Application Teacher](<../apps/order-processing/Application Teacher.md>). No application image build, manifest creation or cluster deployment has run.
 
 - [ ] Required work, recovery and learner explanation are demonstrated.
 - [ ] Task evidence and handover are updated; this stage and the goals index agree.
@@ -38,6 +40,6 @@ No execution task assigned yet. Add a link when work begins; do not mark planned
 
 ## Notes
 
-The frontend API button depends on the Istio /api/hello rewrite introduced in Stage 7. Test the backend directly in this stage.
+The preserved starter reference uses /hello and a later Istio rewrite. The new working application uses /api/orders and same-origin requests in its laptop preview. Select the cluster access route with the learner during the deployment lesson.
 
 Update this document and the linked task record during relevant learning sessions. Check only observed outcomes; record dates and evidence before marking completion.

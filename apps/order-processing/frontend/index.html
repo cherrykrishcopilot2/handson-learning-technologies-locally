@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- This document defines the order form. The browser runs app.js after loading it. -->
+<html lang="en">
+<head>
+  <!-- UTF-8 supports item names that contain non-English characters. -->
+  <meta charset="utf-8">
+  <!-- Match the layout to the device width, including a phone screen. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Processing Lab</title>
+  <link rel="stylesheet" href="/styles.css">
+  <!-- defer runs the script after the browser has parsed the page elements. -->
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">LOCAL LEARNING · FIRST APPLICATION SLICE</p>
+      <h1>Order Processing Lab</h1>
+      <p>Create an order. Follow its ID. Check its status.</p>
+      <!-- Explain the actual storage behavior before the learner submits data. -->
+      <p class="notice">Orders are held in Python memory. Restarting the API clears them.</p>
+    </header>
+    <div class="panels">
+      <section class="panel" aria-labelledby="create-title">
+        <h2 id="create-title">1. Create an order</h2>
+        <!-- Native browser validation complements, but does not replace, API validation. -->
+        <form id="order-form">
+          <label for="item">Item name</label>
+          <input id="item" name="item" placeholder="For example: Notebook" maxlength="80" required>
+          <label for="quantity">Quantity</label>
+          <input id="quantity" name="quantity" type="number" value="1" min="1" max="100" step="1" required>
+          <button id="create-button" type="submit">Create order</button>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="lookup-title">
+        <h2 id="lookup-title">2. Check an order</h2>
+        <p>The last created ID appears here automatically. You can also enter an earlier ID.</p>
+        <form id="lookup-form">
+          <label for="order-id">Order ID</label>
+          <input id="order-id" name="order-id" placeholder="Paste an order ID" required>
+          <button id="lookup-button" class="secondary" type="submit">Check status</button>
+        </form>
+      </section>
+    </div>
+    <!-- Announce results to assistive tools without moving keyboard focus unexpectedly. -->
+    <p id="message" role="status" aria-live="polite">Ready. Submit an order to begin.</p>
+    <section id="result" class="panel" aria-labelledby="result-title" hidden>
+      <h2 id="result-title">Order details</h2>
+      <!-- JavaScript inserts text into these fields. It does not inject HTML. -->
+      <dl>
+        <dt>ID</dt><dd id="result-id"></dd>
+        <dt>Item</dt><dd id="result-item"></dd>
+        <dt>Quantity</dt><dd id="result-quantity"></dd>
+        <dt>Status</dt><dd id="result-status"></dd>
+        <dt>Created (UTC)</dt><dd id="result-created"></dd>
+      </dl>
+    </section>
+    <footer>This version accepts orders. Background processing and external storage come in later lessons.</footer>
+  </main>
+</body>
+</html>

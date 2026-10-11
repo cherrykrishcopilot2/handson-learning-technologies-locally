@@ -23,3 +23,10 @@ This is a local learning environment. Follow the learning plan's ownership bound
 ## Application architecture
 
 Read [Application Architecture Teacher](<Goal/Application Architecture Teacher.md>) for placement, technology roles and connection diagrams. The selected design puts the application in Minikube and LocalStack outside the cluster. [LocalStack lab](labs/localstack/README.md) records the working storage setup.
+
+## First application source
+
+The [order-processing frontend and Python API](apps/order-processing/README.md) create orders and read their status using temporary memory.
+Read [Application Teacher](<apps/order-processing/Application Teacher.md>) for the study route and request diagrams.
+The laptop preview uses Python only. Dockerfiles, images, Kubernetes manifests and deployment wait for the hands-on session.
+[Task 014](tracebility-doc/TASK-014-FRONTEND-AND-PYTHON-API-SOURCE.md) records verification and handover.

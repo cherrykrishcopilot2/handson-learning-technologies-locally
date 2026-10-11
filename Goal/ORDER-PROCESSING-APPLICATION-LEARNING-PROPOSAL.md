@@ -27,7 +27,8 @@ Explain each plan before apply. Confirm the observed result after apply.
 The earlier agent run is evidence of execution, not proof of learner understanding.
 Refresh readable copies after saved plans or state change.
 
-The next application slice is a simple order form and API running in Docker.
+Task 014 prepares the simple order form and API source with a laptop-only Python preview.
+Dockerfiles, image builds and Kubernetes manifests wait for the learner's hands-on session.
 The form sends an item and quantity. The API returns an order ID and allows a status query.
 Use in-memory storage initially and explain what happens when the API restarts.
 Then deploy that same application to the existing Minikube cluster.
@@ -214,3 +215,11 @@ No deployment, resource allocation change, or application implementation was per
 - [LocalStack Helm guide](https://docs.localstack.cloud/aws/customization/kubernetes/deploy-helm-chart/).
 - [Terraform with LocalStack](https://docs.localstack.cloud/aws/connecting/infrastructure-as-code/terraform/).
 - [Argo CD architecture and reconciliation](https://argo-cd.readthedocs.io/en/stable/).
+
+## Source preparation follow-up: 2026-10-11
+
+[Task 014](../tracebility-doc/TASK-014-FRONTEND-AND-PYTHON-API-SOURCE.md) records the new working application.
+The [source guide](../apps/order-processing/README.md) and [Application Teacher](<../apps/order-processing/Application Teacher.md>) explain the implemented host preview.
+This source creates and reads orders in memory. It does not call LocalStack or create cluster resources.
+The selected target remains application workloads in Minikube with external LocalStack.
+Source verification does not complete Docker, Kubernetes or learner checkpoints.
