@@ -33,3 +33,7 @@ Sample names: order-processing-lab-artifacts and order-processing-lab-orders.
 Verification leaves one object and one record for inspection.
 Run verification again after restarting the emulator to recreate its fixtures.
 The image is pinned by digest. The CLI version is recorded in the task evidence.
+
+## Pause and resume
+
+Stop the existing Minikube profile with minikube stop --profile=minikube. Stop the emulator with docker --context desktop-linux stop order-processing-storage-localstack-1. Read [LocalStack Teacher](<LocalStack Teacher.md>) for the complete restart procedure and temporary storage behavior. These instructions were documented; stop and restart were not executed by this documentation change.

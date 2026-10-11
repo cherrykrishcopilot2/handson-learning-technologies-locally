@@ -108,3 +108,12 @@ Sources: [CLI guide](https://docs.localstack.cloud/aws/developer-tools/running-l
 Next task: Not assigned.
 
 Follow-up 2026-10-11: [Task 013](TASK-013-APPLICATION-PLACEMENT-AND-CONNECTIONS.md) records the user's decision to retain external LocalStack and place application workloads inside Minikube. It updates the architecture and teaching route. Task 012's installation results remain historical evidence.
+
+## Follow-up: pause and resume instructions (2026-10-11)
+
+Understanding: the user asks whether the lab can be stopped while away and resumed later. The order-processing-storage container is the emulator, not a deployed order application.
+Implementation: added explicit-profile Minikube stop/start commands and the specific Docker container stop command to LocalStack Teacher.md; linked the procedure from README.md. Restart reloads the protected token and reruns the storage checks to recreate temporary fixtures.
+Execution: read the current repository state at 22af6856bfdd6cac40c057f02edc73084b505b32 and reviewed instructions against the previously recorded profile and container names. No stop or restart command was executed. Git diff checks are the documentation verification.
+Results: pause/resume instructions documented. Existing activation/storage checks remain historical evidence. LocalStack persistence remains disabled. Learner checkpoints remain pending.
+Handover: run the documented stop commands when ending the session; restart the same profile and emulator when returning, verify readiness, then resume Terraform Teacher Sections 1-4. User execution of this procedure is not yet observed.
+Next task: Not assigned.
