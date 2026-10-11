@@ -2,6 +2,10 @@
 
 Date: 11 October 2026. Status: planning only; no cluster start, installation, Terraform apply, or Kubernetes deployment was performed for this review.
 
+## Progress tracking
+
+The review above is the original planning snapshot. Current learning progress is tracked in [stage goals](<0) goals.md>) and the [task index](<../tracebility-doc/0) task.md>). Stage 0 runtime checks were completed on 2026-10-11; its learner checkpoint remains open. See [Task 003](../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md).
+
 ## Goal
 
 Build a small local platform that teaches the workflow in the supplied IPS FusionHub notes: infrastructure configuration, containers, Kubernetes, GitOps, routing, identity, certificates, and operations. Start with one frontend and one backend. Expand only after their behavior is understood.

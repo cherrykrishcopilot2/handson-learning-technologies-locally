@@ -1,0 +1,45 @@
+# Learning goals and progress
+
+Updated: 2026-10-11 (Asia/Calcutta).
+
+[Learning plan](LEARNING_PLAN.md) defines the course. Stage documents track learning progress; [task records](<../tracebility-doc/0) task.md>) preserve changes, execution evidence and handover.
+
+## Core course
+
+- [ ] [Stage 0: Workstation and cluster](STAGE-00-WORKSTATION-AND-CLUSTER.md) — runtime checks complete; learner checkpoint pending
+- [ ] [Stage 1: Terraform fundamentals](STAGE-01-TERRAFORM-FUNDAMENTALS.md) — not started
+- [ ] [Stage 2: Terragrunt fundamentals](STAGE-02-TERRAGRUNT-FUNDAMENTALS.md) — not started
+- [ ] [Stage 3: Docker and Kubernetes apps](STAGE-03-DOCKER-AND-KUBERNETES-APPS.md) — not started
+- [ ] [Stage 4: Kustomize and configuration](STAGE-04-KUSTOMIZE-AND-CONFIGURATION.md) — not started
+- [ ] [Stage 5: Helm basics](STAGE-05-HELM-BASICS.md) — not started
+- [ ] [Stage 6: Argo CD and GitOps](STAGE-06-ARGO-CD-AND-GITOPS.md) — not started
+- [ ] [Stage 7: Istio and traffic](STAGE-07-ISTIO-AND-TRAFFIC.md) — not started
+
+## Extensions
+
+- [ ] [Stage 8: Identity and persistence](STAGE-08-IDENTITY-AND-PERSISTENCE.md) — not started
+- [ ] [Stage 9: TLS and operations](STAGE-09-TLS-AND-OPERATIONS.md) — not started
+- [ ] [Stage 10: Optional cloud and enterprise extensions](STAGE-10-OPTIONAL-EXTENSIONS.md) — not started
+
+Stage 10 requires one selected integration, not every optional technology. Extensions are separate from core-course completion.
+
+## Completion rule
+
+Check a stage here only after its required practical work, failure/recovery exercise and learner explanation are demonstrated and recorded. A successful agent command or tool installation alone does not complete learning. Link the supporting task and date in the stage document. Stage 0 remains open for the learner checkpoint despite the successful runtime checks.
+
+## Keep goals and tasks together
+
+During relevant conversations and learning sessions:
+
+1. Open the stage checklist and its latest linked task before continuing.
+2. Update that task for the same topic, or create the next numbered task for distinct work.
+3. Record actual commands/results, failures, recovery, decisions and remaining work in the task.
+4. Check only supported stage items and link the task evidence. Leave understanding items open until the learner demonstrates them.
+5. Update stage status, this index and the task index together; preserve historical observations.
+6. Finish the task with a usable handover. Start the next stage after the current checkpoint is demonstrated.
+
+This is the project convention for active work, not a background watcher. Reassess runtime health and resource capacity when resuming; earlier readiness evidence is a dated snapshot.
+
+## Current handover
+
+Complete the Stage 0 learner checkpoint using [Task 003](../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md). Stage 1 is planned, with no Terraform execution yet. Existing ARC failures are separate from this course's completed core readiness checks. [Task 004](../tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md) records this documentation structure.

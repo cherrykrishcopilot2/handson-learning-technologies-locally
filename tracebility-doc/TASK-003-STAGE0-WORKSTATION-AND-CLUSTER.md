@@ -4,7 +4,7 @@
 
 Date/timezone: 2026-10-11, Asia/Calcutta.
 
-Request: start Stage 0 in [LEARNING_PLAN.md](../LEARNING_PLAN.md), following continuous task documentation. The user required [private repository creation](TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md) first; that prerequisite is complete.
+Request: start Stage 0 in [LEARNING_PLAN.md](../Goal/LEARNING_PLAN.md), following continuous task documentation. The user required [private repository creation](TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md) first; that prerequisite is complete.
 
 Stage 0 covers workstation tools, the existing cluster, explicit command targeting and readiness. Its checkpoint is being able to explain the selected cluster and demonstrate Ready node/system Pods. Terraform, application deployments and platform-component installation belong to later stages.
 
@@ -84,4 +84,8 @@ Status: Runtime checks complete for workstation inventory, existing-profile star
 - Acceptance: node/core readiness and safe context recovery were verified; the learner must still explain the driver/runtime/context distinctions. Do not equate this with all existing workloads being healthy.
 - Authorization/dependencies: Stage 0 execution and repository publication were user-requested and required tool approvals outside the active sandbox. Stage 1 is planned in the course but was not executed here.
 
-Next task: Not assigned.
+### Follow-up: 2026-10-11
+
+The user moved the plan into `Goal`. [Stage 0 checklist](../Goal/STAGE-00-WORKSTATION-AND-CLUSTER.md) now tracks the runtime evidence and pending learner checkpoint. Task 004 adds the stage goal structure; it performs no further cluster operations.
+
+Next task: 004 - Add stage goals and checklists.

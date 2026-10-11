@@ -4,7 +4,9 @@ A progressive hands-on course using Docker, Minikube, Terraform, Terragrunt, Kub
 
 ## Start here
 
-- [Learning plan](LEARNING_PLAN.md): ordered stages and completion checkpoints.
+- [Stage goals and checklists](<Goal/0) goals.md>): learning progress and completion evidence.
+
+- [Learning plan](Goal/LEARNING_PLAN.md): ordered stages and completion checkpoints.
 - [Task index](<tracebility-doc/0) task.md>): implementation evidence and handover.
 - [Source review](tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md): original planning observations.
 - [Reference materials](Knowledge_base/): supplied notes, knowledge base and starter ZIP.

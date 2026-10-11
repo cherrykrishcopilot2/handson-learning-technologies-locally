@@ -4,7 +4,7 @@
 
 Date/timezone: 2026-10-11, Asia/Calcutta.
 
-The user requested starting Stage 0 from [LEARNING_PLAN.md](../LEARNING_PLAN.md), then directed creating and pushing this learning project to a private GitHub repository first. The user explicitly requested including the supplied reference materials as well.
+The user requested starting Stage 0 from [LEARNING_PLAN.md](../Goal/LEARNING_PLAN.md), then directed creating and pushing this learning project to a private GitHub repository first. The user explicitly requested including the supplied reference materials as well.
 
 Previous task: [source review and learning plan](TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md). This record continues the original numbering. The user subsequently moved Task 001 into tracebility-doc and removed its old folder; navigation links now use that location.
 
@@ -42,7 +42,7 @@ Follow-up (2026-10-11): renamed the index to `0) task.md` at the user's request 
 
 Commit identity follow-up (2026-10-11): configured repository-local `user.name=charansai` at the user's request and verified the resulting Git author identity. The existing email setting is retained. This applies to new commits; no published history was rewritten.
 
-- Starting point: repository `main` after creation, [learning plan](../LEARNING_PLAN.md), [task index](<0) task.md>).
+- Starting point: repository `main` after creation, [learning plan](../Goal/LEARNING_PLAN.md), [task index](<0) task.md>).
 - Remaining work: continue Stage 0 workstation/context/profile/readiness checks in Task 003 without deleting the existing Minikube profile.
 - Acceptance: remote visibility is private; `main` exists and matches the pushed local commit; supplied reference materials are tracked; local credentials/state are excluded.
 - Authorization/dependencies: the user explicitly authorized private repository creation and pushing the reference materials. Filesystem/network access outside the active sandbox requires tool approval. Stage 0 was requested but its runtime work has not yet begun.
