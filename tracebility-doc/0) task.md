@@ -13,3 +13,4 @@
 | 009 | Prepare readable plan and state files during lab work | Complete for workflow convention and generated views | 2026-10-11 | [Task 009](TASK-009-PREPARE-READABLE-FILES-AUTOMATICALLY.md) |
 | 010 | Application-driven learning proposal | Proposal and starting route documented; learner checkpoints pending | 2026-10-11 | [Task 010](TASK-010-APPLICATION-DRIVEN-LEARNING-PROPOSAL.md) |
 | 011 | Learning diagrams and generic project names | Documentation and reference adaptation complete; learner checkpoints unchanged | 2026-10-11 | [Task 011](TASK-011-LEARNING-DIAGRAMS-AND-PROJECT-NAMES.md) |
+| 012 | LocalStack setup and portability | Image downloaded; authentication and storage verification pending | 2026-10-11 | [Task 012](TASK-012-LOCALSTACK-SETUP-AND-PORTABILITY.md) |

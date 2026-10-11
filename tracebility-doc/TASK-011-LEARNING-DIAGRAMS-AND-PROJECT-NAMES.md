@@ -50,3 +50,4 @@ The starter remains a reference for Kind; this task does not migrate or deploy t
 - Authorization/dependencies: the user authorized naming and diagram changes. Standing commit/push permission applies.
 
 Next task: Not assigned.
+Follow-up 2026-10-11: The user requested early LocalStack setup. [Task 012](TASK-012-LOCALSTACK-SETUP-AND-PORTABILITY.md) records preparation and second-laptop portability. The earlier learning handover remains pending.
