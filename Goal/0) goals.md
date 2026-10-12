@@ -62,5 +62,7 @@ Documentation follow-up, 2026-10-12: [Task 015](../tracebility-doc/TASK-015-EXPL
 
 Learning resume, 2026-10-12: the guided Terraform explanation checkpoint has started in [Task 005](../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md). Begin with the first prediction in [Terraform Teacher](<../labs/stage-01-terraform/Terraform Teacher.md>). Learner completion and Docker/Kubernetes practice remain pending.
 
+Repository preference, 2026-10-12: stage and commit checked changes automatically; ask before pushing. [Task 017](../tracebility-doc/TASK-017-STAGE-AND-COMMIT-AUTOMATICALLY-ASK-BEFORE-PUSH.md) records this change. Learning-stage completion is unchanged.
+
 Repository organization follow-up, 2026-10-12: [Task 016](../tracebility-doc/TASK-016-CONSOLIDATE-LEARNING-PREPARATION-FILES.md) consolidates the former cross-project working files.
 Preparation evidence is now inside this repository's archive; current lab entry points and learner checkpoints are unchanged.

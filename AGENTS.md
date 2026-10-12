@@ -43,10 +43,13 @@ Apply this convention to later stage inspection tools when their generated files
 
 ## Commit and push preference
 
-The user gave standing permission on 2026-10-11 to commit and push learning work in this repository.
+The user gave standing permission to stage and commit learning work in this repository.
+On 2026-10-12, the user changed the push preference: ask before pushing.
 Repository: https://github.com/cherrykrishcopilot2/handson-learning-technologies-locally
-Review relevant changes and complete the necessary checks, then commit and push to the current intended branch.
-Do not ask for commit or push confirmation each time.
+Review relevant changes and complete the necessary checks, then stage and commit to the current intended branch.
+Do not ask for staging or commit confirmation.
+Before pushing, identify the reviewed commit or commits and ask for push approval.
+An earlier general push permission does not authorize a new push after this change.
 Record the result in the task documentation and report the commit and push outcome.
 System sandbox permissions still apply.
 

@@ -1,0 +1,37 @@
+# TASK: 017 - Stage and commit automatically; ask before push
+
+## Understanding
+
+Date/timezone: 2026-10-12, Asia/Calcutta.
+Request: do not ask for staging or commits; ask only before pushing.
+Previous task: [Task 016](TASK-016-CONSOLIDATE-LEARNING-PREPARATION-FILES.md). The active Terraform lesson continues in [Task 005](TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md).
+This instruction replaces the older standing permission to push without confirmation. System sandbox controls still apply.
+
+## Implementation
+
+Repository: `cherrykrishcopilot2/handson-learning-technologies-locally`; branch `main`.
+Verified starting commit: `1ad1b53`; working tree clean.
+Updated [AGENTS.md](../AGENTS.md) to stage and commit checked changes automatically, then request approval for the identified commits before pushing.
+Updated this record and the task/goals indexes. No application or infrastructure code changed.
+
+## Execution
+
+Observed: read the existing instructions and checked the current branch and clean working tree.
+Reviewed the documentation diff and local links. No cluster, Terraform, Docker, or application commands ran.
+Local staging and commit use the standing permission. The containing Git commit identifies this saved preference change.
+No push is performed for this change without a new user approval.
+
+## Results
+
+Status: preference documented locally; remote publication pending approval.
+The earlier lesson commits were already pushed before this new instruction. They are not rewritten.
+Learning checkpoints remain open.
+
+### Handover
+
+- Starting point: the updated AGENTS.md and this record on `main`.
+- Remaining work: obtain approval for any future push before executing it. Continue the Terraform prediction checkpoint in Task 005.
+- Acceptance: no routine user-confirmation question for staging or commits; an explicit approval is obtained before each new push.
+- Authorization/dependencies: staging and commits are authorized. Push approval has not been granted for these changes. System sandbox requirements are separate from the repository preference.
+
+Next task: Not assigned.
