@@ -19,7 +19,7 @@ Updated: 2026-10-11 (Asia/Calcutta).
 
 - [ ] [Stage 8: Identity and persistence](STAGE-08-IDENTITY-AND-PERSISTENCE.md) — not started
 - [ ] [Stage 9: TLS and operations](STAGE-09-TLS-AND-OPERATIONS.md) — not started
-- [ ] [Stage 10: Optional cloud and enterprise extensions](STAGE-10-OPTIONAL-EXTENSIONS.md) — LocalStack storage setup complete; integration and learner checkpoint pending
+- [ ] [Stage 10: Optional cloud and enterprise extensions](STAGE-10-OPTIONAL-EXTENSIONS.md) — LocalStack and Terraform resource lifecycle verified; learner/application integration pending
 
 Stage 10 requires one selected integration, not every optional technology. Extensions are separate from core-course completion.
 
@@ -67,6 +67,8 @@ First learner answer recorded, 2026-10-12: no automatic Terraform repair and pla
 Teaching mode, 2026-10-12: continuous explanation in Codex, then separate assessment in ChatGPT using the delivered commit. [Task 018](../tracebility-doc/TASK-018-CONTINUOUS-TEACHING-AND-CHATGPT-REVIEW.md) records the complete Terraform walkthrough and review prompt. Learner checkpoints remain open.
 
 Current route clarification, 2026-10-12: use Terraform to provision S3, DynamoDB, and SQS in external LocalStack, then connect that same module to Terragrunt while preserving its state. The namespace lab was an introduction, not a replacement for AWS provisioning. [Task 010](../tracebility-doc/TASK-010-APPLICATION-DRIVEN-LEARNING-PROPOSAL.md) records the route. The review prompt now lists actual pushed topic commits; no learner checkpoint is completed by this documentation.
+
+Terraform AWS implementation, 2026-10-12: [Task 019](../tracebility-doc/TASK-019-TERRAFORM-LOCAL-AWS-RESOURCE-LIFECYCLE.md) records provisioning, API checks, drift repair and cleanup/recreation. Start with [Terraform AWS Resources Teacher](<../labs/terraform-aws/Terraform AWS Resources Teacher.md>). Existing state will support the next Terragrunt lesson. Learner assessment remains external and pending.
 
 Repository preference, 2026-10-12: stage and commit checked changes automatically; ask before pushing. [Task 017](../tracebility-doc/TASK-017-STAGE-AND-COMMIT-AUTOMATICALLY-ASK-BEFORE-PUSH.md) records this change. Learning-stage completion is unchanged.
 

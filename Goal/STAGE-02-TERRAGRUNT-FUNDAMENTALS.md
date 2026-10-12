@@ -1,6 +1,6 @@
 # Stage 2: Terragrunt fundamentals
 
-Updated: 2026-10-11 (Asia/Calcutta). Track: core course.
+Updated: 2026-10-12 (Asia/Calcutta). Track: core course.
 Status: Not started.
 
 [Goals index](<0) goals.md>) · [Learning plan](LEARNING_PLAN.md) · [Task index](<../tracebility-doc/0) task.md>)
@@ -15,8 +15,8 @@ Application-linked direction, 2026-10-12: first provision local S3, DynamoDB, an
 ## Hands-on work
 
 - [ ] Select compatible Terraform/Terragrunt versions and record them.
-- [ ] Recreate the sandbox namespace through a reusable module and Terragrunt unit.
-- [ ] Add a separate ConfigMap unit consuming the namespace output; keep ownership separate from Argo CD.
+- [ ] Wrap the verified local AWS Terraform configuration with a Terragrunt unit, preserving its three resources and existing state.
+- [ ] Trace shared inputs and outputs; add a separate dependent unit only when the application requires a real dependency.
 
 ## Failure and recovery
 
@@ -31,6 +31,8 @@ Application-linked direction, 2026-10-12: first provision local S3, DynamoDB, an
 ## Evidence and completion
 
 No execution task assigned yet. Add a link when work begins; do not mark planned exercises complete.
+
+Terraform prerequisite: [Task 019](../tracebility-doc/TASK-019-TERRAFORM-LOCAL-AWS-RESOURCE-LIFECYCLE.md) provisions S3, DynamoDB and SQS through external LocalStack. Use its existing root/module addresses and local state for the future wrapper. The earlier namespace/ConfigMap route is replaced for this application-linked lesson; historical tasks remain intact. Terragrunt is still not implemented.
 
 - [ ] Required work, recovery and learner explanation are demonstrated.
 - [ ] Task evidence and handover are updated; this stage and the goals index agree.

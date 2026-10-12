@@ -10,6 +10,8 @@ A progressive hands-on course using Docker, Minikube, Terraform, Terragrunt, Kub
 - [Learning plan](Goal/LEARNING_PLAN.md): ordered stages and completion checkpoints.
 - [Stage 1 teaching lesson](<labs/stage-01-terraform/Terraform Teacher.md>): where to start, why, what, and how.
 - [Stage 1 Terraform lab](labs/stage-01-terraform/README.md): namespace lifecycle, drift repair and learning exercises.
+- [Terraform local AWS lab](labs/terraform-aws/README.md): S3, DynamoDB and SQS resources in external LocalStack.
+- [Terraform AWS Resources Teacher](<labs/terraform-aws/Terraform AWS Resources Teacher.md>): continuous teaching, module reading, service checks and the later Terragrunt transition.
 - [Task index](<tracebility-doc/0) task.md>): implementation evidence and handover.
 - [Source review](tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md): original planning observations.
 - [Reference materials](Knowledge_base/): supplied notes, knowledge base and starter ZIP.
