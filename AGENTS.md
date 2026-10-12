@@ -53,10 +53,12 @@ Apply this convention to later stage inspection tools when their generated files
 ## Commit and push preference
 
 The user gave standing permission to stage and commit learning work in this repository.
+Project-only preference, confirmed on 2026-10-12: save project files, stage changes, and create local commits without asking.
+This preference applies only to this learning repository; do not change global skills or other projects to implement it.
 On 2026-10-12, the user changed the push preference: ask before pushing.
 Repository: https://github.com/cherrykrishcopilot2/handson-learning-technologies-locally
 Review relevant changes and complete the necessary checks, then stage and commit to the current intended branch.
-Do not ask for staging or commit confirmation.
+Do not ask for file-save, staging, or commit confirmation.
 Before pushing, identify the reviewed commit or commits and ask for push approval.
 An earlier general push permission does not authorize a new push after this change.
 Record the result in the task documentation and report the commit and push outcome.

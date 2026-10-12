@@ -40,4 +40,7 @@ Next task: Not assigned.
 
 The user explicitly allowed pushing the continuous teaching update and receiving a ChatGPT review prompt. This authorizes publishing the pending local preference/feedback commits together with Task 018's reviewed teaching changes. Future unrelated pushes still require approval. This note records authorization, not a completed push.
 
+Project-only clarification: the user reiterated no requests for saving or committing and asked to remember this only for the learning project. AGENTS.md now explicitly covers saving, staging, and commits within this repository. No global skill or other project instruction was modified. System sandbox checks cannot be disabled by this preference; they are distinct from asking for workflow authorization.
+Observed publication: push of this teaching delivery, including the pending preference and learner-feedback commits, succeeded through `79c504d`. The earlier pending publication status above is historical.
+
 Next task: Not assigned.

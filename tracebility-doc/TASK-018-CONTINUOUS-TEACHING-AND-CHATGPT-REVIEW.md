@@ -33,4 +33,10 @@ The prompt instructs ChatGPT to request files if private-repository access is un
 - Acceptance: teaching explains the files, operations, drift, state, cleanup, and failure recovery without demanding intermediate answers. A copyable prompt names exact review files and the delivered commit. Assessment results are not fabricated.
 - Authorization/dependencies: this teaching delivery and push are explicitly authorized. Later pushes retain the request-for-approval rule. ChatGPT file access and learner evidence are external dependencies; no review has yet occurred.
 
+### Publication evidence and project-only preference
+
+Authored document links, code-fence pairing, and `git diff --check` passed. Teaching commit `79c504d` was created on `main` and pushed successfully to origin. The push also published pending commits `4fc71f3` and `77b0e18`, as explicitly authorized by this user request.
+The user reiterated that saving and committing should not require questions and that this preference is project-only. The clarification is saved in this repository's AGENTS.md and Task 017; global skills and sibling projects remain unchanged.
+This follow-up is saved in a delivery audit commit. The exact teaching reference for ChatGPT remains `79c504d`; its lesson files are unchanged by the audit follow-up. No learner assessment or runtime practice occurred.
+
 Next task: Not assigned.
