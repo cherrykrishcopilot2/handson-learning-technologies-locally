@@ -44,13 +44,13 @@ Observed: six source items are absent, all 140 moved-file final hashes match the
 
 ## Results
 
-Status: filesystem consolidation complete; publication pending.
+Status: Complete. Consolidation committed and pushed to the verified private GitHub repository.
 The five original items and the subsequently requested .staging folder have been relocated into the learning repository. The archive preserves preparation evidence while current guides remain the normal entry points.
 
 ### Handover
 
 - Starting point: [archive guide](../archive/learning-preparation/README.md), [skill source guide](../docs/skills/README.md), and the active task index.
-- Remaining work: commit and push the reviewed consolidation; verify the remote revision. Learning checkpoints and deployment remain pending.
+- Remaining work: none for consolidation. Learning checkpoints and application deployment remain pending.
 - Acceptance: source items absent from the sibling workspace, all intended source/documentation/evidence files tracked, hashes verified, document links valid, and origin/main matches the delivered commit.
 - Authorization/dependencies: the user explicitly requested moving and pushing these artifacts. Standing learning-repository commit/push permission also applies. Filesystem sandbox approval is required for this repository's path.
 
@@ -59,5 +59,13 @@ The five original items and the subsequently requested .staging folder have been
 The user additionally requested moving the entire .staging folder. Native PowerShell moved it after validating absolute boundaries and refusing an existing destination. All 114 files in that folder were verified by SHA256.
 Earlier source copies, project names and task IDs are historical snapshots. The current repository layout and active task index remain authoritative.
 Generated state, readable generated copies and Python caches remain locally ignored. The source/documentation/helper files are included in the commit.
+
+### Publication evidence: 2026-10-12
+
+Commit 55a91fec0369bfa2e2e453ed07e53890785f8c98 contains the reviewed consolidation: 149 changed files, including 142 tracked archive/skill files.
+Push to origin/main succeeded. git ls-remote confirmed origin/main matched that commit.
+All 140 moved files are either tracked or explicitly accounted for by generated-file ignore rules. Four ignored files remain local: one Python bytecode file, one Terraform state fixture and its two readable views.
+The six original source items no longer exist in the sibling workspace. Current labs, application source, credentials, installed skill and runtime resources were preserved.
+This completion record and index status are saved in a follow-up documentation commit.
 
 Next task: Not assigned.

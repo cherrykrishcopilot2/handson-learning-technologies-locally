@@ -17,4 +17,4 @@
 | 013 | Application placement and connections | Architecture documented; application and Pod networking planned | 2026-10-11 | [Task 013](TASK-013-APPLICATION-PLACEMENT-AND-CONNECTIONS.md) |
 | 014 | Frontend and Python API source | Source and local checks complete; Docker/Kubernetes deferred | 2026-10-11 | [Task 014](TASK-014-FRONTEND-AND-PYTHON-API-SOURCE.md) |
 | 015 | Explain cross-project working files | Explanation complete; consolidation recorded in Task 016 | 2026-10-12 | [Task 015](TASK-015-EXPLAIN-CROSS-PROJECT-WORKING-FILES.md) |
-| 016 | Consolidate learning preparation files | Files moved and verified; publication pending | 2026-10-12 | [Task 016](TASK-016-CONSOLIDATE-LEARNING-PREPARATION-FILES.md) |
+| 016 | Consolidate learning preparation files | Complete; consolidated archive committed and pushed | 2026-10-12 | [Task 016](TASK-016-CONSOLIDATE-LEARNING-PREPARATION-FILES.md) |

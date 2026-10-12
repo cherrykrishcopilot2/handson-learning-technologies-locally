@@ -51,3 +51,5 @@ The user later requested moving the artifacts into this repository and tracking 
 The earlier rejected staging attempt remains historical evidence; the subsequent request authorizes this consolidation and publication.
 The source items no longer remain in the sibling workspace. Their archive paths are documented in Task 016.
 The earlier local Task 015, index and goal edits are reviewed alongside this consolidation.
+
+Publication follow-up, 2026-10-12: the user-authorized consolidation commit 55a91fec0369bfa2e2e453ed07e53890785f8c98 includes the earlier Task 015/index/goal edits. Push succeeded and origin/main matched. See Task 016 for the final locations and verification.
