@@ -6,7 +6,7 @@
 | 002 | Create private learning repository | Complete | 2026-10-11 | [Task 002](TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md) |
 | 003 | Stage 0 workstation and cluster readiness | Runtime checks complete; learner checkpoint pending | 2026-10-11 | [Task 003](TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md) |
 | 004 | Add stage goals and checklists | Complete for documentation; learning stages remain in progress/planned | 2026-10-11 | [Task 004](TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md) |
-| 005 | Stage 1 Terraform namespace lifecycle | Runtime lifecycle complete; guided learner checkpoint started, completion pending | 2026-10-12 | [Task 005](TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md) |
+| 005 | Stage 1 Terraform namespace lifecycle | Runtime lifecycle complete; first learner answer recorded, checkpoint pending | 2026-10-12 | [Task 005](TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md) |
 | 006 | Add simple code comments for learning | Complete for comments and configuration validation | 2026-10-11 | [Task 006](TASK-006-ADD-SIMPLE-CODE-COMMENTS.md) |
 | 007 | Read saved plans and explain Terraform state | Complete for readable views; learner checkpoint pending | 2026-10-11 | [Task 007](TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md) |
 | 008 | Add a guided Terraform teaching lesson | Complete for documentation; learner checkpoint pending | 2026-10-11 | [Task 008](TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md) |

@@ -172,6 +172,27 @@ Finally, name the command that performs the reviewed change.
 Use configuration, live object, and state as separate terms in your explanation.
 Your answer and later practice are still needed before completing the checkpoint.
 
+#### Repair drift or change the desired result
+
+Learner discussion, 2026-10-12: the learner correctly identified that Terraform does not repair drift automatically.
+The learner also identified that plan shows proposed additions, updates, and deletions.
+
+For this exercise, keep `exercise=baseline` in the configuration.
+The live label changed; the desired value did not change.
+A normal `terraform plan` proposes restoring the live label.
+Plan does not perform this repair.
+`terraform apply` performs the reviewed changes.
+
+Edit configuration when you want a different desired result.
+Do not edit it just to accept an unwanted manual change.
+`terraform show repair.tfplan` displays a saved plan.
+`terraform output` displays declared output values from state; it does not display the proposed changes.
+
+Next prediction: suppose the live label is `baseline` after repair.
+You now change the configuration to `exercise=canary`.
+Explain what the next normal plan proposes and why this differs from repairing unwanted drift.
+This is a proposed exercise; no command has run for this discussion.
+
 ### The connection path
 
 This diagram shows the configured path.

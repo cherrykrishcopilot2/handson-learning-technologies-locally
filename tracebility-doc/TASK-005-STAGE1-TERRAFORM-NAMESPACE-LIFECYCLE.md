@@ -90,4 +90,13 @@ Handover: first distinguish desired configuration, the live namespace, and recor
 Validation/publication: local-link checks and `git diff --check` passed. Committed the five lesson/progress files as `dd0ffbb` and pushed `main` to the private learning repository. This evidence is saved in a follow-up documentation commit.
 Terminology clarification: the user asked whether staging outside the sandbox still means this repository. Yes: Git staging selects files in this repository for a commit. Escalation permits writing its protected `.git` metadata; no lesson files move to another workspace.
 
+### First learner answer: 2026-10-12
+
+User-provided evidence: the learner said Terraform does not repair automatically, and plan shows additions, updates, and deletions. The learner was unsure of the repair command and suggested changing configuration before applying.
+Feedback: `terraform apply` performs the reviewed change. For unwanted live-label drift, configuration already has the desired `baseline` value and stays unchanged. Editing configuration is appropriate when the desired result changes. `terraform show` displays a saved plan; `terraform output` reads declared outputs from state.
+Implementation: added this explanation and the next prediction to the teacher; recorded partial progress in the stage and indexes. Starting revision: `4fc71f3`, branch `main`, clean working tree, one local commit awaiting push approval.
+Execution: documentation review only. No Terraform command, saved plan, state change, or cluster operation occurred. Readable-file inspection is therefore not applicable.
+Results: two concepts were demonstrated in the learner's answer. Command identification and the desired-change versus drift distinction need a follow-up answer. Full concept explanations and independent practice remain pending; no broad checklist item is completed.
+Handover: assume repair restored the live label to `baseline`. The learner now changes configuration to `exercise=canary`. Ask what the next normal plan proposes and why. Continue this record for the same lesson. Stage and commit reviewed documentation locally; obtain approval before pushing.
+
 Next task: Not assigned.

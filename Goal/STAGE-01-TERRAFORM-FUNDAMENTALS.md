@@ -58,3 +58,5 @@ Runtime evidence: [Task 005](../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESP
 Update this document and the linked task record during relevant learning sessions. Check only observed outcomes; record dates and evidence before marking completion.
 
 Guided session, 2026-10-12: resumed the explanation checkpoint in Terraform Teacher Sections 1–4. The first prediction covers a manual label change, plan, and apply. No learner answer or new runtime result is recorded yet. Continue in Task 005; all open learning items remain open.
+
+Learner follow-up, 2026-10-12: the first answer correctly described no automatic repair and plan's proposed changes. Feedback identified `apply` as the execution command and distinguished repairing drift from changing desired configuration. Command understanding and independent practice remain pending. See Task 005; no full checkpoint is marked complete.
