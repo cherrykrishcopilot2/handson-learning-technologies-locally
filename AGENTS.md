@@ -59,6 +59,8 @@ On 2026-10-12, the user changed the push preference: ask before pushing.
 Repository: https://github.com/cherrykrishcopilot2/handson-learning-technologies-locally
 Review relevant changes and complete the necessary checks, then stage and commit to the current intended branch.
 Do not ask for file-save, staging, or commit confirmation.
+For reviewed changes to already tracked files, prefer a single Git commit command with explicit file paths.
+Add new files to Git before their first commit. Keep unrelated user changes outside the commit.
 Before pushing, identify the reviewed commit or commits and ask for push approval.
 An earlier general push permission does not authorize a new push after this change.
 Record the result in the task documentation and report the commit and push outcome.

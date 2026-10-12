@@ -43,4 +43,11 @@ The user explicitly allowed pushing the continuous teaching update and receiving
 Project-only clarification: the user reiterated no requests for saving or committing and asked to remember this only for the learning project. AGENTS.md now explicitly covers saving, staging, and commits within this repository. No global skill or other project instruction was modified. System sandbox checks cannot be disabled by this preference; they are distinct from asking for workflow authorization.
 Observed publication: push of this teaching delivery, including the pending preference and learner-feedback commits, succeeded through `79c504d`. The earlier pending publication status above is historical.
 
+### Direct commit and sandbox explanation: 2026-10-12
+
+The user asked why staging/committing need permission and requested direct commits instead of a separate staging step. Git staging selects a snapshot in its index; commit records that snapshot. Reviewed edits to tracked files can be committed with explicit paths in one command. New files still need adding before their first commit.
+The active environment grants this agent read-only access to `.git`, even though normal project files are writable. Earlier `index.lock` failures demonstrated this boundary. Both staging and committing write repository metadata; combining commands cannot remove the system boundary. AGENTS.md records workflow authorization but cannot override enforced sandbox controls.
+Consulted [official OpenAI sandbox documentation](https://learn.chatgpt.com/docs/sandboxing), which explains that spawned Git commands inherit sandbox restrictions and that approval and sandbox controls are separate.
+Updated only this project's instructions and existing preference record/index. These reviewed tracked changes use one direct commit command. No push is authorized by this explanation request; publication remains pending. Terraform teaching and assessment status are unchanged.
+
 Next task: Not assigned.
