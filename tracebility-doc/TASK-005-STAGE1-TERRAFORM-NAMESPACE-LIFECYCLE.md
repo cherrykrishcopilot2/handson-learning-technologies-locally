@@ -87,6 +87,7 @@ Verified starting revision: `47ae8823ffd41bf59e7e39f9eb88ed626e2b499b`, branch `
 Execution: read the four HCL files, teacher, README, stage goals, and previous Task 005 evidence. No Terraform command or cluster operation ran. No new plan or state was created, so generated-file inspection is not applicable.
 Results: explanation session started. Learner answers, current cluster readiness, and independent repetition remain pending. The earlier successful runtime exercise is historical evidence.
 Handover: first distinguish desired configuration, the live namespace, and recorded state. Predict the response to changing `exercise` outside Terraform. Explain whether plan repairs it and which command performs the change. Review the learner's answer before proceeding to practice or Docker. Do not mark a checkpoint complete from this explanation alone.
-Validation/publication: review the documentation links and whitespace changes, then use standing commit/push permission. Record the actual publication outcome after execution.
+Validation/publication: local-link checks and `git diff --check` passed. Committed the five lesson/progress files as `dd0ffbb` and pushed `main` to the private learning repository. This evidence is saved in a follow-up documentation commit.
+Terminology clarification: the user asked whether staging outside the sandbox still means this repository. Yes: Git staging selects files in this repository for a commit. Escalation permits writing its protected `.git` metadata; no lesson files move to another workspace.
 
 Next task: Not assigned.
