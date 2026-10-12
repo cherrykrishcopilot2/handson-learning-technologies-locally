@@ -11,7 +11,7 @@
 | 007 | Read saved plans and explain Terraform state | Complete for readable views; learner checkpoint pending | 2026-10-11 | [Task 007](TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md) |
 | 008 | Add a guided Terraform teaching lesson | Complete for documentation; learner checkpoint pending | 2026-10-11 | [Task 008](TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md) |
 | 009 | Prepare readable plan and state files during lab work | Complete for workflow convention and generated views | 2026-10-11 | [Task 009](TASK-009-PREPARE-READABLE-FILES-AUTOMATICALLY.md) |
-| 010 | Application-driven learning proposal | Proposal and starting route documented; learner checkpoints pending | 2026-10-11 | [Task 010](TASK-010-APPLICATION-DRIVEN-LEARNING-PROPOSAL.md) |
+| 010 | Application-driven learning proposal | Local AWS Terraform then Terragrunt route clarified; implementation pending | 2026-10-12 | [Task 010](TASK-010-APPLICATION-DRIVEN-LEARNING-PROPOSAL.md) |
 | 011 | Learning diagrams and generic project names | Documentation and reference adaptation complete; learner checkpoints unchanged | 2026-10-11 | [Task 011](TASK-011-LEARNING-DIAGRAMS-AND-PROJECT-NAMES.md) |
 | 012 | LocalStack setup and portability | Storage and CLI installed; S3/DynamoDB checks passed; learner checkpoint pending | 2026-10-11 | [Task 012](TASK-012-LOCALSTACK-SETUP-AND-PORTABILITY.md) |
 | 013 | Application placement and connections | Architecture documented; application and Pod networking planned | 2026-10-11 | [Task 013](TASK-013-APPLICATION-PLACEMENT-AND-CONNECTIONS.md) |
@@ -19,4 +19,4 @@
 | 015 | Explain cross-project working files | Explanation complete; consolidation recorded in Task 016 | 2026-10-12 | [Task 015](TASK-015-EXPLAIN-CROSS-PROJECT-WORKING-FILES.md) |
 | 016 | Consolidate learning preparation files | Complete; consolidated archive committed and pushed | 2026-10-12 | [Task 016](TASK-016-CONSOLIDATE-LEARNING-PREPARATION-FILES.md) |
 | 017 | Stage and commit automatically; ask before push | Project-only preference recorded; direct-commit clarification local, push pending | 2026-10-12 | [Task 017](TASK-017-STAGE-AND-COMMIT-AUTOMATICALLY-ASK-BEFORE-PUSH.md) |
-| 018 | Continuous teaching and ChatGPT review | Teaching and prompt pushed at 79c504d; separate learner assessment pending | 2026-10-12 | [Task 018](TASK-018-CONTINUOUS-TEACHING-AND-CHATGPT-REVIEW.md) |
+| 018 | Continuous teaching and ChatGPT review | Teaching published; actual pushed commit history added locally; assessment pending | 2026-10-12 | [Task 018](TASK-018-CONTINUOUS-TEACHING-AND-CHATGPT-REVIEW.md) |

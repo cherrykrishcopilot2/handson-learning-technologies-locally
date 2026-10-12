@@ -1,11 +1,17 @@
 # Stage 10: Optional cloud and enterprise extensions
 
-Updated: 2026-10-11 (Asia/Calcutta). Track: extension.
+Updated: 2026-10-12 (Asia/Calcutta). Track: extension.
 Status: LocalStack storage and CLI setup complete; application integration and learner checkpoint pending.
 
 [Goals index](<0) goals.md>) · [Learning plan](LEARNING_PLAN.md) · [Task index](<../tracebility-doc/0) task.md>)
 
 ## Understand
+
+Current focus: provision S3, DynamoDB, and SQS with Terraform through external LocalStack, then wrap that same module with Terragrunt.
+The earlier namespace exercise is the introductory lifecycle lab.
+Existing script-created storage fixtures are not Terraform-managed resources.
+The AWS module and Terragrunt state transition remain planned; no learner checkbox is completed by this clarification.
+See [Task 010](../tracebility-doc/TASK-010-APPLICATION-DRIVEN-LEARNING-PROPOSAL.md) and the current application proposal.
 
 - [ ] Select one extension and explain its local scope and limitations.
 

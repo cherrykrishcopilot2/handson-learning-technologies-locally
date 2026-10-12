@@ -35,6 +35,9 @@ Teach the lesson continuously. Do not interrupt teaching with quiz questions or 
 Explain examples, commands, results, and recovery directly.
 Keep understanding questions in the completed teaching document for later review.
 After delivering a lesson, provide a copyable ChatGPT review prompt with the exact teaching commit and file paths.
+Include all pushed commits relevant to that topic in chronological order, with actual IDs and brief purposes.
+Identify the latest published review revision. Do not use commit placeholders or present local-only commits as pushed.
+Use earlier commits as learning history and the latest published files as the current lesson.
 The user will ask ChatGPT to assess understanding separately.
 Do not mark learner checkpoints complete from teaching delivery or agent execution.
 

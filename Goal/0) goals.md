@@ -66,6 +66,8 @@ First learner answer recorded, 2026-10-12: no automatic Terraform repair and pla
 
 Teaching mode, 2026-10-12: continuous explanation in Codex, then separate assessment in ChatGPT using the delivered commit. [Task 018](../tracebility-doc/TASK-018-CONTINUOUS-TEACHING-AND-CHATGPT-REVIEW.md) records the complete Terraform walkthrough and review prompt. Learner checkpoints remain open.
 
+Current route clarification, 2026-10-12: use Terraform to provision S3, DynamoDB, and SQS in external LocalStack, then connect that same module to Terragrunt while preserving its state. The namespace lab was an introduction, not a replacement for AWS provisioning. [Task 010](../tracebility-doc/TASK-010-APPLICATION-DRIVEN-LEARNING-PROPOSAL.md) records the route. The review prompt now lists actual pushed topic commits; no learner checkpoint is completed by this documentation.
+
 Repository preference, 2026-10-12: stage and commit checked changes automatically; ask before pushing. [Task 017](../tracebility-doc/TASK-017-STAGE-AND-COMMIT-AUTOMATICALLY-ASK-BEFORE-PUSH.md) records this change. Learning-stage completion is unchanged.
 
 Repository organization follow-up, 2026-10-12: [Task 016](../tracebility-doc/TASK-016-CONSOLIDATE-LEARNING-PREPARATION-FILES.md) consolidates the former cross-project working files.

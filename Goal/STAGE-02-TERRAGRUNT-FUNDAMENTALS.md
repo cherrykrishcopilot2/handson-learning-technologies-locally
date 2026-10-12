@@ -7,6 +7,8 @@ Status: Not started.
 
 ## Understand
 
+Application-linked direction, 2026-10-12: first provision local S3, DynamoDB, and SQS with Terraform. Then wrap the same reusable module with Terragrunt. Preserve its state and verify no unintended resource changes. The wrapper and state transition are planned, not executed; see [Task 010](../tracebility-doc/TASK-010-APPLICATION-DRIVEN-LEARNING-PROPOSAL.md).
+
 - [ ] Explain reusable modules, includes, inputs and root/common/context/env/project HCL.
 - [ ] Explain local backends, dependencies and where each unit keeps its state.
 

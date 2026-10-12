@@ -18,6 +18,25 @@ The supplied ZIP has a hello service and static frontend. It is a starting point
 
 ## Where to start next
 
+### Current Terraform and Terragrunt focus, 2026-10-12
+
+The user clarified that Terraform should provision local AWS resources, then connect the same work to Terragrunt.
+The namespace exercise is an introduction using the Kubernetes provider. It does not replace AWS provisioning.
+The next slice uses the AWS provider against external LocalStack: S3 bucket, DynamoDB table, then SQS queue.
+Use explicit local endpoints and dummy AWS credentials; do not target a real AWS account.
+Existing storage smoke-test fixtures were created by scripts, not by Terraform state.
+After Terraform provisions all three resource types, wrap the same reusable module with Terragrunt.
+Explain root/common/environment configuration, inherited inputs, outputs, and dependencies using these concrete resources.
+Keep the existing Terraform state available outside disposable Terragrunt cache directories.
+Verify the first Terragrunt plan has no unintended resource changes; do not recreate resources just to change the wrapper.
+The AWS module, state transition, and Terragrunt wrapper are planned, not implemented.
+Application workloads retain their selected placement inside Minikube; LocalStack stays outside in Docker.
+Teach continuously, then supply actual pushed topic commits for separate ChatGPT assessment.
+
+### Earlier starting route, 2026-10-11
+
+The route below is historical. The current AWS-first slice above guides the next lesson.
+
 Start with one short foundation session, using [Terraform Teacher.md](<../labs/stage-01-terraform/Terraform Teacher.md>).
 Read Sections 1–4. Explain the desired configuration, live object, and recorded state.
 Then use Section 5 to connect each HCL file to its purpose.

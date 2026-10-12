@@ -64,3 +64,14 @@ The naming and diagram update was committed and pushed as 3299e2bce9803a8b93a9ea
 Documentation review and diff checks provide the validation for this prose-only follow-up.
 
 Next task: 011 - Add learning diagrams and generic project names.
+
+### Local AWS provisioning and Terragrunt clarification: 2026-10-12
+
+Understanding: the user expected Terraform AWS provisioning locally and explicitly requested tying it to Terragrunt after resources are provisioned.
+Explanation: the namespace exercise uses the Kubernetes provider as an introduction. The next AWS-provider slice provisions an S3 bucket, DynamoDB table, and SQS queue in external LocalStack. Previously recorded script-created fixtures are not Terraform-managed resources.
+Implementation: clarified the current route in the proposal and goals. Terraform first provisions all three resource types; Terragrunt then organizes the same reusable module and inputs. Preserve the Terraform state outside disposable cache directories and verify no unintended resource changes during transition.
+Execution: read architecture, proposal, LocalStack Compose service selection and historical task evidence. No AWS API, Terraform, Kubernetes or Docker operation ran. No module, saved plan, state change or Terragrunt unit was created.
+Results: the route is clarified, with continuous teaching and separate ChatGPT assessment. Learner checkpoints remain open. Current readiness and actual AWS/Terragrunt implementation are still pending.
+Handover: inspect external LocalStack readiness before implementation; define explicit local endpoints and isolated Terraform-owned names; teach S3, then DynamoDB and SQS; wrap the module with Terragrunt while preserving state. Create topic-specific teacher documents when implementing each slice. Provide all actually pushed topic commits for later review. These documentation changes are committed locally; a new push requires approval.
+
+Next task: Not assigned.

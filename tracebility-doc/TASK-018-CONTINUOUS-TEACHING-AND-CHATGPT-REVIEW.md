@@ -40,3 +40,12 @@ The user reiterated that saving and committing should not require questions and 
 This follow-up is saved in a delivery audit commit. The exact teaching reference for ChatGPT remains `79c504d`; its lesson files are unchanged by the audit follow-up. No learner assessment or runtime practice occurred.
 
 Next task: Not assigned.
+
+### Actual pushed topic commits: 2026-10-12
+
+The user requested all pushed commits for each topic rather than a placeholder teaching commit. Updated the project instruction and current Terraform review prompt with 14 chronological topic commits and published review revision `fa03dd22d6d85173d6b96c3294be2274c34888f3`.
+Observed: enumerated topic-file history reachable through `origin/main`, covering the stage directory, Stage 1 goals and Terraform task records. The local workflow commit `2c55b80` is excluded from the pushed list. No new remote query ran; origin/main matches the last successful push observed in this chat.
+Earlier commits are teaching history, and the latest published files define the current lesson. Local AWS provisioning and the later Terragrunt wrapper are clearly marked as planned. Separate ChatGPT assessment remains unperformed.
+Reviewed the authored diff, document links and exact commit IDs. This prompt/route clarification is committed locally; no new push is authorized by the clarification alone.
+
+Next task: Not assigned.
