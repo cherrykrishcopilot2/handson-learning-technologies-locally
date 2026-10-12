@@ -69,4 +69,8 @@ Learner assessment remains separate from agent execution. LocalStack persistence
 
 Final local state: LocalStack is running; bucket order-processing-lab-tf-artifacts, table order-processing-lab-tf-orders, and queue order-processing-lab-tf-jobs exist. Backend path is labs/terraform-aws/terraform.tfstate. Emulator persistence remains disabled; do not stop/recreate it before a later state/resource check without expecting possible data loss.
 
+### Local delivery record
+
+Implementation saved as `db1b92125bf8c095a7b33488640c6fb666b4c506` with the checked source, provider lock, lesson, stage updates and runtime evidence. All generated state/plans/views remain ignored. Added a tracked ChatGPT review guide after that source commit. The exact published-topic prompt is prepared after push approval so no local commit is falsely described as pushed. Publication is pending approval; no AWS lesson push is claimed yet.
+
 Next task: Not assigned.

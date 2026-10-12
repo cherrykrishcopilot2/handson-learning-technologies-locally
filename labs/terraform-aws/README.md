@@ -47,6 +47,7 @@ $tf = Join-Path $env:LOCALAPPDATA 'hands-on-learning\tools\terraform\1.16.5\terr
 ```
 
 See the teacher for the queue drift/repair exercise, explicit cleanup, and recreation.
+Use [the ChatGPT review guide](CHATGPT_REVIEW_GUIDE.md) after teaching. Its generated prompt receives actual pushed topic commits after approved publication.
 Leave state beside this root for the later Terragrunt transition; do not copy it into a disposable cache.
 Readable plans are in `Readable Files`; state views are in `Readable State Files`. Both are ignored by Git.
 See [the generated-file guide](STATE_AND_PLAN_GUIDE.md) and [Task 019](../../tracebility-doc/TASK-019-TERRAFORM-LOCAL-AWS-RESOURCE-LIFECYCLE.md).
