@@ -58,3 +58,11 @@ Agent execution does not prove that the learner completed a checkpoint.
 
 These instructions record the current user requests.
 They do not restore previous project instructions.
+
+## Learning repository location
+
+Keep all learning source, teacher documents, preparation evidence and task records in this repository.
+If a chat starts from another project directory, select this repository before creating learning artifacts.
+Use tracebility-doc/0) task.md as the active learning task index.
+Use archive/learning-preparation for historical preparation copies. Do not create new learning staging folders in sibling projects.
+Preserve generated cache and credential exclusions. The local installed Codex skill remains outside the repository.

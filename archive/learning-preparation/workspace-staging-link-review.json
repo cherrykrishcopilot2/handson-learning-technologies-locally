@@ -1,0 +1,1480 @@
+{
+  "repairs": [
+    {
+      "file": "archive/learning-preparation/workspace-staging/ipfusionhub-local-learning/README.md",
+      "old": "../../../../Goal/LEARNING_PLAN.md",
+      "new": "../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/ipfusionhub-local-learning/README.md",
+      "old": "../../../../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "new": "../../../../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/ipfusionhub-local-learning/README.md",
+      "old": "../../../../Knowledge_base",
+      "new": "../../../../Knowledge_base"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/AGENTS.md",
+      "old": "../../../../Goal/0) goals.md",
+      "new": "../../../../Goal/0) goals.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/README.md",
+      "old": "../../../../Goal/0) goals.md",
+      "new": "../../../../Goal/0) goals.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/README.md",
+      "old": "../../../../Goal/LEARNING_PLAN.md",
+      "new": "../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/README.md",
+      "old": "../../../../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "new": "../../../../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/README.md",
+      "old": "../../../../Knowledge_base",
+      "new": "../../../../Knowledge_base"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/README.md",
+      "old": "../../../../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "new": "../../../../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/AGENTS.md",
+      "old": "../../../../Goal/0) goals.md",
+      "new": "../../../../Goal/0) goals.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/README.md",
+      "old": "../../../../Goal/LEARNING_PLAN.md",
+      "new": "../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/README.md",
+      "old": "../../../../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "new": "../../../../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/README.md",
+      "old": "../../../../Knowledge_base",
+      "new": "../../../../Knowledge_base"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/README.md",
+      "old": "../../../../Goal/LEARNING_PLAN.md",
+      "new": "../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/README.md",
+      "old": "../../../../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "new": "../../../../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/README.md",
+      "old": "../../../../Knowledge_base",
+      "new": "../../../../Knowledge_base"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/fusionlab-proposal/Goal/FUSIONLAB-APPLICATION-LEARNING-PROPOSAL.md",
+      "old": "../../../../../Goal/LEARNING_PLAN.md",
+      "new": "../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/fusionlab-proposal/Goal/FUSIONLAB-APPLICATION-LEARNING-PROPOSAL.md",
+      "old": "../../../../../Goal/0) goals.md",
+      "new": "../../../../../Goal/0) goals.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/fusionlab-proposal/tracebility-doc/TASK-010-APPLICATION-DRIVEN-LEARNING-PROPOSAL.md",
+      "old": "TASK-009-PREPARE-READABLE-FILES-AUTOMATICALLY.md",
+      "new": "../../../../../tracebility-doc/TASK-009-PREPARE-READABLE-FILES-AUTOMATICALLY.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/fusionlab-proposal/tracebility-doc/TASK-010-APPLICATION-DRIVEN-LEARNING-PROPOSAL.md",
+      "old": "../Goal/FUSIONLAB-APPLICATION-LEARNING-PROPOSAL.md",
+      "new": "../../../../../Goal/ORDER-PROCESSING-APPLICATION-LEARNING-PROPOSAL.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/ipfusionhub-local-learning/tracebility-doc/0) task.md",
+      "old": "TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "new": "../../../../../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/ipfusionhub-local-learning/tracebility-doc/TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md",
+      "old": "../LEARNING_PLAN.md",
+      "new": "../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/ipfusionhub-local-learning/tracebility-doc/TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md",
+      "old": "TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "new": "../../../../../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/ipfusionhub-local-learning/tracebility-doc/TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md",
+      "old": "../LEARNING_PLAN.md",
+      "new": "../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/ipfusionhub-local-learning/tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md",
+      "old": "../LEARNING_PLAN.md",
+      "new": "../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/ipfusionhub-local-learning/tracebility-doc/tasks.md",
+      "old": "../docs/charan-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "new": "../../../../../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/tracebility-doc/0) task.md",
+      "old": "TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "new": "../../../../../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/tracebility-doc/0) task.md",
+      "old": "TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md",
+      "new": "../../../../../tracebility-doc/TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/tracebility-doc/0) task.md",
+      "old": "TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md",
+      "new": "../../../../../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/tracebility-doc/0) task.md",
+      "old": "TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+      "new": "../../../../../tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "old": "TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+      "new": "../../../../../tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "old": "../labs/stage-01-terraform/README.md",
+      "new": "../../../../../labs/stage-01-terraform/README.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "old": "../labs/stage-01-terraform/versions.tf",
+      "new": "../../../../../labs/stage-01-terraform/versions.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "old": "../labs/stage-01-terraform/.terraform.lock.hcl",
+      "new": "../../../../../labs/stage-01-terraform/.terraform.lock.hcl"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "old": "../labs/stage-01-terraform/README.md",
+      "new": "../../../../../labs/stage-01-terraform/README.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "old": "../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "new": "../../../../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "old": "../labs/stage-01-terraform/versions.tf",
+      "new": "../../../../../labs/stage-01-terraform/versions.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "old": "../labs/stage-01-terraform/main.tf",
+      "new": "../../../../../labs/stage-01-terraform/main.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "old": "../labs/stage-01-terraform/variables.tf",
+      "new": "../../../../../labs/stage-01-terraform/variables.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "old": "../labs/stage-01-terraform/outputs.tf",
+      "new": "../../../../../labs/stage-01-terraform/outputs.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "old": "../labs/stage-01-terraform/README.md",
+      "new": "../../../../../labs/stage-01-terraform/README.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "old": "../labs/stage-01-terraform/LOCK_FILE_GUIDE.md",
+      "new": "../../../../../labs/stage-01-terraform/LOCK_FILE_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/labs/stage-01-terraform/LOCK_FILE_GUIDE.md",
+      "old": ".terraform.lock.hcl",
+      "new": "../../../../../../labs/stage-01-terraform/.terraform.lock.hcl"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/labs/stage-01-terraform/README.md",
+      "old": "../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "new": "../../../../../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/labs/stage-01-terraform/README.md",
+      "old": "../../Goal/0) goals.md",
+      "new": "../../../../../../Goal/0) goals.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-comments/labs/stage-01-terraform/README.md",
+      "old": "../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "new": "../../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/Goal/0) goals.md",
+      "old": "../tracebility-doc/0) task.md",
+      "new": "../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/Goal/0) goals.md",
+      "old": "../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md",
+      "new": "../../../../../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/Goal/0) goals.md",
+      "old": "../tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+      "new": "../../../../../tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/Goal/LEARNING_PLAN.md",
+      "old": "../tracebility-doc/0) task.md",
+      "new": "../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/Goal/LEARNING_PLAN.md",
+      "old": "../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md",
+      "new": "../../../../../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-00-WORKSTATION-AND-CLUSTER.md",
+      "old": "../tracebility-doc/0) task.md",
+      "new": "../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-00-WORKSTATION-AND-CLUSTER.md",
+      "old": "../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md",
+      "new": "../../../../../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../tracebility-doc/0) task.md",
+      "new": "../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-02-TERRAGRUNT-FUNDAMENTALS.md",
+      "old": "../tracebility-doc/0) task.md",
+      "new": "../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-03-DOCKER-AND-KUBERNETES-APPS.md",
+      "old": "../tracebility-doc/0) task.md",
+      "new": "../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-04-KUSTOMIZE-AND-CONFIGURATION.md",
+      "old": "../tracebility-doc/0) task.md",
+      "new": "../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-05-HELM-BASICS.md",
+      "old": "../tracebility-doc/0) task.md",
+      "new": "../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-06-ARGO-CD-AND-GITOPS.md",
+      "old": "../tracebility-doc/0) task.md",
+      "new": "../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-07-ISTIO-AND-TRAFFIC.md",
+      "old": "../tracebility-doc/0) task.md",
+      "new": "../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-08-IDENTITY-AND-PERSISTENCE.md",
+      "old": "../tracebility-doc/0) task.md",
+      "new": "../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-09-TLS-AND-OPERATIONS.md",
+      "old": "../tracebility-doc/0) task.md",
+      "new": "../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-10-OPTIONAL-EXTENSIONS.md",
+      "old": "../tracebility-doc/0) task.md",
+      "new": "../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/Knowledge_base/Progressive.md",
+      "old": "../Goal/LEARNING_PLAN.md",
+      "new": "../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/Knowledge_base/Progressive.md",
+      "old": "../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "new": "../../../../../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "old": "../Knowledge_base/Progressive.md",
+      "new": "../../../../../Knowledge_base/Progressive.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "old": "../Goal/LEARNING_PLAN.md",
+      "new": "../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "old": "../Goal/LEARNING_PLAN.md",
+      "new": "../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "old": "../Knowledge_base/Progressive.md",
+      "new": "../../../../../Knowledge_base/Progressive.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "old": "../Goal/LEARNING_PLAN.md",
+      "new": "../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/tracebility-doc/TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md",
+      "old": "../Goal/LEARNING_PLAN.md",
+      "new": "../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/tracebility-doc/TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md",
+      "old": "../Goal/LEARNING_PLAN.md",
+      "new": "../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md",
+      "old": "../Goal/LEARNING_PLAN.md",
+      "new": "../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md",
+      "old": "../Goal/STAGE-00-WORKSTATION-AND-CLUSTER.md",
+      "new": "../../../../../Goal/STAGE-00-WORKSTATION-AND-CLUSTER.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+      "old": "../Goal/LEARNING_PLAN.md",
+      "new": "../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+      "old": "../Goal/0) goals.md",
+      "new": "../../../../../Goal/0) goals.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+      "old": "../Goal/0) goals.md",
+      "new": "../../../../../Goal/0) goals.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+      "old": "../Goal/STAGE-00-WORKSTATION-AND-CLUSTER.md",
+      "new": "../../../../../Goal/STAGE-00-WORKSTATION-AND-CLUSTER.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "0) goals.md",
+      "new": "../../../../../Goal/0) goals.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "LEARNING_PLAN.md",
+      "new": "../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../tracebility-doc/0) task.md",
+      "new": "../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "new": "../../../../../tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md",
+      "new": "../../../../../tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md",
+      "new": "../../../../../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "new": "../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../labs/stage-01-terraform/README.md",
+      "new": "../../../../../labs/stage-01-terraform/README.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/tracebility-doc/0) task.md",
+      "old": "TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "new": "../../../../../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/tracebility-doc/0) task.md",
+      "old": "TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md",
+      "new": "../../../../../tracebility-doc/TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/tracebility-doc/0) task.md",
+      "old": "TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md",
+      "new": "../../../../../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/tracebility-doc/0) task.md",
+      "old": "TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+      "new": "../../../../../tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/tracebility-doc/0) task.md",
+      "old": "TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "new": "../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "old": "TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "new": "../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "old": "../labs/stage-01-terraform/versions.tf",
+      "new": "../../../../../labs/stage-01-terraform/versions.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "old": "../labs/stage-01-terraform/main.tf",
+      "new": "../../../../../labs/stage-01-terraform/main.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "old": "../labs/stage-01-terraform/variables.tf",
+      "new": "../../../../../labs/stage-01-terraform/variables.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "old": "../labs/stage-01-terraform/outputs.tf",
+      "new": "../../../../../labs/stage-01-terraform/outputs.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "old": "../labs/stage-01-terraform/README.md",
+      "new": "../../../../../labs/stage-01-terraform/README.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "old": "../labs/stage-01-terraform/LOCK_FILE_GUIDE.md",
+      "new": "../../../../../labs/stage-01-terraform/LOCK_FILE_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md",
+      "old": "../labs/stage-01-terraform/inspect-generated-files.ps1",
+      "new": "../../../../../labs/stage-01-terraform/inspect-generated-files.ps1"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md",
+      "old": "../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md",
+      "new": "../../../../../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md",
+      "old": "../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md",
+      "new": "../../../../../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/labs/stage-01-terraform/README.md",
+      "old": "../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "new": "../../../../../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/labs/stage-01-terraform/README.md",
+      "old": "../../Goal/0) goals.md",
+      "new": "../../../../../../Goal/0) goals.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/labs/stage-01-terraform/README.md",
+      "old": "../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "new": "../../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/labs/stage-01-terraform/README.md",
+      "old": "LOCK_FILE_GUIDE.md",
+      "new": "../../../../../../labs/stage-01-terraform/LOCK_FILE_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md",
+      "old": "../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "new": "../../../../../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "0) goals.md",
+      "new": "../../../../../Goal/0) goals.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "LEARNING_PLAN.md",
+      "new": "../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../tracebility-doc/0) task.md",
+      "new": "../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../labs/stage-01-terraform/Terraform Teacher.md",
+      "new": "../../../../../labs/stage-01-terraform/Terraform Teacher.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../tracebility-doc/TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md",
+      "new": "../../../../../tracebility-doc/TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "new": "../../../../../tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md",
+      "new": "../../../../../tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md",
+      "new": "../../../../../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../tracebility-doc/TASK-009-PREPARE-READABLE-FILES-AUTOMATICALLY.md",
+      "new": "../../../../../tracebility-doc/TASK-009-PREPARE-READABLE-FILES-AUTOMATICALLY.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "new": "../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../labs/stage-01-terraform/README.md",
+      "new": "../../../../../labs/stage-01-terraform/README.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/tracebility-doc/0) task.md",
+      "old": "TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "new": "../../../../../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/tracebility-doc/0) task.md",
+      "old": "TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md",
+      "new": "../../../../../tracebility-doc/TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/tracebility-doc/0) task.md",
+      "old": "TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md",
+      "new": "../../../../../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/tracebility-doc/0) task.md",
+      "old": "TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+      "new": "../../../../../tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/tracebility-doc/0) task.md",
+      "old": "TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "new": "../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/tracebility-doc/0) task.md",
+      "old": "TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "new": "../../../../../tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/tracebility-doc/0) task.md",
+      "old": "TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md",
+      "new": "../../../../../tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/tracebility-doc/TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md",
+      "old": "TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md",
+      "new": "../../../../../tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/tracebility-doc/TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md",
+      "old": "../labs/stage-01-terraform/Terraform Teacher.md",
+      "new": "../../../../../labs/stage-01-terraform/Terraform Teacher.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/tracebility-doc/TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md",
+      "old": "../labs/stage-01-terraform/Terraform Teacher.md",
+      "new": "../../../../../labs/stage-01-terraform/Terraform Teacher.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/tracebility-doc/TASK-009-PREPARE-READABLE-FILES-AUTOMATICALLY.md",
+      "old": "../labs/stage-01-terraform/inspect-generated-files.ps1",
+      "new": "../../../../../labs/stage-01-terraform/inspect-generated-files.ps1"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/tracebility-doc/TASK-009-PREPARE-READABLE-FILES-AUTOMATICALLY.md",
+      "old": "../labs/stage-01-terraform/Terraform Teacher.md",
+      "new": "../../../../../labs/stage-01-terraform/Terraform Teacher.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/labs/stage-01-terraform/README.md",
+      "old": "../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "new": "../../../../../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/labs/stage-01-terraform/README.md",
+      "old": "../../Goal/0) goals.md",
+      "new": "../../../../../../Goal/0) goals.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/labs/stage-01-terraform/README.md",
+      "old": "../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "new": "../../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/labs/stage-01-terraform/README.md",
+      "old": "LOCK_FILE_GUIDE.md",
+      "new": "../../../../../../labs/stage-01-terraform/LOCK_FILE_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md",
+      "old": "../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "new": "../../../../../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "new": "../../../../../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "new": "../../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "versions.tf",
+      "new": "../../../../../../labs/stage-01-terraform/versions.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "main.tf",
+      "new": "../../../../../../labs/stage-01-terraform/main.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "variables.tf",
+      "new": "../../../../../../labs/stage-01-terraform/variables.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "outputs.tf",
+      "new": "../../../../../../labs/stage-01-terraform/outputs.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": ".terraform.lock.hcl",
+      "new": "../../../../../../labs/stage-01-terraform/.terraform.lock.hcl"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "LOCK_FILE_GUIDE.md",
+      "new": "../../../../../../labs/stage-01-terraform/LOCK_FILE_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "new": "../../../../../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "../../tracebility-doc/0) task.md",
+      "new": "../../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "new": "../../../../../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-readable-folders/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "../../tracebility-doc/0) task.md",
+      "new": "../../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/0) goals.md",
+      "old": "LEARNING_PLAN.md",
+      "new": "../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/0) goals.md",
+      "old": "../tracebility-doc/0) task.md",
+      "new": "../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/0) goals.md",
+      "old": "STAGE-00-WORKSTATION-AND-CLUSTER.md",
+      "new": "../../../../../Goal/STAGE-00-WORKSTATION-AND-CLUSTER.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/0) goals.md",
+      "old": "STAGE-02-TERRAGRUNT-FUNDAMENTALS.md",
+      "new": "../../../../../Goal/STAGE-02-TERRAGRUNT-FUNDAMENTALS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/0) goals.md",
+      "old": "STAGE-03-DOCKER-AND-KUBERNETES-APPS.md",
+      "new": "../../../../../Goal/STAGE-03-DOCKER-AND-KUBERNETES-APPS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/0) goals.md",
+      "old": "STAGE-04-KUSTOMIZE-AND-CONFIGURATION.md",
+      "new": "../../../../../Goal/STAGE-04-KUSTOMIZE-AND-CONFIGURATION.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/0) goals.md",
+      "old": "STAGE-05-HELM-BASICS.md",
+      "new": "../../../../../Goal/STAGE-05-HELM-BASICS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/0) goals.md",
+      "old": "STAGE-06-ARGO-CD-AND-GITOPS.md",
+      "new": "../../../../../Goal/STAGE-06-ARGO-CD-AND-GITOPS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/0) goals.md",
+      "old": "STAGE-07-ISTIO-AND-TRAFFIC.md",
+      "new": "../../../../../Goal/STAGE-07-ISTIO-AND-TRAFFIC.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/0) goals.md",
+      "old": "STAGE-08-IDENTITY-AND-PERSISTENCE.md",
+      "new": "../../../../../Goal/STAGE-08-IDENTITY-AND-PERSISTENCE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/0) goals.md",
+      "old": "STAGE-09-TLS-AND-OPERATIONS.md",
+      "new": "../../../../../Goal/STAGE-09-TLS-AND-OPERATIONS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/0) goals.md",
+      "old": "STAGE-10-OPTIONAL-EXTENSIONS.md",
+      "new": "../../../../../Goal/STAGE-10-OPTIONAL-EXTENSIONS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/0) goals.md",
+      "old": "../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md",
+      "new": "../../../../../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/0) goals.md",
+      "old": "../labs/stage-01-terraform/README.md",
+      "new": "../../../../../labs/stage-01-terraform/README.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/0) goals.md",
+      "old": "../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "new": "../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/0) goals.md",
+      "old": "../tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+      "new": "../../../../../tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "LEARNING_PLAN.md",
+      "new": "../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../tracebility-doc/0) task.md",
+      "new": "../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "new": "../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../labs/stage-01-terraform/README.md",
+      "new": "../../../../../labs/stage-01-terraform/README.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/tracebility-doc/0) task.md",
+      "old": "TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "new": "../../../../../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/tracebility-doc/0) task.md",
+      "old": "TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md",
+      "new": "../../../../../tracebility-doc/TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/tracebility-doc/0) task.md",
+      "old": "TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md",
+      "new": "../../../../../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+      "old": "TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md",
+      "new": "../../../../../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+      "old": "../Goal/LEARNING_PLAN.md",
+      "new": "../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+      "old": "../Goal/0) goals.md",
+      "new": "../../../../../Goal/0) goals.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+      "old": "../Goal/0) goals.md",
+      "new": "../../../../../Goal/0) goals.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+      "old": "../Goal/STAGE-00-WORKSTATION-AND-CLUSTER.md",
+      "new": "../../../../../Goal/STAGE-00-WORKSTATION-AND-CLUSTER.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "old": "../labs/stage-01-terraform/README.md",
+      "new": "../../../../../labs/stage-01-terraform/README.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "old": "../labs/stage-01-terraform/versions.tf",
+      "new": "../../../../../labs/stage-01-terraform/versions.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "old": "../labs/stage-01-terraform/.terraform.lock.hcl",
+      "new": "../../../../../labs/stage-01-terraform/.terraform.lock.hcl"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "old": "../labs/stage-01-terraform/README.md",
+      "new": "../../../../../labs/stage-01-terraform/README.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "old": "../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "new": "../../../../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/labs/stage-01-terraform/README.md",
+      "old": "../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "new": "../../../../../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/labs/stage-01-terraform/README.md",
+      "old": "../../Goal/0) goals.md",
+      "new": "../../../../../../Goal/0) goals.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-stage1/labs/stage-01-terraform/README.md",
+      "old": "../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "new": "../../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/0) goals.md",
+      "old": "LEARNING_PLAN.md",
+      "new": "../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/0) goals.md",
+      "old": "../tracebility-doc/0) task.md",
+      "new": "../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/0) goals.md",
+      "old": "STAGE-00-WORKSTATION-AND-CLUSTER.md",
+      "new": "../../../../../Goal/STAGE-00-WORKSTATION-AND-CLUSTER.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/0) goals.md",
+      "old": "STAGE-02-TERRAGRUNT-FUNDAMENTALS.md",
+      "new": "../../../../../Goal/STAGE-02-TERRAGRUNT-FUNDAMENTALS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/0) goals.md",
+      "old": "STAGE-03-DOCKER-AND-KUBERNETES-APPS.md",
+      "new": "../../../../../Goal/STAGE-03-DOCKER-AND-KUBERNETES-APPS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/0) goals.md",
+      "old": "STAGE-04-KUSTOMIZE-AND-CONFIGURATION.md",
+      "new": "../../../../../Goal/STAGE-04-KUSTOMIZE-AND-CONFIGURATION.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/0) goals.md",
+      "old": "STAGE-05-HELM-BASICS.md",
+      "new": "../../../../../Goal/STAGE-05-HELM-BASICS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/0) goals.md",
+      "old": "STAGE-06-ARGO-CD-AND-GITOPS.md",
+      "new": "../../../../../Goal/STAGE-06-ARGO-CD-AND-GITOPS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/0) goals.md",
+      "old": "STAGE-07-ISTIO-AND-TRAFFIC.md",
+      "new": "../../../../../Goal/STAGE-07-ISTIO-AND-TRAFFIC.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/0) goals.md",
+      "old": "STAGE-08-IDENTITY-AND-PERSISTENCE.md",
+      "new": "../../../../../Goal/STAGE-08-IDENTITY-AND-PERSISTENCE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/0) goals.md",
+      "old": "STAGE-09-TLS-AND-OPERATIONS.md",
+      "new": "../../../../../Goal/STAGE-09-TLS-AND-OPERATIONS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/0) goals.md",
+      "old": "STAGE-10-OPTIONAL-EXTENSIONS.md",
+      "new": "../../../../../Goal/STAGE-10-OPTIONAL-EXTENSIONS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/0) goals.md",
+      "old": "../labs/stage-01-terraform/Terraform Teacher.md",
+      "new": "../../../../../labs/stage-01-terraform/Terraform Teacher.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/0) goals.md",
+      "old": "../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md",
+      "new": "../../../../../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/0) goals.md",
+      "old": "../labs/stage-01-terraform/README.md",
+      "new": "../../../../../labs/stage-01-terraform/README.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/0) goals.md",
+      "old": "../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "new": "../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/0) goals.md",
+      "old": "../tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+      "new": "../../../../../tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "LEARNING_PLAN.md",
+      "new": "../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../tracebility-doc/0) task.md",
+      "new": "../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../labs/stage-01-terraform/Terraform Teacher.md",
+      "new": "../../../../../labs/stage-01-terraform/Terraform Teacher.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../tracebility-doc/TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md",
+      "new": "../../../../../tracebility-doc/TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "new": "../../../../../tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md",
+      "new": "../../../../../tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md",
+      "new": "../../../../../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "new": "../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../labs/stage-01-terraform/README.md",
+      "new": "../../../../../labs/stage-01-terraform/README.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/tracebility-doc/0) task.md",
+      "old": "TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "new": "../../../../../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/tracebility-doc/0) task.md",
+      "old": "TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md",
+      "new": "../../../../../tracebility-doc/TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/tracebility-doc/0) task.md",
+      "old": "TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md",
+      "new": "../../../../../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/tracebility-doc/0) task.md",
+      "old": "TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+      "new": "../../../../../tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/tracebility-doc/0) task.md",
+      "old": "TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "new": "../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/tracebility-doc/0) task.md",
+      "old": "TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "new": "../../../../../tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md",
+      "old": "TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "new": "../../../../../tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md",
+      "old": "../labs/stage-01-terraform/inspect-generated-files.ps1",
+      "new": "../../../../../labs/stage-01-terraform/inspect-generated-files.ps1"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md",
+      "old": "../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md",
+      "new": "../../../../../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md",
+      "old": "../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md",
+      "new": "../../../../../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/tracebility-doc/TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md",
+      "old": "../labs/stage-01-terraform/Terraform Teacher.md",
+      "new": "../../../../../labs/stage-01-terraform/Terraform Teacher.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/tracebility-doc/TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md",
+      "old": "../labs/stage-01-terraform/Terraform Teacher.md",
+      "new": "../../../../../labs/stage-01-terraform/Terraform Teacher.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/README.md",
+      "old": "../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "new": "../../../../../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/README.md",
+      "old": "../../Goal/0) goals.md",
+      "new": "../../../../../../Goal/0) goals.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/README.md",
+      "old": "../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "new": "../../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/README.md",
+      "old": "LOCK_FILE_GUIDE.md",
+      "new": "../../../../../../labs/stage-01-terraform/LOCK_FILE_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/README.md",
+      "old": "STATE_AND_PLAN_GUIDE.md",
+      "new": "../../../../../../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "new": "../../../../../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "new": "../../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "versions.tf",
+      "new": "../../../../../../labs/stage-01-terraform/versions.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "main.tf",
+      "new": "../../../../../../labs/stage-01-terraform/main.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "variables.tf",
+      "new": "../../../../../../labs/stage-01-terraform/variables.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "outputs.tf",
+      "new": "../../../../../../labs/stage-01-terraform/outputs.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": ".terraform.lock.hcl",
+      "new": "../../../../../../labs/stage-01-terraform/.terraform.lock.hcl"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "inspect-generated-files.ps1",
+      "new": "../../../../../../labs/stage-01-terraform/inspect-generated-files.ps1"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "LOCK_FILE_GUIDE.md",
+      "new": "../../../../../../labs/stage-01-terraform/LOCK_FILE_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "STATE_AND_PLAN_GUIDE.md",
+      "new": "../../../../../../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "new": "../../../../../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "../../tracebility-doc/0) task.md",
+      "new": "../../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "STATE_AND_PLAN_GUIDE.md",
+      "new": "../../../../../../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "new": "../../../../../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "../../tracebility-doc/0) task.md",
+      "new": "../../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/AGENTS.md",
+      "old": "Goal/0) goals.md",
+      "new": "../../../../../Goal/0) goals.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/Goal/LEARNING_PLAN.md",
+      "old": "0) goals.md",
+      "new": "../../../../../../Goal/0) goals.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/Goal/LEARNING_PLAN.md",
+      "old": "../tracebility-doc/0) task.md",
+      "new": "../../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/Goal/LEARNING_PLAN.md",
+      "old": "../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md",
+      "new": "../../../../../../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/Goal/ORDER-PROCESSING-APPLICATION-LEARNING-PROPOSAL.md",
+      "old": "0) goals.md",
+      "new": "../../../../../../Goal/0) goals.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/Knowledge_base/Progressive.md",
+      "old": "../Goal/LEARNING_PLAN.md",
+      "new": "../../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/Knowledge_base/Progressive.md",
+      "old": "../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "new": "../../../../../../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/0) task.md",
+      "old": "TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md",
+      "new": "../../../../../../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/0) task.md",
+      "old": "TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+      "new": "../../../../../../tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/0) task.md",
+      "old": "TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "new": "../../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/0) task.md",
+      "old": "TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "new": "../../../../../../tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/0) task.md",
+      "old": "TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md",
+      "new": "../../../../../../tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/0) task.md",
+      "old": "TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md",
+      "new": "../../../../../../tracebility-doc/TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/0) task.md",
+      "old": "TASK-009-PREPARE-READABLE-FILES-AUTOMATICALLY.md",
+      "new": "../../../../../../tracebility-doc/TASK-009-PREPARE-READABLE-FILES-AUTOMATICALLY.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "old": "../Knowledge_base/Progressive.md",
+      "new": "../../../../../../Knowledge_base/Progressive.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "old": "../Goal/LEARNING_PLAN.md",
+      "new": "../../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "old": "../Goal/LEARNING_PLAN.md",
+      "new": "../../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "old": "../Knowledge_base/Progressive.md",
+      "new": "../../../../../../Knowledge_base/Progressive.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "old": "../Knowledge_base/order-processing-local-platform.zip",
+      "new": "../../../../../../Knowledge_base/order-processing-local-platform.zip"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "old": "../Goal/LEARNING_PLAN.md",
+      "new": "../../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md",
+      "old": "../Goal/LEARNING_PLAN.md",
+      "new": "../../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md",
+      "old": "../Goal/LEARNING_PLAN.md",
+      "new": "../../../../../../Goal/LEARNING_PLAN.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/TASK-010-APPLICATION-DRIVEN-LEARNING-PROPOSAL.md",
+      "old": "TASK-009-PREPARE-READABLE-FILES-AUTOMATICALLY.md",
+      "new": "../../../../../../tracebility-doc/TASK-009-PREPARE-READABLE-FILES-AUTOMATICALLY.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/TASK-010-APPLICATION-DRIVEN-LEARNING-PROPOSAL.md",
+      "old": "../Goal/ORDER-PROCESSING-APPLICATION-LEARNING-PROPOSAL.md",
+      "new": "../../../../../../Goal/ORDER-PROCESSING-APPLICATION-LEARNING-PROPOSAL.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/TASK-011-LEARNING-DIAGRAMS-AND-PROJECT-NAMES.md",
+      "old": "../Goal/ORDER-PROCESSING-APPLICATION-LEARNING-PROPOSAL.md",
+      "new": "../../../../../../Goal/ORDER-PROCESSING-APPLICATION-LEARNING-PROPOSAL.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/TASK-011-LEARNING-DIAGRAMS-AND-PROJECT-NAMES.md",
+      "old": "../labs/stage-01-terraform/Terraform Teacher.md",
+      "new": "../../../../../../labs/stage-01-terraform/Terraform Teacher.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/README.md",
+      "old": "../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "new": "../../../../../../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/README.md",
+      "old": "../../Goal/0) goals.md",
+      "new": "../../../../../../../Goal/0) goals.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/README.md",
+      "old": "../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "new": "../../../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/README.md",
+      "old": "LOCK_FILE_GUIDE.md",
+      "new": "../../../../../../../labs/stage-01-terraform/LOCK_FILE_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/README.md",
+      "old": "STATE_AND_PLAN_GUIDE.md",
+      "new": "../../../../../../../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/README.md",
+      "old": "STATE_AND_PLAN_GUIDE.md",
+      "new": "../../../../../../../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "new": "../../../../../../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+      "new": "../../../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "versions.tf",
+      "new": "../../../../../../../labs/stage-01-terraform/versions.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "main.tf",
+      "new": "../../../../../../../labs/stage-01-terraform/main.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "variables.tf",
+      "new": "../../../../../../../labs/stage-01-terraform/variables.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "outputs.tf",
+      "new": "../../../../../../../labs/stage-01-terraform/outputs.tf"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": ".terraform.lock.hcl",
+      "new": "../../../../../../../labs/stage-01-terraform/.terraform.lock.hcl"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "inspect-generated-files.ps1",
+      "new": "../../../../../../../labs/stage-01-terraform/inspect-generated-files.ps1"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "LOCK_FILE_GUIDE.md",
+      "new": "../../../../../../../labs/stage-01-terraform/LOCK_FILE_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "STATE_AND_PLAN_GUIDE.md",
+      "new": "../../../../../../../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "new": "../../../../../../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "../../tracebility-doc/0) task.md",
+      "new": "../../../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "STATE_AND_PLAN_GUIDE.md",
+      "new": "../../../../../../../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "new": "../../../../../../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "../../tracebility-doc/0) task.md",
+      "new": "../../../../../../../tracebility-doc/0) task.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-goals/tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+      "old": "../Knowledge_base/fusionlab-local-platform.zip",
+      "new": "../../../../../Knowledge_base/order-processing-local-platform.zip"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+      "old": "../LEARNING_CODE_STANDARD.md",
+      "new": "../../../../../LEARNING_CODE_STANDARD.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "old": "../LEARNING_CODE_STANDARD.md",
+      "new": "../../../../../LEARNING_CODE_STANDARD.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "old": "../AGENTS.md",
+      "new": "../../../../../AGENTS.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+      "old": "../LEARNING_CODE_STANDARD.md",
+      "new": "../../../../../LEARNING_CODE_STANDARD.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-inspection/labs/stage-01-terraform/README.md",
+      "old": "../../LEARNING_CODE_STANDARD.md",
+      "new": "../../../../../../LEARNING_CODE_STANDARD.md"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "../../.gitignore",
+      "new": "../../../../../../.gitignore"
+    },
+    {
+      "file": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/Terraform Teacher.md",
+      "old": "../../.gitignore",
+      "new": "../../../../../../../.gitignore"
+    }
+  ],
+  "unresolvedHistoricalReferences": []
+}

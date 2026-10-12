@@ -1,0 +1,57 @@
+[
+  {
+    "file": "archive/workspace-traceability/TASK-001-ENABLE-CONTINUOUS-TASK-DOCUMENTATION.md",
+    "old": "../task-tracebility-doc-skill.md",
+    "new": "../../docs/skills/task-tracebility-doc-skill.md"
+  },
+  {
+    "file": "archive/workspace-traceability/TASK-001-ENABLE-CONTINUOUS-TASK-DOCUMENTATION.md",
+    "old": "../task-tracebility-doc-skill.md",
+    "new": "../../docs/skills/task-tracebility-doc-skill.md"
+  },
+  {
+    "file": "archive/learning-preparation/application-source-staging/Application Teacher.md",
+    "old": "../../Goal/Application Architecture Teacher.md",
+    "new": "../../../Goal/Application Architecture Teacher.md"
+  },
+  {
+    "file": "archive/learning-preparation/application-source-staging/Application Teacher.md",
+    "old": "../../tracebility-doc/TASK-014-FRONTEND-AND-PYTHON-API-SOURCE.md",
+    "new": "../../../tracebility-doc/TASK-014-FRONTEND-AND-PYTHON-API-SOURCE.md"
+  },
+  {
+    "file": "archive/learning-preparation/architecture-doc-staging/Application Architecture Teacher.md",
+    "old": "../tracebility-doc/TASK-013-APPLICATION-PLACEMENT-AND-CONNECTIONS.md",
+    "new": "../../../tracebility-doc/TASK-013-APPLICATION-PLACEMENT-AND-CONNECTIONS.md"
+  },
+  {
+    "file": "archive/learning-preparation/architecture-doc-staging/TASK-013-APPLICATION-PLACEMENT-AND-CONNECTIONS.md",
+    "old": "TASK-012-LOCALSTACK-SETUP-AND-PORTABILITY.md",
+    "new": "../../../tracebility-doc/TASK-012-LOCALSTACK-SETUP-AND-PORTABILITY.md"
+  },
+  {
+    "file": "archive/learning-preparation/architecture-doc-staging/TASK-013-APPLICATION-PLACEMENT-AND-CONNECTIONS.md",
+    "old": "../Goal/Application Architecture Teacher.md",
+    "new": "../../../Goal/Application Architecture Teacher.md"
+  },
+  {
+    "file": "archive/learning-preparation/architecture-doc-staging/TASK-013-APPLICATION-PLACEMENT-AND-CONNECTIONS.md",
+    "old": "../Goal/Application Architecture Teacher.md",
+    "new": "../../../Goal/Application Architecture Teacher.md"
+  },
+  {
+    "file": "archive/learning-preparation/architecture-doc-staging/TASK-013-APPLICATION-PLACEMENT-AND-CONNECTIONS.md",
+    "old": "../Goal/ORDER-PROCESSING-APPLICATION-LEARNING-PROPOSAL.md",
+    "new": "../../../Goal/ORDER-PROCESSING-APPLICATION-LEARNING-PROPOSAL.md"
+  },
+  {
+    "file": "archive/learning-preparation/localstack-doc-staging/TASK-012-LOCALSTACK-SETUP-AND-PORTABILITY.md",
+    "old": "TASK-011-LEARNING-DIAGRAMS-AND-PROJECT-NAMES.md",
+    "new": "../../../tracebility-doc/TASK-011-LEARNING-DIAGRAMS-AND-PROJECT-NAMES.md"
+  },
+  {
+    "file": "archive/learning-preparation/localstack-doc-staging/TASK-012-LOCALSTACK-SETUP-AND-PORTABILITY.md",
+    "old": "../labs/localstack/LocalStack Teacher.md",
+    "new": "../../../labs/localstack/LocalStack Teacher.md"
+  }
+]

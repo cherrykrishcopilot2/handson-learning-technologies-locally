@@ -30,3 +30,10 @@ The [order-processing frontend and Python API](apps/order-processing/README.md) 
 Read [Application Teacher](<apps/order-processing/Application Teacher.md>) for the study route and request diagrams.
 The laptop preview uses Python only. Dockerfiles, images, Kubernetes manifests and deployment wait for the hands-on session.
 [Task 014](tracebility-doc/TASK-014-FRONTEND-AND-PYTHON-API-SOURCE.md) records verification and handover.
+
+## Preparation archive and skill source
+
+[Learning preparation archive](archive/learning-preparation/README.md) preserves earlier drafts, delivery helpers and the verified application screenshot.
+Use labs, apps and Goal for current learning work. Archive scripts are historical records, not the next lesson's commands.
+[Documentation skill source](docs/skills/README.md) and the imported workspace audit are versioned here.
+[Task 016](tracebility-doc/TASK-016-CONSOLIDATE-LEARNING-PREPARATION-FILES.md) records the consolidation.

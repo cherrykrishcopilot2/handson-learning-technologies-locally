@@ -1,0 +1,800 @@
+[
+  {
+    "SourceRelative": ".staging/Consolidate-LearningFiles.ps1",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/Consolidate-LearningFiles.ps1",
+    "OriginalSha256": "e2ddf4f0b17c5653e2ab5a5fa3974165d7275ccdfe3dbf61121eff426aa44f45",
+    "Bytes": 4787,
+    "ArchivedSha256": "e2ddf4f0b17c5653e2ab5a5fa3974165d7275ccdfe3dbf61121eff426aa44f45"
+  },
+  {
+    "SourceRelative": ".staging/Document-LearningMigration.py",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/Document-LearningMigration.py",
+    "OriginalSha256": "9c6c89510b20f0dccc4ef17a6f4fba30bd93b81982256cf70aceff2f4af6eac5",
+    "Bytes": 13982,
+    "ArchivedSha256": "9c6c89510b20f0dccc4ef17a6f4fba30bd93b81982256cf70aceff2f4af6eac5"
+  },
+  {
+    "SourceRelative": ".staging/Finalize-LearningArchive.py",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/Finalize-LearningArchive.py",
+    "OriginalSha256": "41f2b97d82d7d0541d19925418381a16cfbfb3199d63f24b03267a48915e55bd",
+    "Bytes": 7278,
+    "ArchivedSha256": "e003e2327febd19ab630b8982b39cd3d6bd51c47bad8d6e08fa206d1508d306a"
+  },
+  {
+    "SourceRelative": ".staging/fusionlab-proposal/Goal/FUSIONLAB-APPLICATION-LEARNING-PROPOSAL.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/fusionlab-proposal/Goal/FUSIONLAB-APPLICATION-LEARNING-PROPOSAL.md",
+    "OriginalSha256": "3a79f5e01ac155502ce710ce6c518a13e54f3e546faaeeed85e07fb3e217df8d",
+    "Bytes": 8890,
+    "ArchivedSha256": "89cb976a6c6a941e9d40a7f9be0c861c4778523ef4f453c110e5c06aa8faa1b6"
+  },
+  {
+    "SourceRelative": ".staging/fusionlab-proposal/tracebility-doc/TASK-010-APPLICATION-DRIVEN-LEARNING-PROPOSAL.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/fusionlab-proposal/tracebility-doc/TASK-010-APPLICATION-DRIVEN-LEARNING-PROPOSAL.md",
+    "OriginalSha256": "c2823b7ec2b3349c144d63cbee49ba1ca9d9e81755cb92873588627b39412a04",
+    "Bytes": 3020,
+    "ArchivedSha256": "63f34903adb706055937b7296f250b212b464c5f56d69da549032db72d45346c"
+  },
+  {
+    "SourceRelative": ".staging/ipfusionhub-local-learning/.gitignore",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/ipfusionhub-local-learning/.gitignore",
+    "OriginalSha256": "3452d545d8abe56f11fe43e1b1e695fc231157232ae4feae3978626a36559e34",
+    "Bytes": 627,
+    "ArchivedSha256": "3452d545d8abe56f11fe43e1b1e695fc231157232ae4feae3978626a36559e34"
+  },
+  {
+    "SourceRelative": ".staging/ipfusionhub-local-learning/README.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/ipfusionhub-local-learning/README.md",
+    "OriginalSha256": "bbd4c319f855fc016f0ed0596de824fd7069cbe5f034d5319c877b4cd812120b",
+    "Bytes": 1169,
+    "ArchivedSha256": "cae5b0a7c582eb23bd0c4a114ed17ee54d50a786d7c78a76d83545d7bdcd6cff"
+  },
+  {
+    "SourceRelative": ".staging/ipfusionhub-local-learning/repair-task-links.ps1",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/ipfusionhub-local-learning/repair-task-links.ps1",
+    "OriginalSha256": "50ad627596ae9ac5dfaff371ee0fe46e5808988310311e8d39d6792d704e34ae",
+    "Bytes": 3886,
+    "ArchivedSha256": "50ad627596ae9ac5dfaff371ee0fe46e5808988310311e8d39d6792d704e34ae"
+  },
+  {
+    "SourceRelative": ".staging/ipfusionhub-local-learning/tracebility-doc/0) task.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/ipfusionhub-local-learning/tracebility-doc/0) task.md",
+    "OriginalSha256": "7c99c6ff1256357d2037e9127639698ebf232c2e7be6a7480e3f18659c9dc41f",
+    "Bytes": 568,
+    "ArchivedSha256": "8772a73a6c5a83597a83a121c512ac54ef55f1f5315688eeb6019757e2712c15"
+  },
+  {
+    "SourceRelative": ".staging/ipfusionhub-local-learning/tracebility-doc/TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/ipfusionhub-local-learning/tracebility-doc/TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md",
+    "OriginalSha256": "037259803ca0256908e95755236f6bdfafae1330612831fee4ec9e9d6263e6b0",
+    "Bytes": 4772,
+    "ArchivedSha256": "a9df84a7c0b2ea2f4fe5eccb141886d2f01685d431726668139ea202c3fea44f"
+  },
+  {
+    "SourceRelative": ".staging/ipfusionhub-local-learning/tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/ipfusionhub-local-learning/tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md",
+    "OriginalSha256": "98ccbfc2bf665c1db7f1804fc56effaeb18a9e1beb9aabf12d28495376e523a9",
+    "Bytes": 7139,
+    "ArchivedSha256": "9a83b6249ca6c6b438e472e04573d21bbe2c83f82991ca10c5f50966374c4cd5"
+  },
+  {
+    "SourceRelative": ".staging/ipfusionhub-local-learning/tracebility-doc/tasks.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/ipfusionhub-local-learning/tracebility-doc/tasks.md",
+    "OriginalSha256": "52c2077ddf4e2cc6f976f532f2916a1e50483a64d8fbe708ed3cc0708782afd8",
+    "Bytes": 547,
+    "ArchivedSha256": "729e1a2846b08bb1b7637d5658e6a0ff72f33622f2e48e9febbde772d74c6654"
+  },
+  {
+    "SourceRelative": ".staging/learning-comments/AGENTS.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-comments/AGENTS.md",
+    "OriginalSha256": "8155af07738a29ad72bde4c45f7ed275de11e74a33e4a09db63d36b4c1659283",
+    "Bytes": 1007,
+    "ArchivedSha256": "71ea21e4a4bf94a40841f2686df2e54612210d0b6aa49b024109764878271f67"
+  },
+  {
+    "SourceRelative": ".staging/learning-comments/LEARNING_CODE_STANDARD.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-comments/LEARNING_CODE_STANDARD.md",
+    "OriginalSha256": "2a08c7293aada284c9fe4ae26fc574a693ce5193be53ac085a069cb572e2e0d6",
+    "Bytes": 3355,
+    "ArchivedSha256": "2a08c7293aada284c9fe4ae26fc574a693ce5193be53ac085a069cb572e2e0d6"
+  },
+  {
+    "SourceRelative": ".staging/learning-comments/README.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-comments/README.md",
+    "OriginalSha256": "c23c1e94a6dfc4ba3a19550376992f205057297ac0942d68bb615e6a4539340d",
+    "Bytes": 1483,
+    "ArchivedSha256": "76c0ff4d06e7f72ec88ff1b804728e329bd3c526a3cf267c9975f5b3d52bd88b"
+  },
+  {
+    "SourceRelative": ".staging/learning-comments/labs/stage-01-terraform/LOCK_FILE_GUIDE.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-comments/labs/stage-01-terraform/LOCK_FILE_GUIDE.md",
+    "OriginalSha256": "3d6474567c0d0f03c3b63b29efab9e08c590251ec62467cc378bd4dcb7d21558",
+    "Bytes": 2056,
+    "ArchivedSha256": "d115fcece65acb6cb81beba351bb03fc18e927b872e1747f2f800b192d11c63a"
+  },
+  {
+    "SourceRelative": ".staging/learning-comments/labs/stage-01-terraform/main.tf",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-comments/labs/stage-01-terraform/main.tf",
+    "OriginalSha256": "57818cbfee05e0d6e0cb4008b81617079afe4b6118ec18dc389c47fafcfddb66",
+    "Bytes": 2080,
+    "ArchivedSha256": "57818cbfee05e0d6e0cb4008b81617079afe4b6118ec18dc389c47fafcfddb66"
+  },
+  {
+    "SourceRelative": ".staging/learning-comments/labs/stage-01-terraform/outputs.tf",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-comments/labs/stage-01-terraform/outputs.tf",
+    "OriginalSha256": "7a31bad6b30739771f64103c8845a929dcad6fe8766291fde2bdd09ec1636e9c",
+    "Bytes": 1351,
+    "ArchivedSha256": "7a31bad6b30739771f64103c8845a929dcad6fe8766291fde2bdd09ec1636e9c"
+  },
+  {
+    "SourceRelative": ".staging/learning-comments/labs/stage-01-terraform/README.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-comments/labs/stage-01-terraform/README.md",
+    "OriginalSha256": "b8b844d9112e0893449014833f261b68bf43f9df3e07c82682a57675557f69d5",
+    "Bytes": 8118,
+    "ArchivedSha256": "6a8710d672d2d7a3e6e25cf758db95364dbc2da18ec892addc0f5fa1808198c0"
+  },
+  {
+    "SourceRelative": ".staging/learning-comments/labs/stage-01-terraform/variables.tf",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-comments/labs/stage-01-terraform/variables.tf",
+    "OriginalSha256": "0f7b0bbc311336834d20d40c15cb243212886503deca867ffeb0d47fda4a99a7",
+    "Bytes": 773,
+    "ArchivedSha256": "0f7b0bbc311336834d20d40c15cb243212886503deca867ffeb0d47fda4a99a7"
+  },
+  {
+    "SourceRelative": ".staging/learning-comments/labs/stage-01-terraform/versions.tf",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-comments/labs/stage-01-terraform/versions.tf",
+    "OriginalSha256": "eb96e7afa627f2d0c461c0eef6300c876485ec401da41cee7a9fb7026a056bb7",
+    "Bytes": 1092,
+    "ArchivedSha256": "eb96e7afa627f2d0c461c0eef6300c876485ec401da41cee7a9fb7026a056bb7"
+  },
+  {
+    "SourceRelative": ".staging/learning-comments/tracebility-doc/0) task.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-comments/tracebility-doc/0) task.md",
+    "OriginalSha256": "46e45637eb8fed820e81fa843d013fc1749b0357ea7b990089f576af84175f7a",
+    "Bytes": 1099,
+    "ArchivedSha256": "175effdea6264e344004440547e9df08db6accb9d07cc83222ab2241b2e8b3c2"
+  },
+  {
+    "SourceRelative": ".staging/learning-comments/tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-comments/tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+    "OriginalSha256": "aeefa1456bbb355910a6e3e7e83a110e03281f9cfc50dd134168eca31c31b771",
+    "Bytes": 6415,
+    "ArchivedSha256": "b311fc26a26e649a58c9bb1105fe55c93a145b680e52087076463b46c31c7c63"
+  },
+  {
+    "SourceRelative": ".staging/learning-comments/tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-comments/tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+    "OriginalSha256": "36f13518f34f59c16ca25f0bf55ef5f19461277628689b968ca395b8535a3056",
+    "Bytes": 3803,
+    "ArchivedSha256": "741b9fda13dd4d886f11da163fe8b5a32128bb7b265c700d4ce856016bc9cb9f"
+  },
+  {
+    "SourceRelative": ".staging/learning-goals/README.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-goals/README.md",
+    "OriginalSha256": "8b0765427eb6d0249f1922bae41eb2c5ef8871b76b5a6b3132691b4e3f11fb1e",
+    "Bytes": 1276,
+    "ArchivedSha256": "65813a6b72b46ddf819db784a325bbaa2238b135624e803f644c894c316e6bdd"
+  },
+  {
+    "SourceRelative": ".staging/learning-goals/Goal/0) goals.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-goals/Goal/0) goals.md",
+    "OriginalSha256": "b5f7e2f541892d2a54175e6142f3731a06f449f5d381b092e5a68d4c5308372f",
+    "Bytes": 3130,
+    "ArchivedSha256": "e3616cd482cd1aedfdedf5aabfac02f02b614c2127b2a7bbe6ce1fbf601643ab"
+  },
+  {
+    "SourceRelative": ".staging/learning-goals/Goal/LEARNING_PLAN.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-goals/Goal/LEARNING_PLAN.md",
+    "OriginalSha256": "7f9e3bfb4088f7ae4f2b380e74cb054e41f0b2567f57876c0acafb5688f4353f",
+    "Bytes": 17662,
+    "ArchivedSha256": "659b6a84320bc40f25dbfa1d58557897cba6e00f0cc1098624590e5fa0f5f1e3"
+  },
+  {
+    "SourceRelative": ".staging/learning-goals/Goal/STAGE-00-WORKSTATION-AND-CLUSTER.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-00-WORKSTATION-AND-CLUSTER.md",
+    "OriginalSha256": "822223aa12d90c4550aeabff357859d23d3c20fed247ba17d0d433753b8e19c4",
+    "Bytes": 2116,
+    "ArchivedSha256": "0efe86b91df90e31fd4c21ea3709231f8552b2f89ab2de1e171747d4b9a3b593"
+  },
+  {
+    "SourceRelative": ".staging/learning-goals/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+    "OriginalSha256": "9cc38c232605509644c842455d12c9a1f088b3c92e1c6b592cec11a7524f6bf7",
+    "Bytes": 1534,
+    "ArchivedSha256": "f99c23e1e287e9d9ec18fc61638c7e9366b1dc81cd05793162b4b5ac26051d3a"
+  },
+  {
+    "SourceRelative": ".staging/learning-goals/Goal/STAGE-02-TERRAGRUNT-FUNDAMENTALS.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-02-TERRAGRUNT-FUNDAMENTALS.md",
+    "OriginalSha256": "d363cc6bce9b1cd59a3bbe49e768920fde95ff69029980105431a3667d4272e2",
+    "Bytes": 1457,
+    "ArchivedSha256": "8060ea76f01c42d25e2cabd190f5cdb365cb158fa5b364bc6ee52796916ef761"
+  },
+  {
+    "SourceRelative": ".staging/learning-goals/Goal/STAGE-03-DOCKER-AND-KUBERNETES-APPS.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-03-DOCKER-AND-KUBERNETES-APPS.md",
+    "OriginalSha256": "3cd5a216261ae509b1f79f3549c6d4e493bd21332c432ab6341febda44705286",
+    "Bytes": 1704,
+    "ArchivedSha256": "b1d03d8edcc2785469c423f2ae52008b3eb9fa04c23997debf79b0737be4aebf"
+  },
+  {
+    "SourceRelative": ".staging/learning-goals/Goal/STAGE-04-KUSTOMIZE-AND-CONFIGURATION.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-04-KUSTOMIZE-AND-CONFIGURATION.md",
+    "OriginalSha256": "45ca1dbeb25ab4d611c420fc177a3eb78a7946c0ec4a484c599a032837a3e1c9",
+    "Bytes": 1379,
+    "ArchivedSha256": "8a1642f52b96b651576e6f5f5c0146d8a8373529177c7f2edabd78dee72437ae"
+  },
+  {
+    "SourceRelative": ".staging/learning-goals/Goal/STAGE-05-HELM-BASICS.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-05-HELM-BASICS.md",
+    "OriginalSha256": "a8f1336c0043a1872d79e887250537fb5a3ab7587e681de42624e0f8dacba3b4",
+    "Bytes": 1253,
+    "ArchivedSha256": "f79b6d9c4b2babce6899e92a0bcc23547c10687931b2ebd741521c82a841f997"
+  },
+  {
+    "SourceRelative": ".staging/learning-goals/Goal/STAGE-06-ARGO-CD-AND-GITOPS.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-06-ARGO-CD-AND-GITOPS.md",
+    "OriginalSha256": "958bc9c97ce2f067957b9bdca926acc85f8930f88ed08f1b48aa210fe6a6244b",
+    "Bytes": 1763,
+    "ArchivedSha256": "e7af4595ca7bf87cd263850ff21f0fea914862254430181338b0147d6f1026b9"
+  },
+  {
+    "SourceRelative": ".staging/learning-goals/Goal/STAGE-07-ISTIO-AND-TRAFFIC.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-07-ISTIO-AND-TRAFFIC.md",
+    "OriginalSha256": "1fb340519c6fa4a1f7095eef9c35886515c012793e080eef609dd64fcd5d4cc1",
+    "Bytes": 1671,
+    "ArchivedSha256": "d7285fef02e0ca38b8043a30828a1e19dd6977c89542e7da5c0aca6a47c6180c"
+  },
+  {
+    "SourceRelative": ".staging/learning-goals/Goal/STAGE-08-IDENTITY-AND-PERSISTENCE.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-08-IDENTITY-AND-PERSISTENCE.md",
+    "OriginalSha256": "bca57517fb4271845a2ef030ddbd51933bf7b4bf2e9db4281d01b21e3e81bf5a",
+    "Bytes": 1515,
+    "ArchivedSha256": "f9e69604c0254026c80189e7249c57d779fbc800f3ce3d3866a4e1f976e85898"
+  },
+  {
+    "SourceRelative": ".staging/learning-goals/Goal/STAGE-09-TLS-AND-OPERATIONS.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-09-TLS-AND-OPERATIONS.md",
+    "OriginalSha256": "cc66a130a79c444e3e179617a3e1dd4008defc6ec2824728b8930c76d658f2f7",
+    "Bytes": 1651,
+    "ArchivedSha256": "0663f0b71892289ce27526187145cedfd53e33d969d8773bad14078013a0dd37"
+  },
+  {
+    "SourceRelative": ".staging/learning-goals/Goal/STAGE-10-OPTIONAL-EXTENSIONS.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-goals/Goal/STAGE-10-OPTIONAL-EXTENSIONS.md",
+    "OriginalSha256": "c547f6696943700c8ed338b4ff314c1da92b38bb970130785e98bd65e686099c",
+    "Bytes": 1644,
+    "ArchivedSha256": "94ea24b51effbb75e4d0fe22f511aa87fc66dc3aea4ade685da3ee0ce1d6a0e0"
+  },
+  {
+    "SourceRelative": ".staging/learning-goals/Knowledge_base/Progressive.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-goals/Knowledge_base/Progressive.md",
+    "OriginalSha256": "f71ed35c65c7a493b9958f452215e82aec3ae71a2b30999b07c657035ce10985",
+    "Bytes": 26887,
+    "ArchivedSha256": "a20c937675660a9607d6d36f200d22456730725261725d2002b108003ac32c6a"
+  },
+  {
+    "SourceRelative": ".staging/learning-goals/tracebility-doc/0) task.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-goals/tracebility-doc/0) task.md",
+    "OriginalSha256": "6fb23e8d9a6b1990a850189ef4992cd67e491144ed7b153023a7769736aa9b52",
+    "Bytes": 754,
+    "ArchivedSha256": "6fb23e8d9a6b1990a850189ef4992cd67e491144ed7b153023a7769736aa9b52"
+  },
+  {
+    "SourceRelative": ".staging/learning-goals/tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-goals/tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+    "OriginalSha256": "14a6978a4323d5909907abb076db763a39dfc4217297aa3e8280e568011580ac",
+    "Bytes": 8783,
+    "ArchivedSha256": "d0e4a6ec6f0de94b90d8ff7abc15732b2c4cd78d8ce7f993ff5a2263f68bd270"
+  },
+  {
+    "SourceRelative": ".staging/learning-goals/tracebility-doc/TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-goals/tracebility-doc/TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md",
+    "OriginalSha256": "69bccb4fe1c46b441d9ad37ffe4bb83752aa7dbf8dbc6d15d31d060c1e89289b",
+    "Bytes": 4782,
+    "ArchivedSha256": "e5d8f501d63f6cea1f44f0abb9b451555758ebaeba2f1ca3e9648705703e0503"
+  },
+  {
+    "SourceRelative": ".staging/learning-goals/tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-goals/tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md",
+    "OriginalSha256": "abbbcee13e73db33976d421cee93eca0e86bec8321481d674dbbeb71f4b15188",
+    "Bytes": 7449,
+    "ArchivedSha256": "1d2a357862ad050b0ee8f26ac447187e6b0ae4efc84b3aaf11ef7fc1b276b49c"
+  },
+  {
+    "SourceRelative": ".staging/learning-goals/tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-goals/tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+    "OriginalSha256": "ab752a8a06b89c380cb88ccb1e1060bace5ac0e0af08656e8153ace46873c44d",
+    "Bytes": 2881,
+    "ArchivedSha256": "6561ce124cbc5259404c6f6dc4dbf2b1532f3f682af4fb2731fdb80c74e02d7c"
+  },
+  {
+    "SourceRelative": ".staging/learning-inspection/.gitignore",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-inspection/.gitignore",
+    "OriginalSha256": "b4b23ea2505f20fe7d0ec36191143d722d6e5b01b11846cc9cdd5fc51dcf47bf",
+    "Bytes": 703,
+    "ArchivedSha256": "b4b23ea2505f20fe7d0ec36191143d722d6e5b01b11846cc9cdd5fc51dcf47bf"
+  },
+  {
+    "SourceRelative": ".staging/learning-inspection/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-inspection/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+    "OriginalSha256": "67bd37bb6417a0a89bf44ea692e7ba4b7457e1253827851e3ef432e3be61811b",
+    "Bytes": 2413,
+    "ArchivedSha256": "cbe0a0d5ab87db1375af1b54cf1058128796d752e865aeea926786f2df21b349"
+  },
+  {
+    "SourceRelative": ".staging/learning-inspection/labs/stage-01-terraform/inspect-generated-files.ps1",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-inspection/labs/stage-01-terraform/inspect-generated-files.ps1",
+    "OriginalSha256": "b98e328767357b7517b8041c9e0c4d142e96510bcebb6df23aa96bd3ccb7af8a",
+    "Bytes": 7881,
+    "ArchivedSha256": "b98e328767357b7517b8041c9e0c4d142e96510bcebb6df23aa96bd3ccb7af8a"
+  },
+  {
+    "SourceRelative": ".staging/learning-inspection/labs/stage-01-terraform/README.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-inspection/labs/stage-01-terraform/README.md",
+    "OriginalSha256": "c4cb7223a49416d4422fd328f24a73dccdb4a7ab5b1248e70191f1a7441cbe89",
+    "Bytes": 8168,
+    "ArchivedSha256": "9c1474367ef0bd463e919abe783e6683aae0e06eb2ecb99bbdc4910c7f56c964"
+  },
+  {
+    "SourceRelative": ".staging/learning-inspection/labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-inspection/labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md",
+    "OriginalSha256": "2a18afdec0cb960eba1dd20625a3afabb53fdda267683425e8c651c51f471449",
+    "Bytes": 4098,
+    "ArchivedSha256": "362bea1a4004d45c8d19e406e1103859f870ab92a132112912e0570c73cd8fd2"
+  },
+  {
+    "SourceRelative": ".staging/learning-inspection/tracebility-doc/0) task.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-inspection/tracebility-doc/0) task.md",
+    "OriginalSha256": "208773374d32cb93d6a2a110495fdaa54c04ee41c11222f6b34dac2596ec329d",
+    "Bytes": 1280,
+    "ArchivedSha256": "096ca51deffb9955c83ae8ca711b52de9db43c58a478117a82605b5f34caa210"
+  },
+  {
+    "SourceRelative": ".staging/learning-inspection/tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-inspection/tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md",
+    "OriginalSha256": "f2593f766cb90dfd3b41785c4a4a731c2f09878b9c5f3bb6b32dc48eddf84e55",
+    "Bytes": 4210,
+    "ArchivedSha256": "513ad3999b10894e6349db7da67135a01b227e83fd16c7502dac8d6ced4684ff"
+  },
+  {
+    "SourceRelative": ".staging/learning-inspection/tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-inspection/tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md",
+    "OriginalSha256": "4a93a5af8a9e3854c342dd67a2968676943c20adf9f8238ad8934a3171079b3e",
+    "Bytes": 3393,
+    "ArchivedSha256": "43bb49cd3240cdeb242eba15a03f85634f0a986625dceab4c2f79a02d5eb5df0"
+  },
+  {
+    "SourceRelative": ".staging/learning-readable-folders/.gitignore",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-readable-folders/.gitignore",
+    "OriginalSha256": "c1af22bde76f1e228eb7172a36aa633a3e49212de8bd1820fa6eaa5e2f4e4f67",
+    "Bytes": 803,
+    "ArchivedSha256": "c1af22bde76f1e228eb7172a36aa633a3e49212de8bd1820fa6eaa5e2f4e4f67"
+  },
+  {
+    "SourceRelative": ".staging/learning-readable-folders/AGENTS.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-readable-folders/AGENTS.md",
+    "OriginalSha256": "3d938a48ee747ed578dd0146ed0e23e2aa89e7a687bb0b37679d9e898186ff77",
+    "Bytes": 2596,
+    "ArchivedSha256": "c216c015dc0bf011086a4f65acdf3ab504662ecfd808f3baf9b55a6247cf665c"
+  },
+  {
+    "SourceRelative": ".staging/learning-readable-folders/LEARNING_CODE_STANDARD.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-readable-folders/LEARNING_CODE_STANDARD.md",
+    "OriginalSha256": "fbdbeca2f8ad2a87ec3a1507e5c48614d835fe802f24ae90f6038ad9e4b1956e",
+    "Bytes": 4433,
+    "ArchivedSha256": "fbdbeca2f8ad2a87ec3a1507e5c48614d835fe802f24ae90f6038ad9e4b1956e"
+  },
+  {
+    "SourceRelative": ".staging/learning-readable-folders/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-readable-folders/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+    "OriginalSha256": "958e33570b6f05487bbc7d43188bdc751fabc85e92f62eaf1553173de813e1ff",
+    "Bytes": 3098,
+    "ArchivedSha256": "2076ca7a32f8f7b6f754c19c8ca8f9393a5cea990896fec5caaae8fa8bd806b8"
+  },
+  {
+    "SourceRelative": ".staging/learning-readable-folders/labs/stage-01-terraform/inspect-generated-files.ps1",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-readable-folders/labs/stage-01-terraform/inspect-generated-files.ps1",
+    "OriginalSha256": "7237cc9c3b9ef24c9d0bd171596f727f9108486af4bb3e424320b73854c7da57",
+    "Bytes": 8931,
+    "ArchivedSha256": "7237cc9c3b9ef24c9d0bd171596f727f9108486af4bb3e424320b73854c7da57"
+  },
+  {
+    "SourceRelative": ".staging/learning-readable-folders/labs/stage-01-terraform/README.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-readable-folders/labs/stage-01-terraform/README.md",
+    "OriginalSha256": "7da44c51ceb959e70fb3e83b7283656528f0a8ac847ebde4cd38759805f80866",
+    "Bytes": 8762,
+    "ArchivedSha256": "adbd5728cc8db22c1060bfadb8202382ea8bfb3b1519c3c1d62fb60bb23f27b7"
+  },
+  {
+    "SourceRelative": ".staging/learning-readable-folders/labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-readable-folders/labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md",
+    "OriginalSha256": "d5a7ad74b0b54551aa872179571dc173918dd512fcc409b02fd180d216dcbd4d",
+    "Bytes": 4476,
+    "ArchivedSha256": "748678436c63a61c6c34179328eb70417fe1b0e9e3e5b02e91fa591d4014efd4"
+  },
+  {
+    "SourceRelative": ".staging/learning-readable-folders/labs/stage-01-terraform/Terraform Teacher.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-readable-folders/labs/stage-01-terraform/Terraform Teacher.md",
+    "OriginalSha256": "4831ec552ade9fb95046ead29606dc78d0aae3d94497dbbd865e9ad999468e92",
+    "Bytes": 27538,
+    "ArchivedSha256": "a81bf86d0a85d9cf2c39d7f61dd0d3c69388954040acdcab8c520c4e4bb0ef5d"
+  },
+  {
+    "SourceRelative": ".staging/learning-readable-folders/tracebility-doc/0) task.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-readable-folders/tracebility-doc/0) task.md",
+    "OriginalSha256": "2a447b1843483841764c3b89a006d41fa614620d4854cfb2183560a1a523582a",
+    "Bytes": 1647,
+    "ArchivedSha256": "427444eedc61a2656148343ae21251b4c8bfcd28ca421162f49632f2ec1ea9b6"
+  },
+  {
+    "SourceRelative": ".staging/learning-readable-folders/tracebility-doc/TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-readable-folders/tracebility-doc/TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md",
+    "OriginalSha256": "1faf878cc8c0027624c142b5cc2cd6ca087b8a212a8203554151eb275d7ba8bd",
+    "Bytes": 3276,
+    "ArchivedSha256": "09324410d5a013ec73d191bcc5ac40e822a9ebddd07406d97d3d395421727a6b"
+  },
+  {
+    "SourceRelative": ".staging/learning-readable-folders/tracebility-doc/TASK-009-PREPARE-READABLE-FILES-AUTOMATICALLY.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-readable-folders/tracebility-doc/TASK-009-PREPARE-READABLE-FILES-AUTOMATICALLY.md",
+    "OriginalSha256": "6d713444e94d5e690e1c185049d796cdaf7f6988af433be820bd2892c9d44893",
+    "Bytes": 3755,
+    "ArchivedSha256": "6429e7deeee959e6741714204615047f0769739b207dbd59a2da1ae2feaa585e"
+  },
+  {
+    "SourceRelative": ".staging/learning-stage1/execute-lifecycle.ps1",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-stage1/execute-lifecycle.ps1",
+    "OriginalSha256": "785881f6481573d47b6012a059bec11823cc7eebbff23b0e6f8a9a214ca2e608",
+    "Bytes": 4976,
+    "ArchivedSha256": "785881f6481573d47b6012a059bec11823cc7eebbff23b0e6f8a9a214ca2e608"
+  },
+  {
+    "SourceRelative": ".staging/learning-stage1/README.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-stage1/README.md",
+    "OriginalSha256": "2c9db86b2ceb7f775c2709562bf53ca3db5a8448ef624f6d3acf11ccc60aa988",
+    "Bytes": 1396,
+    "ArchivedSha256": "ece2e1cdeb6522d3561c4cd511499097e2bb660306edaafbc98f7ffb196bac32"
+  },
+  {
+    "SourceRelative": ".staging/learning-stage1/Goal/0) goals.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/0) goals.md",
+    "OriginalSha256": "98e73065d0123104150ca6153674f9e435f3e8db32e2131ea481a7c74be8800e",
+    "Bytes": 3426,
+    "ArchivedSha256": "97479567c260f4954527909bf36076e635b280e6654bbec04dc4f316dfc710b6"
+  },
+  {
+    "SourceRelative": ".staging/learning-stage1/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-stage1/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+    "OriginalSha256": "29cfaeaeebd11b97213dda7f68456a551ee1b17d037f8298f5665e7ef56ce145",
+    "Bytes": 1934,
+    "ArchivedSha256": "16d1a42ab416072c3b51133b857606b76c21ee38354f6f427dccc850d78f190b"
+  },
+  {
+    "SourceRelative": ".staging/learning-stage1/labs/stage-01-terraform/main.tf",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-stage1/labs/stage-01-terraform/main.tf",
+    "OriginalSha256": "835bfa8dfb1b4e5c2d492591735017d8249e013b28b0d9c0dc0835d2a64de8b5",
+    "Bytes": 328,
+    "ArchivedSha256": "835bfa8dfb1b4e5c2d492591735017d8249e013b28b0d9c0dc0835d2a64de8b5"
+  },
+  {
+    "SourceRelative": ".staging/learning-stage1/labs/stage-01-terraform/outputs.tf",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-stage1/labs/stage-01-terraform/outputs.tf",
+    "OriginalSha256": "d7dc7ddcbade79a2f7b6b763cb9ca4112d23b2971faed9030ee1813c59be58d7",
+    "Bytes": 423,
+    "ArchivedSha256": "d7dc7ddcbade79a2f7b6b763cb9ca4112d23b2971faed9030ee1813c59be58d7"
+  },
+  {
+    "SourceRelative": ".staging/learning-stage1/labs/stage-01-terraform/README.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-stage1/labs/stage-01-terraform/README.md",
+    "OriginalSha256": "fc02d6bba018c678162c8fff841ae9c1790f684e700e6b82743344d87e405276",
+    "Bytes": 5814,
+    "ArchivedSha256": "c2d955bb183d1063548c6a995f674d2e065c57e7df6237f363c348d0ade65dc3"
+  },
+  {
+    "SourceRelative": ".staging/learning-stage1/labs/stage-01-terraform/variables.tf",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-stage1/labs/stage-01-terraform/variables.tf",
+    "OriginalSha256": "706ee27e51e87ff8f1a88344dfdcaa5866c34600260a9991db329cc2a67786b5",
+    "Bytes": 200,
+    "ArchivedSha256": "706ee27e51e87ff8f1a88344dfdcaa5866c34600260a9991db329cc2a67786b5"
+  },
+  {
+    "SourceRelative": ".staging/learning-stage1/labs/stage-01-terraform/versions.tf",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-stage1/labs/stage-01-terraform/versions.tf",
+    "OriginalSha256": "229d53fc7c90b7e22dbab3368270bdb6ae1ca7f67af88f185a133e45291e5ff6",
+    "Bytes": 164,
+    "ArchivedSha256": "229d53fc7c90b7e22dbab3368270bdb6ae1ca7f67af88f185a133e45291e5ff6"
+  },
+  {
+    "SourceRelative": ".staging/learning-stage1/tracebility-doc/0) task.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-stage1/tracebility-doc/0) task.md",
+    "OriginalSha256": "6d0ca768be3f033b4e323b42c2de437cde876187c469ded5b0c7d5e50f08f0f3",
+    "Bytes": 934,
+    "ArchivedSha256": "b14dae05d362801ebfc8dc39a8ae84013260d62d844b165c79c86e5a475458ca"
+  },
+  {
+    "SourceRelative": ".staging/learning-stage1/tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-stage1/tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md",
+    "OriginalSha256": "9e7339cfaf850e3b14b88a49a9942105be986911ec083ede8396f9f36020bd3c",
+    "Bytes": 3266,
+    "ArchivedSha256": "e9831cc7cf813a09a18631a03c1761cacd432ed0a35cb4c9eb78d73763f207bc"
+  },
+  {
+    "SourceRelative": ".staging/learning-stage1/tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-stage1/tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md",
+    "OriginalSha256": "f497d2dcb38be8832f82812f48e85b7c327b92ddc7ef4d993821b409c4f7f712",
+    "Bytes": 6091,
+    "ArchivedSha256": "e04fd7f352fdbc39992124b133d5a7a01b4962035b09a3cb65523f2161707ad7"
+  },
+  {
+    "SourceRelative": ".staging/learning-teacher/AGENTS.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-teacher/AGENTS.md",
+    "OriginalSha256": "cc6eeed3da21503a9cb480448759b51f1dc89eff3cfa0d928ed804f496ba7396",
+    "Bytes": 1712,
+    "ArchivedSha256": "cc6eeed3da21503a9cb480448759b51f1dc89eff3cfa0d928ed804f496ba7396"
+  },
+  {
+    "SourceRelative": ".staging/learning-teacher/LEARNING_CODE_STANDARD.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-teacher/LEARNING_CODE_STANDARD.md",
+    "OriginalSha256": "c2dc600994fcdfa250eb25dc7cc8640087e472110549e9bfc37a98c58af16633",
+    "Bytes": 3962,
+    "ArchivedSha256": "c2dc600994fcdfa250eb25dc7cc8640087e472110549e9bfc37a98c58af16633"
+  },
+  {
+    "SourceRelative": ".staging/learning-teacher/README.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-teacher/README.md",
+    "OriginalSha256": "cf04e32d60dfaccfc8bd94fff5187c4ac88727b736ef9965553129c590c77576",
+    "Bytes": 1596,
+    "ArchivedSha256": "8d249bbdbb166881ed4d44c0c6df3a42e66e29d50ddba22511fa6ab984fd6e6b"
+  },
+  {
+    "SourceRelative": ".staging/learning-teacher/Goal/0) goals.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/0) goals.md",
+    "OriginalSha256": "8f3e4b6641b95555bc376e14dc11a03d9c3d245ad7f7bba53cae7ee4404283eb",
+    "Bytes": 3689,
+    "ArchivedSha256": "530bca9a1d61dc4996f4fa9ea93380e5027bb962b1e687e32e13133088ac8799"
+  },
+  {
+    "SourceRelative": ".staging/learning-teacher/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-teacher/Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md",
+    "OriginalSha256": "56715ae7e7ca71d3dde51304204d37cb41f3e5e79bc4f4c199e5fab37869b775",
+    "Bytes": 2744,
+    "ArchivedSha256": "5745c143b63dc585f186df23f85adad3d2f0677049cad300783d4af58b98c8c9"
+  },
+  {
+    "SourceRelative": ".staging/learning-teacher/labs/stage-01-terraform/README.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/README.md",
+    "OriginalSha256": "f2ad9748e0f5935dd138b2a83dc0506396c9f7eea2ec3208b5f9749c617879df",
+    "Bytes": 8423,
+    "ArchivedSha256": "ecd7cecd8cb8fff2c63fa1c7d0edaa5dbe542b62bd349d6732bdfb335ff59ef1"
+  },
+  {
+    "SourceRelative": ".staging/learning-teacher/labs/stage-01-terraform/Terraform Teacher.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-teacher/labs/stage-01-terraform/Terraform Teacher.md",
+    "OriginalSha256": "f159d4b074d6400cbb68a8c5631c2d51fca730b24ba96827e135500df826f224",
+    "Bytes": 27165,
+    "ArchivedSha256": "4d445570b63fc50e03dfdce23204284544abefe83c126888b0d9af199c79b9f0"
+  },
+  {
+    "SourceRelative": ".staging/learning-teacher/tracebility-doc/0) task.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-teacher/tracebility-doc/0) task.md",
+    "OriginalSha256": "a68a9b7512414b85ad7c18148a0d16a018eb50376c91b0e7542ada29a95fe395",
+    "Bytes": 1453,
+    "ArchivedSha256": "957b789a280ba0cccdd16ef0c27abd4c3fff1e0bb80b53db94a92626855d3433"
+  },
+  {
+    "SourceRelative": ".staging/learning-teacher/tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-teacher/tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md",
+    "OriginalSha256": "40eda9a72ca36f54d17ac2ad9630475dcacbf6bff786b53a2a08b0f76637757e",
+    "Bytes": 3766,
+    "ArchivedSha256": "7ea5bbcc7d5631e3fb75873ac3264fc1071e0d73765e04810a9368436c614e61"
+  },
+  {
+    "SourceRelative": ".staging/learning-teacher/tracebility-doc/TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/learning-teacher/tracebility-doc/TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md",
+    "OriginalSha256": "9234c93e4b6505fb974a176fef2ada1f1f228d1275ad8d6969600e786ae45c2b",
+    "Bytes": 2915,
+    "ArchivedSha256": "63700c9ec2dc5533943deae4182cc5a91fd316fa110c8fef654034a6afbc6bd6"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/prepare-update.ps1",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/prepare-update.ps1",
+    "OriginalSha256": "b43bb716b772fe6a5dde2a83e6f1d774bec44971ab1c36578f609e4a41f028f1",
+    "Bytes": 18308,
+    "ArchivedSha256": "b43bb716b772fe6a5dde2a83e6f1d774bec44971ab1c36578f609e4a41f028f1"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/AGENTS.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/AGENTS.md",
+    "OriginalSha256": "ea971d311a0fc84faaca1d8a506590670365b5a3dce007ebf8ea3c178032101b",
+    "Bytes": 3341,
+    "ArchivedSha256": "3bfbb5a6c325598f0f33e688d0d73eb30e3fb68b1e89ae25631047191ed92c9c"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/LEARNING_CODE_STANDARD.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/LEARNING_CODE_STANDARD.md",
+    "OriginalSha256": "bfb1bbf2f300182d947086fc00d5efdc4e21bd5c44edc2edb0baa7c58ab20a33",
+    "Bytes": 4971,
+    "ArchivedSha256": "bfb1bbf2f300182d947086fc00d5efdc4e21bd5c44edc2edb0baa7c58ab20a33"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/Goal/LEARNING_PLAN.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/Goal/LEARNING_PLAN.md",
+    "OriginalSha256": "85669f795671ae15de1cdd3350d2a0cce0e1c09de012ac4b37a2b93b1c6f73fe",
+    "Bytes": 17679,
+    "ArchivedSha256": "b3462b169a8f0eb6e010b3f20584d0969ac2d510437551c6918dbaaa11608db0"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/Goal/ORDER-PROCESSING-APPLICATION-LEARNING-PROPOSAL.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/Goal/ORDER-PROCESSING-APPLICATION-LEARNING-PROPOSAL.md",
+    "OriginalSha256": "c1d2d93aa5d0aced16074232ba32b673dcf4bf7aedba56302cf476a5d54b9145",
+    "Bytes": 11502,
+    "ArchivedSha256": "292f37e36482ac3df4ae9e8411c90f4043001b51be4ddddc9210a3aab312f015"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/Knowledge_base/2nd KT video+ portal images.txt",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/Knowledge_base/2nd KT video+ portal images.txt",
+    "OriginalSha256": "a13109c1ad1d34e09ac8bd0d87b42a9f1aac1c745af77f3f8cbc079719326bb0",
+    "Bytes": 29007,
+    "ArchivedSha256": "a13109c1ad1d34e09ac8bd0d87b42a9f1aac1c745af77f3f8cbc079719326bb0"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/Knowledge_base/Argocdsetup.txt",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/Knowledge_base/Argocdsetup.txt",
+    "OriginalSha256": "aef7cd7016b33315142becae042a243781a8a5ae493ee8c92a553166924a1c85",
+    "Bytes": 44459,
+    "ArchivedSha256": "aef7cd7016b33315142becae042a243781a8a5ae493ee8c92a553166924a1c85"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/Knowledge_base/Cluster aks-platform-nonprod-westus.txt",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/Knowledge_base/Cluster aks-platform-nonprod-westus.txt",
+    "OriginalSha256": "aa7e2b5f6a4bc4b45dfad85ec7cf398355d8f81f5de69967b4fa206dcd4986e2",
+    "Bytes": 12816,
+    "ArchivedSha256": "aa7e2b5f6a4bc4b45dfad85ec7cf398355d8f81f5de69967b4fa206dcd4986e2"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/Knowledge_base/Current system knowledge graph(16-9-26).txt",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/Knowledge_base/Current system knowledge graph(16-9-26).txt",
+    "OriginalSha256": "262b43866f9b35e046a48770f745b78d61f31c55b43c2622a6a341efba0a49db",
+    "Bytes": 1820,
+    "ArchivedSha256": "262b43866f9b35e046a48770f745b78d61f31c55b43c2622a6a341efba0a49db"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/Knowledge_base/Githubworkflow setup in modgitops.txt",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/Knowledge_base/Githubworkflow setup in modgitops.txt",
+    "OriginalSha256": "5ee981d11c776358e376a5e84028d449bfb3c2d58c7b6069439cae2d06403932",
+    "Bytes": 68257,
+    "ArchivedSha256": "5ee981d11c776358e376a5e84028d449bfb3c2d58c7b6069439cae2d06403932"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/Knowledge_base/ke-platform-project-knowledge-base.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/Knowledge_base/ke-platform-project-knowledge-base.md",
+    "OriginalSha256": "d2ab5e50e5c58fba28ed8caef5368c67afc7dc0a47d42a6fefdf8929e0dbe2e5",
+    "Bytes": 118294,
+    "ArchivedSha256": "d2ab5e50e5c58fba28ed8caef5368c67afc7dc0a47d42a6fefdf8929e0dbe2e5"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/Knowledge_base/KT Chat conversation.txt",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/Knowledge_base/KT Chat conversation.txt",
+    "OriginalSha256": "4ada68ed0a2d8226144a77004d16e71ee443299d6c748464cd31f6699bd26faa",
+    "Bytes": 90603,
+    "ArchivedSha256": "4ada68ed0a2d8226144a77004d16e71ee443299d6c748464cd31f6699bd26faa"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/Knowledge_base/KT CHAT whole.txt",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/Knowledge_base/KT CHAT whole.txt",
+    "OriginalSha256": "0efa8aa553dfd4c33213e962be1db17a05cd6943688a852e5e6d9b2405668d0a",
+    "Bytes": 81055,
+    "ArchivedSha256": "0efa8aa553dfd4c33213e962be1db17a05cd6943688a852e5e6d9b2405668d0a"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/Knowledge_base/order-processing-local-platform.zip",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/Knowledge_base/order-processing-local-platform.zip",
+    "OriginalSha256": "25e9d34308a207a37f748ec1ad5ab5d33d4753bae6abb08a2d74c2d75d269c04",
+    "Bytes": 21578,
+    "ArchivedSha256": "25e9d34308a207a37f748ec1ad5ab5d33d4753bae6abb08a2d74c2d75d269c04"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/Knowledge_base/Progressive.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/Knowledge_base/Progressive.md",
+    "OriginalSha256": "ec96ba4fe1a578c8576c2035ada72ddd0a4a76a0eefdde9cfb30148c646fca82",
+    "Bytes": 27102,
+    "ArchivedSha256": "0b12624f9ea2974effdd53ac80a577773bbab92b17c6f793d2130057b1ae03aa"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/Knowledge_base/README.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/Knowledge_base/README.md",
+    "OriginalSha256": "6997026a5d7a6894332ff72014614e573c49cf4abbfdc8e6c02e9a7a7a3b55fd",
+    "Bytes": 7701,
+    "ArchivedSha256": "6997026a5d7a6894332ff72014614e573c49cf4abbfdc8e6c02e9a7a7a3b55fd"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/Knowledge_base/Readme.txt",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/Knowledge_base/Readme.txt",
+    "OriginalSha256": "82e35c4c9f927aee073c3beba241ecfe9f91982bc101d6d9ac4516f7c3ed77bc",
+    "Bytes": 13353,
+    "ArchivedSha256": "82e35c4c9f927aee073c3beba241ecfe9f91982bc101d6d9ac4516f7c3ed77bc"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/Knowledge_base/Terraform setup Terragrunt file.txt",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/Knowledge_base/Terraform setup Terragrunt file.txt",
+    "OriginalSha256": "305772fa47bcd1d335dbbf8cdf14c8d01f4d44c616f6915b01e20047ed712a95",
+    "Bytes": 56096,
+    "ArchivedSha256": "305772fa47bcd1d335dbbf8cdf14c8d01f4d44c616f6915b01e20047ed712a95"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/labs/stage-01-terraform/README.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/README.md",
+    "OriginalSha256": "025b520f645d2dc5a6a7860235a46f05687adf83ed6579a99c8efc5c630cedf4",
+    "Bytes": 8774,
+    "ArchivedSha256": "b36b995b9825384b2791af10a568bcfdc9ecfbc44a1c7c00945cb19b22565e44"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/labs/stage-01-terraform/Terraform Teacher.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/labs/stage-01-terraform/Terraform Teacher.md",
+    "OriginalSha256": "9f6d09929d1936aa9da0be7bd346c95f92768ddec6a3c37d98b85280cb2009c1",
+    "Bytes": 29707,
+    "ArchivedSha256": "c166f910b4c129595b2afbe2549930c61123957cfd2c37c6ccec8d92702607dd"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/tracebility-doc/0) task.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/0) task.md",
+    "OriginalSha256": "c307bde08f068237aa7c3f5ae30c3235fcd365143b6bfce9a5360b1bb9e41e7f",
+    "Bytes": 2023,
+    "ArchivedSha256": "1aade9892a2508e4e682c9e94fd9275d06ef3175e09dea67eba04bf1243dfaaa"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md",
+    "OriginalSha256": "9e77b5793658577200a9ca23a751798d98e552f1b21bd4bf97f1b80c7620fe31",
+    "Bytes": 8727,
+    "ArchivedSha256": "79cc596c9cd70a5d50028a6969f5a36cd1b9d6797eb4605c703e155af016be38"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/tracebility-doc/TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md",
+    "OriginalSha256": "162cbf496e8fbc33fff4384decf32aaac2df81162c7455332352d26e8eab411a",
+    "Bytes": 4766,
+    "ArchivedSha256": "2783b7960339ccec30acd45b661edfbf0627fb14f9556162f6d3eb906fc082a9"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/tracebility-doc/TASK-010-APPLICATION-DRIVEN-LEARNING-PROPOSAL.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/TASK-010-APPLICATION-DRIVEN-LEARNING-PROPOSAL.md",
+    "OriginalSha256": "53bcdb49421b82475c96062d2813c332c34bc169d82b27f9fa0e0cd248e82967",
+    "Bytes": 3609,
+    "ArchivedSha256": "dc37b75299bb2a90f4c57e38edb433919c2869593f6596509957483db52c1d8e"
+  },
+  {
+    "SourceRelative": ".staging/order-lab-update/files/tracebility-doc/TASK-011-LEARNING-DIAGRAMS-AND-PROJECT-NAMES.md",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/order-lab-update/files/tracebility-doc/TASK-011-LEARNING-DIAGRAMS-AND-PROJECT-NAMES.md",
+    "OriginalSha256": "01cc1bf535d2382cf51e517c00a5b99479bdf7b6795db57c6828c614d1a97278",
+    "Bytes": 3430,
+    "ArchivedSha256": "470f79cf20af7c65c2c53654ffc4d0476cc9177389d65efa17fde4baa822eed0"
+  },
+  {
+    "SourceRelative": ".staging/readable-state-only-check/inspect-generated-files.ps1",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/readable-state-only-check/inspect-generated-files.ps1",
+    "OriginalSha256": "7237cc9c3b9ef24c9d0bd171596f727f9108486af4bb3e424320b73854c7da57",
+    "Bytes": 8931,
+    "ArchivedSha256": "7237cc9c3b9ef24c9d0bd171596f727f9108486af4bb3e424320b73854c7da57"
+  },
+  {
+    "SourceRelative": ".staging/readable-state-only-check/terraform.tfstate",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/readable-state-only-check/terraform.tfstate",
+    "OriginalSha256": "a6d950a5b75e2897c68bb4c5675066697247f3ed7d840ee1b9e83fff65acb2d0",
+    "Bytes": 181,
+    "ArchivedSha256": "a6d950a5b75e2897c68bb4c5675066697247f3ed7d840ee1b9e83fff65acb2d0"
+  },
+  {
+    "SourceRelative": ".staging/readable-state-only-check/Readable State Files/terraform.tfstate.explained.jsonc",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/readable-state-only-check/Readable State Files/terraform.tfstate.explained.jsonc",
+    "OriginalSha256": "32560f17629f50892811e97267653b60ccf67f25301d3922080ce81a8c69d2cf",
+    "Bytes": 1101,
+    "ArchivedSha256": "32560f17629f50892811e97267653b60ccf67f25301d3922080ce81a8c69d2cf"
+  },
+  {
+    "SourceRelative": ".staging/readable-state-only-check/Readable State Files/terraform.tfstate.txt",
+    "DestinationRelative": "archive/learning-preparation/workspace-staging/readable-state-only-check/Readable State Files/terraform.tfstate.txt",
+    "OriginalSha256": "c03f1b87ffba94d22f9744b5721d2e71ebf5d44bd0194ffcf5e08a71b3a22543",
+    "Bytes": 228,
+    "ArchivedSha256": "c03f1b87ffba94d22f9744b5721d2e71ebf5d44bd0194ffcf5e08a71b3a22543"
+  }
+]

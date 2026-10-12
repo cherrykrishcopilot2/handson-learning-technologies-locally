@@ -1,0 +1,210 @@
+[
+  {
+    "SourceRelative": "localstack-doc-staging/compose.yaml",
+    "DestinationRelative": "archive/learning-preparation/localstack-doc-staging/compose.yaml",
+    "OriginalSha256": "5a15f9789a2b733763d1b1b8edc2639e5f2ceeb59dcf21e3be5b7075660aca49",
+    "Bytes": 1407,
+    "GeneratedCache": false,
+    "ArchivedSha256": "5a15f9789a2b733763d1b1b8edc2639e5f2ceeb59dcf21e3be5b7075660aca49"
+  },
+  {
+    "SourceRelative": "localstack-doc-staging/install-lstk.ps1",
+    "DestinationRelative": "archive/learning-preparation/localstack-doc-staging/install-lstk.ps1",
+    "OriginalSha256": "beb3af645921d1e5bccf4c1961009c83788df5353ac03b06bfa04db1db16ba1a",
+    "Bytes": 2623,
+    "GeneratedCache": false,
+    "ArchivedSha256": "beb3af645921d1e5bccf4c1961009c83788df5353ac03b06bfa04db1db16ba1a"
+  },
+  {
+    "SourceRelative": "localstack-doc-staging/LocalStack Teacher.md",
+    "DestinationRelative": "archive/learning-preparation/localstack-doc-staging/LocalStack Teacher.md",
+    "OriginalSha256": "fcfcff8945ef23058e56ece031eea08096c31cf8bcefca4f5915a4d6fd1a6d7b",
+    "Bytes": 9357,
+    "GeneratedCache": false,
+    "ArchivedSha256": "fcfcff8945ef23058e56ece031eea08096c31cf8bcefca4f5915a4d6fd1a6d7b"
+  },
+  {
+    "SourceRelative": "localstack-doc-staging/README.md",
+    "DestinationRelative": "archive/learning-preparation/localstack-doc-staging/README.md",
+    "OriginalSha256": "8f2a730c3c305caeaf970635efef6c3f553ece140087ef3822abff9c8c07a9a7",
+    "Bytes": 1558,
+    "GeneratedCache": false,
+    "ArchivedSha256": "8f2a730c3c305caeaf970635efef6c3f553ece140087ef3822abff9c8c07a9a7"
+  },
+  {
+    "SourceRelative": "localstack-doc-staging/start-localstack.ps1",
+    "DestinationRelative": "archive/learning-preparation/localstack-doc-staging/start-localstack.ps1",
+    "OriginalSha256": "a3ecd65ff8bf7fed850ab4df3a64dab5fa002a955e45174e6e372da9ff35da36",
+    "Bytes": 2848,
+    "GeneratedCache": false,
+    "ArchivedSha256": "a3ecd65ff8bf7fed850ab4df3a64dab5fa002a955e45174e6e372da9ff35da36"
+  },
+  {
+    "SourceRelative": "localstack-doc-staging/TASK-012-LOCALSTACK-SETUP-AND-PORTABILITY.md",
+    "DestinationRelative": "archive/learning-preparation/localstack-doc-staging/TASK-012-LOCALSTACK-SETUP-AND-PORTABILITY.md",
+    "OriginalSha256": "fe56da4582e8d8287f9a520d1196bac42c1a848c8698a23523d55e3168f345b3",
+    "Bytes": 7932,
+    "GeneratedCache": false,
+    "ArchivedSha256": "9003968f5e1b5c151d9cfb3ad5343423182bc85035f6d9f19e33f82881c8effa"
+  },
+  {
+    "SourceRelative": "localstack-doc-staging/verify-storage.ps1",
+    "DestinationRelative": "archive/learning-preparation/localstack-doc-staging/verify-storage.ps1",
+    "OriginalSha256": "73a69dd7c16fa2c2039d99c23300cb7abe2d1f37f4099e6ff13fae6fe80ee113",
+    "Bytes": 1209,
+    "GeneratedCache": false,
+    "ArchivedSha256": "73a69dd7c16fa2c2039d99c23300cb7abe2d1f37f4099e6ff13fae6fe80ee113"
+  },
+  {
+    "SourceRelative": "localstack-doc-staging/verify-storage.py",
+    "DestinationRelative": "archive/learning-preparation/localstack-doc-staging/verify-storage.py",
+    "OriginalSha256": "11cdba9e6de4aa276f41a79cbd9b427c81ca187ca70d9754c32d2cfa9152b39e",
+    "Bytes": 2942,
+    "GeneratedCache": false,
+    "ArchivedSha256": "11cdba9e6de4aa276f41a79cbd9b427c81ca187ca70d9754c32d2cfa9152b39e"
+  },
+  {
+    "SourceRelative": "architecture-doc-staging/Application Architecture Teacher.md",
+    "DestinationRelative": "archive/learning-preparation/architecture-doc-staging/Application Architecture Teacher.md",
+    "OriginalSha256": "ae2ab66437f8784acbef885ec604747e95c3a8dd1d55d4011340641ee10961e7",
+    "Bytes": 14546,
+    "GeneratedCache": false,
+    "ArchivedSha256": "62d570c40b88a595162e1f3654d9bd954b947500f778be7d41fce6b5018e50c3"
+  },
+  {
+    "SourceRelative": "architecture-doc-staging/pause-resume-note.md",
+    "DestinationRelative": "archive/learning-preparation/architecture-doc-staging/pause-resume-note.md",
+    "OriginalSha256": "0359f0fd7c099d94fb34f9021d2b9daa4d0320e76ddbcf6b3d16c05e01e9b9bc",
+    "Bytes": 1779,
+    "GeneratedCache": false,
+    "ArchivedSha256": "0359f0fd7c099d94fb34f9021d2b9daa4d0320e76ddbcf6b3d16c05e01e9b9bc"
+  },
+  {
+    "SourceRelative": "architecture-doc-staging/TASK-013-APPLICATION-PLACEMENT-AND-CONNECTIONS.md",
+    "DestinationRelative": "archive/learning-preparation/architecture-doc-staging/TASK-013-APPLICATION-PLACEMENT-AND-CONNECTIONS.md",
+    "OriginalSha256": "c336e02e4ded000bc6a208df9a1258ecf916caf6681ab41708e62d2ba3aa57ab",
+    "Bytes": 5685,
+    "GeneratedCache": false,
+    "ArchivedSha256": "2631294f4ed9abceca46d1edc92aff5d8f1b26ec72dd07a7d4edae1dda0320f3"
+  },
+  {
+    "SourceRelative": "application-source-staging/Application Teacher.md",
+    "DestinationRelative": "archive/learning-preparation/application-source-staging/Application Teacher.md",
+    "OriginalSha256": "51e5675c59552568dbe0cfadfbecb465bc9fe79620f4ecdfd98ded00cf35ca61",
+    "Bytes": 9794,
+    "GeneratedCache": false,
+    "ArchivedSha256": "0a0ded56d7d0aaff4810a23d1eed3a2d96d8b7e2e281c7503b87d507d0596368"
+  },
+  {
+    "SourceRelative": "application-source-staging/order-preview.jpg",
+    "DestinationRelative": "archive/learning-preparation/application-source-staging/order-preview.jpg",
+    "OriginalSha256": "99fb00ed7dbf402a59589a2ce44901f9b0491f1ae4404d46a13d3080dde74cd8",
+    "Bytes": 79806,
+    "GeneratedCache": false,
+    "ArchivedSha256": "99fb00ed7dbf402a59589a2ce44901f9b0491f1ae4404d46a13d3080dde74cd8"
+  },
+  {
+    "SourceRelative": "application-source-staging/README.md",
+    "DestinationRelative": "archive/learning-preparation/application-source-staging/README.md",
+    "OriginalSha256": "5b0f490fd56c354e858a67196285f59e21a97ed14b84abbb5970970bd31acf04",
+    "Bytes": 1333,
+    "GeneratedCache": false,
+    "ArchivedSha256": "5b0f490fd56c354e858a67196285f59e21a97ed14b84abbb5970970bd31acf04"
+  },
+  {
+    "SourceRelative": "application-source-staging/review-docs.py",
+    "DestinationRelative": "archive/learning-preparation/application-source-staging/review-docs.py",
+    "OriginalSha256": "624397a727cfd476ad601cf2e1aff25074d684532ce47c3449c69e59a204fcfa",
+    "Bytes": 1717,
+    "GeneratedCache": false,
+    "ArchivedSha256": "624397a727cfd476ad601cf2e1aff25074d684532ce47c3449c69e59a204fcfa"
+  },
+  {
+    "SourceRelative": "application-source-staging/save-source.py",
+    "DestinationRelative": "archive/learning-preparation/application-source-staging/save-source.py",
+    "OriginalSha256": "c608e47c23b0895e967c2a49d854bdcde10a0fe0213eaad79cb55c801e9b4855",
+    "Bytes": 12153,
+    "GeneratedCache": false,
+    "ArchivedSha256": "c608e47c23b0895e967c2a49d854bdcde10a0fe0213eaad79cb55c801e9b4855"
+  },
+  {
+    "SourceRelative": "application-source-staging/backend/app.py",
+    "DestinationRelative": "archive/learning-preparation/application-source-staging/backend/app.py",
+    "OriginalSha256": "f59e5a66f9fcf15f6ab8d0c699c6f635751435db5e1f35002630974fa5b110d9",
+    "Bytes": 9048,
+    "GeneratedCache": false,
+    "ArchivedSha256": "f59e5a66f9fcf15f6ab8d0c699c6f635751435db5e1f35002630974fa5b110d9"
+  },
+  {
+    "SourceRelative": "application-source-staging/backend/__pycache__/app.cpython-312.pyc",
+    "DestinationRelative": "archive/learning-preparation/application-source-staging/backend/__pycache__/app.cpython-312.pyc",
+    "OriginalSha256": "aca64409ea92b7b7e8d0ddeb333da25016b73889608c8a450119b0f956336031",
+    "Bytes": 9966,
+    "GeneratedCache": true,
+    "ArchivedSha256": "aca64409ea92b7b7e8d0ddeb333da25016b73889608c8a450119b0f956336031"
+  },
+  {
+    "SourceRelative": "application-source-staging/frontend/app.js",
+    "DestinationRelative": "archive/learning-preparation/application-source-staging/frontend/app.js",
+    "OriginalSha256": "a178b5654a385eb005c49dc687e7b3c9d792399a790e89cc34c113a90d4fbb47",
+    "Bytes": 4365,
+    "GeneratedCache": false,
+    "ArchivedSha256": "a178b5654a385eb005c49dc687e7b3c9d792399a790e89cc34c113a90d4fbb47"
+  },
+  {
+    "SourceRelative": "application-source-staging/frontend/index.html",
+    "DestinationRelative": "archive/learning-preparation/application-source-staging/frontend/index.html",
+    "OriginalSha256": "1458c8f12ed96e645f9fb515d9cf3cf6e54a0952c60c1d6b69d45a54e6283f87",
+    "Bytes": 2998,
+    "GeneratedCache": false,
+    "ArchivedSha256": "1458c8f12ed96e645f9fb515d9cf3cf6e54a0952c60c1d6b69d45a54e6283f87"
+  },
+  {
+    "SourceRelative": "application-source-staging/frontend/styles.css",
+    "DestinationRelative": "archive/learning-preparation/application-source-staging/frontend/styles.css",
+    "OriginalSha256": "2a205c1aeded0bd404126a70de8c09c089cac8096be1b8f1092b0694876df222",
+    "Bytes": 2549,
+    "GeneratedCache": false,
+    "ArchivedSha256": "2a205c1aeded0bd404126a70de8c09c089cac8096be1b8f1092b0694876df222"
+  },
+  {
+    "SourceRelative": "application-source-staging/tests/test_api.py",
+    "DestinationRelative": "archive/learning-preparation/application-source-staging/tests/test_api.py",
+    "OriginalSha256": "43cf027e48968335b92a5f8589113e5b426155b5071c61ef6603f08a5ab06224",
+    "Bytes": 5337,
+    "GeneratedCache": false,
+    "ArchivedSha256": "43cf027e48968335b92a5f8589113e5b426155b5071c61ef6603f08a5ab06224"
+  },
+  {
+    "SourceRelative": "tracebility-doc/TASK-001-ENABLE-CONTINUOUS-TASK-DOCUMENTATION.md",
+    "DestinationRelative": "archive/workspace-traceability/TASK-001-ENABLE-CONTINUOUS-TASK-DOCUMENTATION.md",
+    "OriginalSha256": "e2939f0331434ac8497bf9deeebcf90b0850dbd6e029ba658b2f57d93dc49fbf",
+    "Bytes": 2902,
+    "GeneratedCache": false,
+    "ArchivedSha256": "269eaef6a08a8102cb5637058989b848d8ee54289c9bf604a5caa9fda39e5880"
+  },
+  {
+    "SourceRelative": "tracebility-doc/TASK-002-EXPLAIN-STAGING-FOLDERS.md",
+    "DestinationRelative": "archive/workspace-traceability/TASK-002-EXPLAIN-STAGING-FOLDERS.md",
+    "OriginalSha256": "404f5463c3bcc1b47d6d3554e8e47447358a4313e1c198724b29eb7b9e9886e6",
+    "Bytes": 3192,
+    "GeneratedCache": false,
+    "ArchivedSha256": "345e357e030c5d84d8f85f8cf3bdd1bacedad3e81eb1335ec5625f39dbed8c16"
+  },
+  {
+    "SourceRelative": "tracebility-doc/tasks.md",
+    "DestinationRelative": "archive/workspace-traceability/tasks.md",
+    "OriginalSha256": "a07bdaa161b6241d30311d7d16117ea148b8c56503ca8d148c7e456bd61fb55d",
+    "Bytes": 555,
+    "GeneratedCache": false,
+    "ArchivedSha256": "a07bdaa161b6241d30311d7d16117ea148b8c56503ca8d148c7e456bd61fb55d"
+  },
+  {
+    "SourceRelative": "task-tracebility-doc-skill.md",
+    "DestinationRelative": "docs/skills/task-tracebility-doc-skill.md",
+    "OriginalSha256": "8272fae832741806a89951aa4851c329335193c65ab20ad4b8019760d5f83444",
+    "Bytes": 10808,
+    "GeneratedCache": false,
+    "ArchivedSha256": "8272fae832741806a89951aa4851c329335193c65ab20ad4b8019760d5f83444"
+  }
+]

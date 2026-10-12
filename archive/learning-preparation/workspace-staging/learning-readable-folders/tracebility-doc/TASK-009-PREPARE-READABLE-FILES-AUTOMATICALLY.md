@@ -1,0 +1,68 @@
+# TASK: 009 - Prepare readable plan and state files during lab work
+
+## Understanding
+
+Date/timezone: 2026-10-11, Asia/Calcutta.
+
+The user requested prepared readable files without running inspection each time.
+Use Readable Files for plan views and Readable State Files for state views.
+Selected timing: refresh copies after creating a saved plan or changing state during assistant-run lab work.
+The user briefly requested inspection only at session end, then explicitly withdrew that instruction.
+The latest request restores the original timing.
+
+Previous task: [Task 008](TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md).
+
+## Implementation
+
+Repository: [handson-learning-technologies-locally](https://github.com/cherrykrishcopilot2/handson-learning-technologies-locally), branch `main`.
+Verified base: `451f965a289acd20c6196fb469064bdb776ae8df`.
+
+- Updated [inspection script](<../../../../../labs/stage-01-terraform/inspect-generated-files.ps1>) to use the two visible folders.
+- Updated the script to skip absent sources and explain state only when a state file exists.
+- Added Git ignore rules for both generated folders.
+- Updated [project instructions](../AGENTS.md) to refresh copies after saved plans or state change.
+- Updated the code standard, README, teacher lesson, inspection guide, stage record, and task index.
+- Moved the five existing readable copies into the requested folders and refreshed them.
+
+The selected rule refreshes after plan or state changes.
+The session-end-only proposal was prepared in staging but was not saved to the learning repository.
+The write, commit, and push request for that proposal was rejected by the user; the command did not run.
+The user's latest correction restores the convention already in the repository instructions.
+This convention governs assistant-run sessions; it does not install a background file watcher.
+
+## Execution
+
+Observed: parsed the changed script successfully.
+A focused state-only check skipped all three missing plans and produced the state views.
+The full lab inspection produced all three plan views and both state views.
+Original plan and state checksums remained unchanged.
+
+The five old views were moved with native PowerShell file operations.
+Resolved folder paths were checked to remain inside the Stage 1 lab.
+Removal of the empty old inspection directory was refused by the filesystem.
+The empty old directory may remain; this does not affect the new views.
+Optional directory cleanup is deferred so it does not delay learning.
+
+An initial staging text replacement did not match the source newline format.
+It stopped before saving script changes.
+A normalized replacement then produced the script that passed execution.
+
+No Terraform apply, resource mutation, or new cluster query occurred.
+This follow-up changes the audit record only. The existing script and timing instructions already match the latest request.
+The current readable-folder changes are uncommitted. No commit or push occurred for this task.
+
+## Results
+
+Status: complete for the output folders and the selected refresh convention.
+The learner checkpoints remain open.
+The readable files are available locally.
+Generated copies remain excluded from Git.
+
+### Handover
+
+- Starting point: [Terraform Teacher.md](<../../../../../labs/stage-01-terraform/Terraform Teacher.md>), Sections 1–4.
+- Remaining work: continue teaching and hands-on practice. Refresh readable views after creating a saved plan or changing state.
+- Acceptance: the readable views match available source files and the original plan and state files stay unchanged.
+- Authorization/dependencies: the user requested prepared copies and restored the original timing. No new inspection is required now because the source files have not changed.
+
+Next task: Not assigned.

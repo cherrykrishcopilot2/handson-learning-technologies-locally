@@ -1,0 +1,15 @@
+# Task traceability index
+
+| ID | Topic | Status | Last updated | Record |
+| --- | --- | --- | --- | --- |
+| 001 | Source review and Minikube learning plan | Complete for planning | 2026-10-11 | [Task 001](TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md) |
+| 002 | Create private learning repository | Complete | 2026-10-11 | [Task 002](TASK-002-CREATE-PRIVATE-LEARNING-REPOSITORY.md) |
+| 003 | Stage 0 workstation and cluster readiness | Runtime checks complete; learner checkpoint pending | 2026-10-11 | [Task 003](<../../../../../../tracebility-doc/TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md>) |
+| 004 | Add stage goals and checklists | Complete for documentation; learning stages remain in progress/planned | 2026-10-11 | [Task 004](<../../../../../../tracebility-doc/TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md>) |
+| 005 | Stage 1 Terraform namespace lifecycle | Runtime lifecycle complete; learner checkpoint pending | 2026-10-11 | [Task 005](<../../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md>) |
+| 006 | Add simple code comments for learning | Complete for comments and configuration validation | 2026-10-11 | [Task 006](<../../../../../../tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md>) |
+| 007 | Read saved plans and explain Terraform state | Complete for readable views; learner checkpoint pending | 2026-10-11 | [Task 007](<../../../../../../tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md>) |
+| 008 | Add a guided Terraform teaching lesson | Complete for documentation; learner checkpoint pending | 2026-10-11 | [Task 008](<../../../../../../tracebility-doc/TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md>) |
+| 009 | Prepare readable plan and state files during lab work | Complete for workflow convention and generated views | 2026-10-11 | [Task 009](<../../../../../../tracebility-doc/TASK-009-PREPARE-READABLE-FILES-AUTOMATICALLY.md>) |
+| 010 | Application-driven learning proposal | Proposal documented; decision pending | 2026-10-11 | [Task 010](TASK-010-APPLICATION-DRIVEN-LEARNING-PROPOSAL.md) |
+| 011 | Learning diagrams and generic project names | Documentation and reference adaptation complete; learner checkpoints unchanged | 2026-10-11 | [Task 011](TASK-011-LEARNING-DIAGRAMS-AND-PROJECT-NAMES.md) |

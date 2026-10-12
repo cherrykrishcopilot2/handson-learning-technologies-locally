@@ -1,0 +1,71 @@
+Current system knowledge graph:
+
+Your current "system knowledge" map
+
+I'd write your notes like this:
+
+PSS CF PLATFORM
+│
+├── GitOps
+│   └── pss_cf_platform_mod_gitops
+│
+├── Environments
+│   └── nonprod
+│       ├── frontend
+│       ├── keycloak
+│       ├── platform-ingress
+│       └── application components
+│
+├── Ingress
+│   ├── Istio
+│   ├── Gateway
+│   ├── VirtualService
+│   ├── TLS
+│   └── DNS
+│
+├── Security
+│   ├── Azure Key Vault
+│   ├── Secrets Store CSI
+│   ├── Kubernetes Secrets
+│   ├── ServiceAccounts
+│   ├── NetworkPolicy
+│   └── Container SecurityContext
+│
+├── Keycloak
+│   ├── StatefulSet
+│   ├── ClusterIP Service
+│   ├── Headless Discovery Service
+│   ├── JGroups
+│   ├── PostgreSQL
+│   ├── Health probes
+│   ├── PDB
+│   └── Dedicated node pool
+│
+├── order-portal Shell API
+│   ├── Deployment
+│   ├── 2 replicas
+│   ├── Service
+│   ├── Health probes
+│   ├── ConfigMap
+│   ├── Key Vault secret
+│   ├── PDB
+│   └── NetworkPolicy
+│
+└── Certificates
+    ├── Azure Key Vault
+    │   └── kv-ips-dev-westus-001
+    │
+    ├── Shared workflow
+    │   └── Sync Key Vault → Kubernetes
+    │
+    ├── AKS
+    │   └── aks-platform-nonprod-westus-002
+    │
+    ├── Namespace
+    │   └── aks-istio-ingress
+    │
+    ├── Kubernetes TLS Secret
+    │   └── tls-orders-example-test
+    │
+    └── Istio Gateway
+        └── TLS termination

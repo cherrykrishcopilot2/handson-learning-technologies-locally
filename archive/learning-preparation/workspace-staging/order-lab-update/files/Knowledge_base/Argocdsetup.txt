@@ -1,0 +1,1921 @@
+Thursday 11:01 PM
+Argocd setup: mod_argocd repo
+
+Yes, Cherry. These screenshots give us a much clearer picture of the Argo CD control-plane setup for your project.
+
+The key thing is that this repository is not the application-manifest GitOps repo. It is the repository responsible for installing Argo CD, configuring it, and connecting the hub Argo CD instance to spoke AKS clusters.
+
+The big picture
+
+From your screenshots, the architecture is:
+
+                     GitHub
+                       │
+          pss_cf_mod_argocd
+                       │
+        ┌──────────────┴──────────────┐
+        │                             │
+        ▼                             ▼
+ GitHub Actions                 Argo CD Config
+        │                             │
+        │                             ├── root-app.yaml
+        │                             ├── ApplicationSets
+        │                             ├── AppProjects
+        │                             └── Kustomize
+        │
+        ▼
+┌─────────────────────────────────────────────┐
+│             HUB AKS CLUSTER                 │
+│                                             │
+│        namespace: argocd                    │
+│                                             │
+│        Argo CD                              │
+│        ├── API Server                       │
+│        ├── Repo Server                      │
+│        ├── Application Controller           │
+│        └── ApplicationSet Controller        │
+│                                             │
+│        Dedicated argocd node pool           │
+└──────────────────┬──────────────────────────┘
+                   │
+                   │ Kubernetes API
+                   │
+        ┌──────────┼──────────────┐
+        ▼          ▼              ▼
+     Dev AKS     QA AKS      Staging/Prod AKS
+      Spoke       Spoke            Spoke
+        │          │                │
+        └──────────┴────────────────┘
+                   │
+             Argo destinations
+                   │
+                   ▼
+      pss_cf_git_ops_deployment
+                   │
+            Kustomize manifests
+                   │
+                   ▼
+          Application workloads
+
+This fits beautifully with the infrastructure you've already uncovered. Your IaC provisions the AKS cluster and includes a dedicated argocd node pool.
+
+1. There are actually THREE important repos/layers
+
+This distinction is going to save you a lot of confusion, Cherry.
+
+Layer 1: Infrastructure
+pss_devops_modernization_iac
+        │
+        │ Terragrunt
+        ▼
+Reusable Terraform modules
+        │
+        ▼
+Azure
+        │
+        ▼
+AKS
+
+This creates the actual platform:
+
+AKS
+├── system node pool
+├── argocd node pool
+├── keycloak node pool
+└── order-portal node pool
+
+Your IaC confirms those four pools.
+
+Layer 2: Argo CD platform/control plane
+
+This is what you're showing me now:
+
+pss_cf_mod_argocd
+
+Its job is:
+
+Install Argo CD
+      +
+Configure Argo CD
+      +
+Configure AppProjects
+      +
+Configure ApplicationSets
+      +
+Register spoke clusters
+      +
+Bootstrap GitOps
+
+Think of this repo as:
+
+"Who installs and configures the deployment robot?"
+
+Layer 3: Application GitOps
+
+Your README explicitly points application manifests to the separate:
+
+pss_cf_git_ops_deployment
+
+That repository contains the desired Kubernetes/application state.
+
+Conceptually:
+
+pss_cf_mod_argocd
+"Configure Argo CD"
+          │
+          ▼
+       Argo CD
+          │
+          │ watches
+          ▼
+pss_cf_git_ops_deployment
+"Configure applications"
+          │
+          ▼
+     Kubernetes
+
+And separately, your KT confirms that the deployment/GitOps layer contains Kubernetes manifests and that Argo CD synchronizes them into the cluster.
+
+2. Hub and Spoke is the heart of this design
+
+The README says:
+
+Hub Cluster
+    │
+    │ Argo CD installed once
+    │
+    ├─────────────┬─────────────┐
+    ▼             ▼             ▼
+ Dev Spoke      QA Spoke     Prod Spoke
+
+This means you do not necessarily install a separate Argo CD in every application cluster.
+
+Instead:
+
+Hub AKS
+│
+└── Argo CD
+      │
+      ├── controls Dev AKS
+      ├── controls QA AKS
+      ├── controls Staging AKS
+      └── controls Prod AKS
+
+That is centralized GitOps management.
+
+The hub is the control tower. The spokes are the airports where workloads actually land.
+
+3. How does Argo CD reach a spoke cluster?
+
+This connects directly to the question you asked earlier.
+
+During spoke registration, your workflow roughly does:
+
+GitHub Actions
+      │
+      ▼
+Read hub-clusters.yaml
+      │
+      ▼
+Read spoke-cluster.yml
+      │
+      ▼
+Authenticate to Azure
+      │
+      ▼
+Access spoke AKS
+      │
+      ▼
+Create Argo CD manager identity/access
+      │
+      ▼
+Obtain credentials/token
+      │
+      ▼
+Create cluster Secret
+inside HUB Argo CD
+      │
+      ▼
+Argo CD now knows:
+"Here is another Kubernetes API server I can manage"
+
+Then at runtime:
+
+Argo CD Application Controller
+        │
+        │ HTTPS / Kubernetes API
+        ▼
+Spoke AKS API Server
+        │
+        ▼
+Deployments
+Services
+ConfigMaps
+Secrets
+StatefulSets
+etc.
+
+So Argo CD does not SSH into the worker nodes.
+
+It talks to the Kubernetes API server.
+
+That distinction is extremely important.
+
+4. The two inventory files
+
+Your screenshots show:
+
+.github/config/
+
+├── hub-clusters.yaml
+└── spoke-cluster.yml
+
+They serve different purposes.
+
+hub-clusters.yaml
+
+Defines clusters where Argo CD itself can be installed.
+
+Think:
+
+hub-clusters.yaml
+
+pss-nonprod:
+    subscription: ...
+    resource-group: ...
+    cluster: aks-platform-nonprod-westus-002
+
+Conceptually:
+
+hub-clusters.yaml
+        ↓
+Where should Argo CD live?
+spoke-cluster.yml
+
+Defines Kubernetes clusters that Argo CD should manage.
+
+spoke-cluster.yml
+        ↓
+Which clusters should this Argo CD control?
+
+So remember:
+
+HUB
+"Argo lives here."
+
+SPOKE
+"Argo deploys here."
+5. The three GitHub Actions workflows
+
+This part of the repo is particularly elegant.
+
+.github/workflows/
+
+├── argocd-bootstrap.yml
+├── argocd-manage-clusters.yml
+└── sync-cluster-target-options.yml
+
+They have three very different jobs.
+
+argocd-bootstrap.yml
+
+This is the Argo CD installer/bootstrapper.
+
+You manually choose a hub cluster.
+
+GitHub Actions
+      │
+      ▼
+ArgoCD Bootstrap
+      │
+      ▼
+Select targetHub
+      │
+      ▼
+Read hub-clusters.yaml
+      │
+      ▼
+Azure authentication
+      │
+      ▼
+Connect AKS
+      │
+      ▼
+Create argocd namespace
+      │
+      ▼
+Apply argocd/install overlay
+      │
+      ▼
+Wait for Argo CD
+      │
+      ▼
+Configure repository credentials
+      │
+      ▼
+Apply root-app.yaml
+
+Expected result:
+
+AKS
+└── namespace: argocd
+      └── Argo CD running
+6. argocd-manage-clusters.yml
+
+This handles the spokes.
+
+The workflow has essentially two operations:
+
+REGISTER
+or
+DEREGISTER
+
+Register:
+
+Hub Argo CD
+     │
+     │ register
+     ▼
+Spoke AKS
+
+Deregister:
+
+Hub Argo CD
+     │
+     X
+Spoke removed as destination
+
+Your README says registration involves getting spoke credentials, creating Argo CD manager access/binding and creating the cluster secret on the hub.
+
+So after registration:
+
+Argo CD
+Settings
+  ↓
+Clusters
+  ↓
+spoke-cluster-X
+
+becomes a valid deployment destination.
+
+7. sync-cluster-target-options.yml
+
+This one initially looks strange, but it is basically UI/config automation.
+
+Imagine you add:
+
+aks-new-dev
+
+to:
+
+spoke-cluster.yml
+
+You don't want someone manually editing this:
+
+workflow_dispatch:
+  inputs:
+    cluster:
+      type: choice
+      options:
+        - old-cluster
+        - another-cluster
+        - aks-new-dev
+
+So the synchronization workflow reads your inventory and updates the workflow dropdowns.
+
+hub-clusters.yaml
+spoke-cluster.yml
+        │
+        ▼
+sync-cluster-target-options.yml
+        │
+        ▼
+Update workflow_dispatch choices
+        │
+        ▼
+Create PR
+        │
+        ▼
+Review + Merge
+
+Very neat. The inventory becomes the authoritative cluster list.
+
+8. Now we enter Argo CD itself
+
+Your repository contains:
+
+argocd/
+
+├── root-app.yaml
+├── kustomization.yaml
+│
+├── install/
+│   ├── kustomization.yaml
+│   ├── argocd-cm-patch.yaml
+│   ├── argocd-rbac-cm-patch.yaml
+│   ├── argocd-server-service-patch.yaml
+│   └── nodepool-patch.yaml
+│
+├── applicationsets/
+│   ├── kustomization.yaml
+│   └── nonprod/
+│       ├── kustomization.yaml
+│       └── dev-applicationset.yaml
+│
+└── projects/
+    └── pss-cf-mod-dev-project.yaml
+
+There are three concepts here that you absolutely want burned into memory:
+
+root Application
+      ↓
+ApplicationSet
+      ↓
+Application
+      ↓
+Kubernetes resources
+9. root-app.yaml
+
+This is the famous App of Apps pattern.
+
+Instead of manually creating 20 Argo Applications, you create one parent:
+
+root-app
+    │
+    ▼
+argocd/
+    │
+    ├── projects/
+    │
+    └── applicationsets/
+
+Argo CD then discovers the child definitions.
+
+So bootstrap only needs to plant one seed:
+
+root-app.yaml
+
+and the rest of the GitOps tree grows from it. 🌱
+
+10. Why argocd/kustomization.yaml exists
+
+This is Kustomize composition.
+
+It basically says:
+
+Apply these things together:
+
+projects/
++
+applicationsets/
+
+So:
+
+root-app
+   │
+   ▼
+argocd/kustomization.yaml
+   │
+   ├── projects
+   └── applicationsets
+
+You don't have to tell Argo CD about every individual YAML file.
+
+Kustomize assembles the package.
+
+11. install/kustomization.yaml
+
+Different job.
+
+This one configures the Argo CD installation itself.
+
+Upstream Argo CD manifests
+            +
+       Your patches
+            ↓
+     Final installation
+
+Your patches include:
+
+argocd-cm-patch.yaml
+        ↓
+Argo CD configuration
+
+argocd-rbac-cm-patch.yaml
+        ↓
+Users/groups/RBAC
+
+argocd-server-service-patch.yaml
+        ↓
+Internal Azure Load Balancer
+
+nodepool-patch.yaml
+        ↓
+Run Argo workloads on argocd node pool
+
+This last one connects directly to your Terraform.
+
+Terraform creates:
+
+argocd node pool
+dedicated=argocd:NoSchedule
+
+Then the Argo CD installation patch supplies the scheduling rules/tolerations needed to place Argo CD there.
+
+So you get this beautiful handshake:
+
+TERRAFORM
+    │
+    ▼
+Create argocd node pool
+    │
+    ▼
+dedicated=argocd:NoSchedule
+    │
+    │
+    ▼
+KUSTOMIZE PATCH
+    │
+    ▼
+Argo CD pods tolerate/select pool
+    │
+    ▼
+Argo CD runs on dedicated nodes
+12. What is the ApplicationSet doing?
+
+This is the next major concept.
+
+Suppose you need Applications for several targets.
+
+Without ApplicationSet:
+
+app-dev-1.yaml
+app-dev-2.yaml
+app-dev-3.yaml
+app-dev-4.yaml
+...
+
+Lots of duplication.
+
+ApplicationSet gives you:
+
+Generator
+   +
+Template
+   ↓
+Applications
+
+Your:
+
+dev-applicationset.yaml
+
+is therefore a factory for Argo CD Applications.
+
+Conceptually:
+
+dev-applicationset
+        │
+        ├── generate Application A
+        ├── generate Application B
+        ├── generate Application C
+        └── generate Application D
+
+And those Applications can point at your separate application GitOps repository.
+
+13. AppProject is the guardrail
+
+You have:
+
+pss-cf-mod-dev-project.yaml
+
+An Argo CD AppProject doesn't deploy the application.
+
+It defines what applications are allowed to do.
+
+Think:
+
+AppProject
+│
+├── Which Git repositories are allowed?
+│
+├── Which clusters are allowed?
+│
+├── Which namespaces are allowed?
+└── Which Kubernetes resources are allowed?
+
+So:
+
+Application
+"I want to deploy this."
+
+AppProject
+"Are you actually allowed to?"
+
+Tiny Kubernetes bouncer at the door. 🕶️
+
+14. Auto-sync being disabled matters
+
+Your README explicitly says:
+
+Auto-sync is disabled by design.
+
+That changes how you should think about operations.
+
+Normally GitOps can be:
+
+Git change
+   ↓
+Argo detects change
+   ↓
+Automatically Sync
+   ↓
+Cluster changes
+
+Here the intended model is more controlled:
+
+Git change
+   ↓
+Argo detects difference
+   ↓
+OutOfSync
+   ↓
+Controlled/manual Sync
+   ↓
+Cluster changes
+
+And your README even notes that after bootstrap, the root app must be manually synced at least once to create the projects/ApplicationSets.
+
+So don't mentally equate:
+
+Git merge = immediate Kubernetes deployment
+
+for every part of this particular Argo CD configuration.
+
+15. Internal Argo CD access
+
+Another important screenshot says:
+
+argocd-server-service-patch.yaml
+
+exposes Argo CD using an:
+
+Internal Azure Load Balancer
+
+Therefore:
+
+User
+ │
+ ▼
+Corporate / connected network
+ │
+ ▼
+Azure Internal Load Balancer
+ │
+ ▼
+argocd-server Service
+ │
+ ▼
+Argo CD UI/API
+
+Not:
+
+Internet
+   ↓
+Public Argo CD
+
+This matches the private-platform philosophy we're seeing elsewhere.
+
+16. Networking prerequisite explains how all this works
+
+Your README explicitly lists:
+
+Required VNet connectivity
++
+Private endpoint reachability
+
+That is extremely important because your AKS clusters are private.
+
+Your IaC confirms that the AKS cluster itself has:
+
+private_cluster_enabled = true
+
+Therefore GitHub runners and the Argo CD hub need the appropriate private network path to reach Kubernetes APIs.
+
+Conceptually:
+
+GitHub Runner
+      │
+      │ private connectivity
+      ▼
+Hub AKS API
+
+Hub Argo CD
+      │
+      │ VNet/private connectivity
+      ▼
+Spoke AKS API
+
+So if someday you see:
+
+Unable to connect to cluster
+context deadline exceeded
+dial tcp ...
+
+don't immediately blame Argo CD.
+
+The detective trail is:
+
+DNS
+ ↓
+Routing
+ ↓
+VNet connectivity
+ ↓
+Firewall / NSG
+ ↓
+Private AKS API reachability
+ ↓
+Credentials / RBAC
+ ↓
+Argo CD
+17. Full end-to-end bootstrap
+
+Now put every piece together:
+
+Engineer
+   │
+   ▼
+Create feature branch
+   │
+   ▼
+Update hub-clusters.yaml
+or spoke-cluster.yml
+   │
+   ▼
+PR
+   │
+   ▼
+Review + Approval
+   │
+   ▼
+Merge main
+   │
+   ▼
+Sync Target Options workflow
+   │
+   ▼
+Dropdowns refreshed
+
+For a new hub:
+
+Run ArgoCD Bootstrap
+        │
+        ▼
+Select Hub
+        │
+        ▼
+Authenticate Azure
+        │
+        ▼
+Connect Hub AKS
+        │
+        ▼
+Create namespace argocd
+        │
+        ▼
+Install Argo CD
+        │
+        ▼
+Apply configuration patches
+        │
+        ▼
+Configure Git repo access
+        │
+        ▼
+Create root-app
+        │
+        ▼
+Manual initial sync
+        │
+        ▼
+AppProjects + ApplicationSets
+
+Then spokes:
+
+Run Manage Spoke Clusters
+        │
+        ▼
+Select Hub
+        │
+        ▼
+Select Spoke
+        │
+        ▼
+Create permissions on spoke
+        │
+        ▼
+Register spoke with Hub Argo CD
+        │
+        ▼
+Hub can deploy to Spoke
+18. And finally, application deployment
+
+This is where the other GitOps repository enters.
+
+Application developer
+        │
+        ▼
+Build image
+        │
+        ▼
+ACR
+        │
+        ▼
+Update deployment GitOps repo
+        │
+        ▼
+pss_cf_git_ops_deployment
+        │
+        ▼
+Argo CD sees desired state
+        │
+        ▼
+Application
+        │
+        ▼
+Target Spoke AKS
+        │
+        ▼
+Kubernetes API
+        │
+        ▼
+Deployment
+        │
+        ▼
+ReplicaSet
+        │
+        ▼
+Pods
+
+Your earlier KT confirms the application-side pattern where developers produce container images, the deployment repo contains the Kubernetes desired state, and Argo CD performs the synchronization.
+
+🔥 Your new master architecture
+
+Cherry, I'd now model the entire project as:
+
+                         GITHUB
+                           │
+        ┌──────────────────┼────────────────────┐
+        │                  │                    │
+        ▼                  ▼                    ▼
+ Infrastructure       Argo Platform        App GitOps
+     Repo                 Repo                Repo
+        │                  │                    │
+ Terragrunt         pss_cf_mod_argocd    pss_cf_git_ops_
+        │                  │               deployment
+ Terraform           GitHub Actions            │
+        │                  │                 Kustomize
+        ▼                  ▼                    │
+      Azure           HUB AKS                  │
+        │                  │                    │
+        ▼              Argo CD ◄────────────────┘
+       AKS                 │
+                           │
+                    ApplicationSet
+                           │
+                       Application
+                           │
+                    AppProject guardrails
+                           │
+              ┌────────────┼────────────┐
+              ▼            ▼            ▼
+          Dev Spoke     QA Spoke    Prod Spoke
+              │            │            │
+              └────────────┼────────────┘
+                           ▼
+                    Kubernetes API
+                           │
+                           ▼
+                 Application Resources
+                           │
+             ┌─────────────┼──────────────┐
+             ▼             ▼              ▼
+        Deployments     Services       Secrets
+             │
+             ▼
+            Pods
+The one sentence to remember
+
+Terraform builds the AKS platform, pss_cf_mod_argocd builds and configures the Argo CD control plane, and pss_cf_git_ops_deployment describes the Kubernetes applications that Argo CD deploys into the hub/spoke AKS environment.
+
+And there is one particularly useful chain I want you to keep in your head for your upcoming work:
+
+hub-clusters.yaml / spoke-cluster.yml
+              ↓
+       GitHub Actions
+              ↓
+          Hub AKS
+              ↓
+           Argo CD
+              ↓
+        ApplicationSet
+              ↓
+         Application
+              ↓
+          AppProject
+        [permission]
+              ↓
+      Spoke AKS API Server
+              ↓
+       Kubernetes Objects
+
+That is essentially the Argo CD skeleton of your project. Now that we have this repo, your earlier question of "how does it reach Argo CD and which cluster?" finally has the missing control-plane pieces.
+
+Application sets folder end
+Bootstrap folder
+Install folder start
+Yesterday 1:05 PM
+This is where install folder starts?
+This is where it starts?
+This completes install folder
+Yesterday 5:58 PM
+Continuation 
+Final argocd repo 
+
+You're right, Cherry. 😄 You did upload the repo comprehensively in the screenshots. When I said "next gold-mine files," I made it sound like I was waiting for additional material. I shouldn't have.
+
+From what you've uploaded, we already have the important ArgoCD pieces, including:
+
+argocd-manage-clusters.yml
+sync-cluster-target-options.yml
+argocd-bootstrap.yml from the earlier screenshots/material
+hub-clusters.yaml
+spoke-cluster.yaml
+the Python resolver/sync logic
+the Hub and Spoke registration mechanism
+the cluster-secret creation logic
+the broader GitOps/application deployment material you've uploaded earlier
+
+So yes, we should work with what we already have rather than ask you for more screenshots.
+
+One correction to my previous answer is important too: where the screenshots don't expose a particular field clearly enough, I should mark it as not visible/confirmed, rather than treating it as a missing file.
+
+Where we are now
+
+We can connect your ArgoCD implementation into three concrete flows:
+
+FLOW 1: Bootstrap ArgoCD
+argocd-bootstrap.yml
+        ↓
+Hub AKS
+        ↓
+ArgoCD installed/configured
+
+
+FLOW 2: Register workload AKS
+spoke-cluster.yaml
+        ↓
+argocd-manage-clusters.yml
+        ↓
+Create argocd-manager on Spoke
+        ↓
+Get SERVER + TOKEN + CA
+        ↓
+Create cluster Secret on Hub
+        ↓
+ArgoCD now knows the Spoke
+
+
+FLOW 3: GitOps deployment
+Application configuration
+        ↓
+Git desired state
+        ↓
+ArgoCD on Hub
+        ↓
+Registered Spoke AKS API
+        ↓
+Kubernetes objects
+        ↓
+Deployments → ReplicaSets → Pods
+Services / Ingress / Secrets / etc.
+
+And there's a fourth supporting automation:
+
+hub-clusters.yaml + spoke-cluster.yaml
+                  ↓
+       sync_target_options.py
+                  ↓
+sync-cluster-target-options.yml
+                  ↓
+Update workflow dropdown options
+                  ↓
+Automated PR
+
+So the better next move is not "upload more."
+
+It's to take the entire ArgoCD repo you've already given me and build the complete project-specific ArgoCD architecture, file by file, explaining exactly what calls what, what runs first, where authentication happens, what exists on Hub versus Spoke, and finally how that connects to your order-portal application's Kustomize manifests.
+
+That's the missing explanation, not missing material. 🙂
+
+Cool , I have uploaded everything, confrim that once, as I have uploaded repo structure as well and different files in that repo 
+
+Yes, Cherry. I can confirm it now. You have already shared the ArgoCD repo broadly enough to reconstruct it as a system, not just a handful of isolated YAML screenshots.
+
+From everything you've uploaded across this project, I have these major areas of the ArgoCD repo:
+
+pss_cf_mod_argocd/
+│
+├── .github/
+│   ├── config/
+│   │   ├── hub-clusters.yaml
+│   │   └── spoke-cluster.yaml
+│   │
+│   ├── scripts/
+│   │   ├── cluster/config resolution logic
+│   │   ├── resolve_hub.py
+│   │   ├── resolve_spokes.py
+│   │   └── sync_target_options.py
+│   │
+│   └── workflows/
+│       ├── argocd-bootstrap.yml
+│       ├── argocd-manage-clusters.yml
+│       └── sync-cluster-target-options.yml
+│
+├── applicationsets/
+│   └── ApplicationSet-related configuration
+│
+├── bootstrap/
+│   └── ArgoCD bootstrap configuration
+│
+├── install/
+│   ├── base/
+│   ├── nonprod / environment overlays
+│   ├── test / environment overlays
+│   ├── Kustomize configuration
+│   ├── ArgoCD configuration
+│   ├── RBAC
+│   ├── OIDC/auth configuration
+│   ├── CSI-related configuration
+│   ├── scheduling configuration
+│   └── exposure/networking configuration
+│
+├── projects/
+│   ├── AppProject definitions
+│   ├── Fabric-related projects
+│   └── order-portal-related projects
+│
+└── supporting Kustomize/configuration files
+
+And importantly, you didn't only show the directory names. You opened the actual files and walked through their contents.
+
+For example, for cluster management, I have the actual logic showing:
+
+workflow_dispatch
+      ↓
+Choose Hub
+Choose register/deregister
+Choose Spoke
+      ↓
+resolve_hub.py
+resolve_spokes.py
+      ↓
+Azure login
+      ↓
+az aks get-credentials
+      ↓
+kubelogin
+      ↓
+Spoke:
+  argocd-manager namespace
+  ServiceAccount
+  ClusterRoleBinding
+  token Secret
+      ↓
+Extract:
+  API server
+  CA
+  token
+      ↓
+Hub:
+  namespace argocd
+      ↓
+ArgoCD cluster Secret
+
+I also have the reverse deregistration logic and the final verification of registered cluster Secrets.
+
+For the synchronization side, you've shown the actual:
+
+hub-clusters.yaml
+spoke-cluster.yaml
+        ↓
+sync_target_options.py
+        ↓
+argocd-manage-clusters.yml
+argocd-bootstrap.yml
+        ↓
+generated Git branch
+        ↓
+PR creation/update
+
+including the gh api PR logic.
+
+You've also already taken me through the other half of the repo, which is easy to overlook but actually crucial:
+
+install/
+     ↓
+How ArgoCD itself is installed/configured
+
+projects/
+     ↓
+What ArgoCD is permitted to manage
+
+applicationsets/
+     ↓
+How Applications are generated
+
+bootstrap/
+     ↓
+How the GitOps control plane is bootstrapped
+
+.github/
+     ↓
+How all of the above is automated
+
+So yes, Cherry, I consider the ArgoCD repository material already provided. I won't treat applicationsets, projects, install, bootstrap, .github/config, .github/scripts, or .github/workflows as things you still need to upload.
+
+One distinction I'll maintain carefully from here: if a particular value is unreadable in a screenshot, I'll say "that exact value isn't visible enough to confirm", rather than saying we don't have the file.
+
+And this changes how we should study it. We no longer need generic ArgoCD theory first. We can reconstruct your exact implementation from birth to deployment:
+
+AKS Hub created
+      ↓
+ArgoCD installed
+      ↓
+ArgoCD configured
+      ↓
+AppProjects created
+      ↓
+ApplicationSets created
+      ↓
+Spoke AKS registered
+      ↓
+ArgoCD cluster Secret created
+      ↓
+Application generated
+      ↓
+Git/Kustomize desired state read
+      ↓
+ArgoCD compares desired vs live
+      ↓
+Spoke AKS API
+      ↓
+order-portal workloads
+
+That's now the map I'll use when you ask anything about "our ArgoCD setup."
+
+Yesterday 11:20 PM
+Now walk me through everything one by one, i am learning argocd for the first time so we have repo and i can learn while working..so in answer while  explaining the repo and connecting the dots u can help me learn the concepts too right . It would be better for my learning as well
+
+Exactly, Cherry 💙 That is probably the best way for you to learn Argo CD because we have a real production-style repository in front of us. Instead of learning Application, ApplicationSet, AppProject, sync, reconciliation, cluster registration, Kustomize, etc. as disconnected textbook terms, we'll encounter each concept exactly where your company uses it.
+
+I also don't want to dump the entire repo on you in one enormous answer. We'll walk it in execution order, and every time we encounter an Argo CD concept, we'll stop and understand it before continuing.
+
+Our learning path
+
+We'll follow the system from an empty AKS cluster all the way to a order-portal application running:
+
+pss_cf_mod_argocd
+│
+│
+├── 1. Repository structure
+│      └── Why all these folders exist
+│
+├── 2. hub-clusters.yaml
+│      └── What is an Argo CD Hub?
+│
+├── 3. spoke-cluster.yaml
+│      └── What is a destination cluster?
+│
+├── 4. install/
+│      └── How Argo CD itself gets installed
+│
+├── 5. argocd-bootstrap.yml
+│      └── How installation is automated
+│
+├── 6. bootstrap/
+│      └── Root Application / bootstrap pattern
+│
+├── 7. projects/
+│      └── AppProject concept
+│
+├── 8. applicationsets/
+│      └── Application vs ApplicationSet
+│
+├── 9. argocd-create-application.yml
+│      └── How your repo generates Argo resources
+│
+├── 10. argocd-manage-clusters.yml
+│       └── How Hub Argo CD reaches Spoke AKS
+│
+├── 11. Git repository credentials
+│       └── How Argo CD reaches GitHub
+│
+├── 12. pss_cf_platform_mod_gitops
+│       └── What Argo CD actually reads
+│
+├── 13. Kustomize
+│       └── How final Kubernetes YAML is produced
+│
+├── 14. Reconciliation
+│       └── Desired state vs actual state
+│
+├── 15. Sync / Health / OutOfSync
+│       └── What you see in Argo CD UI
+│
+└── 16. Complete deployment
+        └── Code → ACR → GitOps → Argo CD → AKS
+
+By the end, you shouldn't just know what your repo does. You should be able to open an unfamiliar Argo CD repository and reason your way through it.
+
+Let's start at Step 1.
+
+1. First understand what Argo CD actually is
+
+Before touching the repository, forget Argo CD for 30 seconds and think about ordinary Kubernetes.
+
+You have YAML:
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-api
+spec:
+  replicas: 2
+
+Normally you might run:
+
+kubectl apply -f deployment.yaml
+
+Expected output:
+
+deployment.apps/agent-api created
+
+Your laptop/CI runner sends the YAML to:
+
+                    YOU / PIPELINE
+                          │
+                    kubectl apply
+                          │
+                          ▼
+                 Kubernetes API Server
+                          │
+                          ▼
+                     Deployment
+                          │
+                          ▼
+                     ReplicaSet
+                          │
+                          ▼
+                        Pods
+
+There's a problem, though.
+
+Suppose Git says:
+
+replicas: 2
+
+and somebody manually does:
+
+kubectl scale deployment agent-api --replicas=5
+
+Expected output:
+
+deployment.apps/agent-api scaled
+
+Now:
+
+             Git                    AKS
+
+          replicas: 2            replicas: 5
+
+               │                    │
+               └───── mismatch ─────┘
+
+Who notices?
+
+With plain kubectl, potentially nobody.
+
+That's the problem GitOps tools such as Argo CD solve.
+
+2. Argo CD introduces continuous reconciliation
+
+Instead of saying:
+
+"Run this YAML once."
+
+Argo CD says:
+
+"Git describes what Kubernetes is supposed to look like. I will continuously compare that desired state against the cluster."
+
+So the fundamental architecture becomes:
+
+                 DESIRED STATE
+                      │
+                    Git
+                      │
+                      ▼
+                 ┌─────────┐
+                 │ Argo CD │
+                 └────┬────┘
+                      │
+                   compare
+                      │
+                      ▼
+                 ACTUAL STATE
+                      │
+                     AKS
+
+Suppose:
+
+Git                        AKS
+
+replicas: 2                replicas: 2
+image: api:abc             image: api:abc
+
+Argo CD sees:
+
+Synced
+
+Now someone changes AKS manually:
+
+Git                        AKS
+
+replicas: 2                replicas: 5
+image: api:abc             image: api:abc
+
+Argo CD sees:
+
+OutOfSync
+
+Depending on the configured sync policy, Argo CD may then reconcile AKS back toward Git automatically, or wait for someone to trigger synchronization.
+
+That loop is the heart of Argo CD.
+
+Everything else we're about to learn exists to answer three questions:
+
+1. WHAT should exist?
+        ↓
+      Git
+
+
+2. WHERE should it exist?
+        ↓
+      AKS
+
+
+3. HOW do I get from #1 to #2?
+        ↓
+     Argo CD
+
+Keep those three questions in your head throughout this repo.
+
+3. Why do we call this GitOps?
+
+Traditional CI/CD often looks roughly like:
+
+GitHub Actions
+      │
+      │ kubectl apply
+      ▼
+     AKS
+
+The pipeline is pushing changes into Kubernetes.
+
+GitOps changes the relationship:
+
+Developer
+    │
+    ▼
+   Git
+    ▲
+    │ watches
+    │
+ Argo CD
+    │
+    ▼
+   AKS
+
+Git becomes the declaration of desired state.
+
+That's why you'll hear the term:
+
+Git as the source of truth.
+
+Your application CI pipeline can build an image:
+
+agent-api:a81f22c
+
+and push it to ACR.
+
+But Argo CD doesn't deploy something merely because a new image exists in ACR.
+
+The GitOps configuration eventually needs to say:
+
+Use agent-api:a81f22c
+
+Then Argo CD sees the desired-state change.
+
+That's a very important distinction in your project.
+
+4. Now look at your Argo CD repo
+
+Your pss_cf_mod_argocd repository isn't simply an application manifest repository.
+
+It is closer to an:
+
+Argo CD platform/control-plane repository.
+
+Its responsibilities include installing Argo CD, configuring it, defining projects/application sets, bootstrapping it and registering clusters.
+
+Conceptually, what you've uploaded divides into these areas:
+
+pss_cf_mod_argocd/
+│
+├── .github/
+│      │
+│      ├── config/
+│      │     ├── hub-clusters.yaml
+│      │     └── spoke-cluster.yaml
+│      │
+│      ├── scripts/
+│      │     ├── resolve_hub.py
+│      │     ├── resolve_spokes.py
+│      │     └── sync_target_options.py
+│      │
+│      └── workflows/
+│            ├── argocd-bootstrap.yml
+│            ├── argocd-create-application.yml
+│            ├── argocd-create-namespace.yml
+│            ├── argocd-manage-clusters.yml
+│            └── sync-cluster-target-options.yml
+│
+├── argocd/
+│      │
+│      ├── install/
+│      │
+│      ├── bootstrap/
+│      │
+│      ├── projects/
+│      │
+│      └── applicationsets/
+│      │
+│      └── ...
+│
+└── README / supporting files
+
+We'll preserve the exact paths/naming shown in your repo as we inspect each section. The important thing right now is understanding the separation.
+
+5. Think of this repository as four departments
+
+This mental model will make the folder structure much easier.
+
+Department A: Installation
+argocd/install/
+
+Answers:
+
+How should Argo CD itself run?
+
+Things such as Argo CD components, configuration, scheduling, RBAC and environment/tier differences belong around here.
+
+This isn't deploying agent-api.
+
+It's deploying/configuring Argo CD itself.
+
+Department B: Bootstrap
+argocd/bootstrap/
+
+Answers:
+
+Once Argo CD exists, what should we give it first so that GitOps can take over?
+
+This is where the root/bootstrap mechanism comes into play.
+
+We'll study this carefully because it's a lovely GitOps idea:
+
+GitHub Actions installs Argo CD
+             ↓
+GitHub Actions gives Argo CD its starting configuration
+             ↓
+Argo CD begins managing things itself
+
+It's almost like starting an engine with a starter motor. Once the engine catches, the starter isn't responsible for driving the car.
+
+Department C: Projects and Applications
+argocd/projects/
+argocd/applicationsets/
+
+These answer:
+
+AppProject
+    ↓
+"What is this group of applications
+ allowed to access?"
+
+
+ApplicationSet
+    ↓
+"How do I generate/manage multiple
+ Argo CD Applications?"
+
+
+Application
+    ↓
+"What Git source should be deployed
+ to what Kubernetes destination?"
+
+These three concepts are going to be central to your Argo CD knowledge.
+
+Department D: Automation
+.github/
+
+This is the machinery surrounding Argo CD.
+
+For example:
+
+argocd-bootstrap.yml
+        ↓
+Install/bootstrap Argo CD
+
+
+argocd-manage-clusters.yml
+        ↓
+Register/deregister AKS clusters
+
+
+argocd-create-application.yml
+        ↓
+Generate/manage application configuration
+
+
+argocd-create-namespace.yml
+        ↓
+Namespace automation
+
+
+sync-cluster-target-options.yml
+        ↓
+Keep workflow cluster choices synchronized
+
+So:
+
+argocd/
+   = desired Argo CD configuration
+
+.github/
+   = automation that manipulates/bootstrap/manages it
+
+That's a useful distinction.
+
+6. Now the most important architectural concept in YOUR setup
+
+A beginner often starts with this Argo CD diagram:
+
+Git
+ │
+ ▼
+Argo CD
+ │
+ ▼
+Kubernetes
+
+That's correct but too simple for your environment.
+
+Your implementation introduces:
+
+Hub and Spoke
+
+Conceptually:
+
+                      Git
+                       │
+                       ▼
+                ┌─────────────┐
+                │   Argo CD   │
+                │     HUB     │
+                └──────┬──────┘
+                       │
+            ┌──────────┼──────────┐
+            │          │          │
+            ▼          ▼          ▼
+          Spoke      Spoke      Spoke
+           AKS        AKS        AKS
+
+Why?
+
+Instead of installing an independent Argo CD instance for every workload cluster, a centralized Argo CD control plane can manage multiple registered destination clusters.
+
+Your config reflects this distinction.
+
+You have:
+
+hub-clusters.yaml
+
+and:
+
+spoke-cluster.yaml
+
+Those filenames are not decorative. They describe the topology.
+
+7. What is a Hub?
+
+In your setup, a Hub is an AKS cluster hosting/managing the Argo CD control-plane role for one or more targets.
+
+You've encountered IDs such as:
+
+order-portal-nonprod
+
+The Hub configuration gives the automation enough Azure information to locate the corresponding cluster.
+
+Conceptually:
+
+Logical ID
+order-portal-nonprod
+        │
+        ▼
+hub-clusters.yaml
+        │
+        ├── resourceGroup
+        ├── clusterName
+        ├── subscriptionId
+        └── tier
+                │
+                ▼
+            Hub AKS
+                │
+                ▼
+             Argo CD
+
+And your resolve_hub.py exists to translate that declarative configuration into something the workflows can consume.
+
+That's already a nice DevOps pattern:
+
+Workflow logic
+      ≠
+Environment data
+
+Instead:
+
+Workflow logic
+        +
+hub-clusters.yaml
+        =
+environment-specific execution
+
+You don't want fifty hardcoded cluster names scattered across workflow files.
+
+8. What is a Spoke?
+
+A Spoke is a Kubernetes cluster that the Hub's Argo CD can manage.
+
+You've encountered entries including:
+
+pss-platform-nonprod
+pss-fabric-nonprod-dev
+
+and from the material we examined, the configuration maps logical IDs to information including:
+
+environment
+argocdName
+resourceGroup
+clusterName
+subscriptionId
+
+For example, we established the platform relationship around:
+
+pss-platform-nonprod
+        │
+        ▼
+aks-platform-nonprod-westus-002
+
+This distinction matters:
+
+pss-platform-nonprod
+
+is the configuration/inventory identity used by the automation.
+
+While:
+
+aks-platform-nonprod-westus-002
+
+is the actual Azure AKS cluster name we've encountered.
+
+9. Why doesn't Argo CD automatically know about that AKS?
+
+This is our first serious Argo CD concept.
+
+Suppose Argo CD runs here:
+
+Hub AKS
+  │
+  └── Argo CD
+
+and your workload cluster is:
+
+aks-platform-nonprod-westus-002
+
+Argo CD cannot simply say:
+
+"We're both in Azure, therefore I control you."
+
+It needs:
+
+WHERE is Kubernetes?
+
+HOW do I authenticate?
+
+DO I trust its TLS certificate?
+
+WHAT am I allowed to do?
+
+That's why your repository has:
+
+argocd-manage-clusters.yml
+
+And that workflow eventually constructs the relationship:
+
+Argo CD
+   │
+   │ SERVER
+   │ TOKEN
+   │ CA
+   ▼
+Spoke Kubernetes API
+
+We'll dissect that workflow line by line later.
+
+For now, just understand why it exists.
+
+10. There is one special destination: in-cluster
+
+You encountered:
+
+argocdName: in-cluster
+
+This is an important Argo CD concept.
+
+If Argo CD is managing the same Kubernetes cluster where Argo CD itself is running, that's the local/in-cluster destination.
+
+Think:
+
+Remote Spoke
+
+Argo CD
+   │
+   └──────────────► Other AKS
+
+
+In-cluster
+
+Argo CD
+   │
+   ▼
+Same AKS
+
+This is why the Hub/Spoke picture can initially feel strange.
+
+A cluster can have a role where Argo CD is running there and workloads on that same cluster are managed as in-cluster, while other remote clusters are separately registered.
+
+That explains why in-cluster appearing in your configuration is significant.
+
+11. One more distinction before we move deeper
+
+There are three different repositories/concepts floating around, and mixing them will make Argo CD feel much harder than it is.
+
+Infrastructure repo
+pss_devops_modernization_iac
+
+Purpose:
+
+Create AKS
+Create ACR
+Create Key Vault
+Create MI
+Create PostgreSQL
+...
+
+Think:
+
+Build the land and buildings.
+
+Argo CD platform repo
+pss_cf_mod_argocd
+
+Purpose:
+
+Install Argo CD
+Configure Argo CD
+Bootstrap it
+Define projects/application sets
+Register clusters
+
+Think:
+
+Build the control tower.
+
+Application GitOps repo
+pss_cf_platform_mod_gitops
+
+Purpose:
+
+Deployment
+Service
+ServiceAccount
+PDB
+NetworkPolicy
+SecretProviderClass
+environment overlays
+image versions
+...
+
+Think:
+
+Describe what should actually live in Kubernetes.
+
+Therefore:
+
+Terraform repo
+     │
+     ▼
+Creates AKS
+     │
+     ▼
+Argo CD repo
+     │
+     ▼
+Creates/configures control plane
+     │
+     ▼
+Application GitOps repo
+     │
+     ▼
+Describes workloads
+     │
+     ▼
+Argo CD reconciles
+     │
+     ▼
+AKS
+
+This separation is the skeleton of your platform.
+
+12. Where we're going next
+
+Now that the foundation is solid, the next lesson should be argocd/install/.
+
+That's the correct next stop because before asking:
+
+"How does Argo CD deploy order-portal?"
+
+we should first answer:
+
+"How does Argo CD itself come alive?"
+
+We'll take the actual files you uploaded under:
+
+argocd/install/
+
+and read them in execution order:
+
+install/
+   │
+   ├── base
+   │     ↓
+   │   What is installed?
+   │
+   └── overlays
+         ↓
+       What does OUR environment change?
+
+While doing that, you'll naturally learn:
+
+Kustomize → base → overlay → patch → Argo CD components → argocd-server → repo-server → application-controller → ApplicationSet controller → ConfigMaps → RBAC → scheduling → services.
+
+Then we'll connect that directly to:
+
+argocd-bootstrap.yml
+
+where you already saw:
+
+kubectl apply -k "argocd/install/overlays/${HUB_TIER}" \
+  --server-side \
+  --force-conflicts
+
+That single command will suddenly make complete sense instead of looking like pipeline sorcery. 🧩
+
+And we'll keep using this pattern throughout:
+
+Concept → your actual file → what that YAML/code does → why your team needs it → what happens at runtime → how you would troubleshoot it.
+
+That way you're learning Argo CD through the repo you're actually expected to operate, rather than learning a toy lab and then having to translate everything again at work.

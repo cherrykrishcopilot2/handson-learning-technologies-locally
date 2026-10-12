@@ -36,3 +36,8 @@ Early setup is recorded in [Task 012](../tracebility-doc/TASK-012-LOCALSTACK-SET
 Choose one extension at a time; completing every option is not required. LocalStack emulates AWS APIs, not Azure, and is not a prerequisite for Terraform. Verify current service coverage and licensing before selecting it.
 
 Update this document and the linked task record during relevant learning sessions. Check only observed outcomes; record dates and evidence before marking completion.
+
+Follow-up, 2026-10-12: [Task 015](../tracebility-doc/TASK-015-EXPLAIN-CROSS-PROJECT-WORKING-FILES.md) explains the LocalStack staging copies found in the separate Elastic Runner project folder. The maintained lab files are here under `labs/localstack`. This investigation did not change runtime configuration or complete a learner checkpoint.
+
+Consolidation follow-up, 2026-10-12: the preparation copies mentioned above were moved into [the repository archive](../archive/learning-preparation/README.md).
+[Task 016](../tracebility-doc/TASK-016-CONSOLIDATE-LEARNING-PREPARATION-FILES.md) records verification. The current LocalStack lab remains under labs/localstack.

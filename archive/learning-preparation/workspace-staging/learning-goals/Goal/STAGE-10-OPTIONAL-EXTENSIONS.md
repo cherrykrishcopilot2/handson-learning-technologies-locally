@@ -1,0 +1,39 @@
+# Stage 10: Optional cloud and enterprise extensions
+
+Updated: 2026-10-11 (Asia/Calcutta). Track: extension.
+Status: Not started.
+
+[Goals index](<0) goals.md>) · [Learning plan](LEARNING_PLAN.md) · [Task index](<../../../../../tracebility-doc/0) task.md>)
+
+## Understand
+
+- [ ] Select one extension and explain its local scope and limitations.
+
+## Hands-on work
+
+- [ ] Record the chosen extension: LocalStack S3/SQS with Terraform, personal CI, node labels/taints, ApplicationSets, or ARC.
+- [ ] Verify prerequisites, compatibility, access/licensing and capacity for that choice.
+- [ ] Implement one complete integration and record versions/configuration.
+
+## Failure and recovery
+
+- [ ] Introduce a relevant reversible fault: wrong local endpoint, stale image, unschedulable Pod or disconnected destination; diagnose and recover.
+
+## Learning checkpoint
+
+- [ ] Demonstrate the selected integration and explain which parts are local analogies.
+
+## Evidence and completion
+
+No execution task assigned yet. Add a link when work begins; do not mark planned exercises complete.
+
+- [ ] Required work, recovery and learner explanation are demonstrated.
+- [ ] Task evidence and handover are updated; this stage and the goals index agree.
+- [ ] Stage complete.
+
+## Notes
+
+Choose one extension at a time; completing every option is not required. LocalStack emulates AWS APIs, not Azure, and is not a prerequisite for Terraform. Verify current service coverage and licensing before selecting it.
+
+Update this document and the linked task record during relevant learning sessions. Check only observed outcomes; record dates and evidence before marking completion.
+

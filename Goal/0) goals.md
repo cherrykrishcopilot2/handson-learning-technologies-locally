@@ -57,3 +57,8 @@ Selected architecture: application workloads run inside Minikube; LocalStack rem
 Application source is prepared in [Task 014](../tracebility-doc/TASK-014-FRONTEND-AND-PYTHON-API-SOURCE.md).
 Read [Application Teacher](<../apps/order-processing/Application Teacher.md>) before the next application exercise.
 Dockerfiles and Kubernetes implementation are deferred at the user's request. Stage 0 and Stage 1 learner checkpoints remain open.
+
+Documentation follow-up, 2026-10-12: [Task 015](../tracebility-doc/TASK-015-EXPLAIN-CROSS-PROJECT-WORKING-FILES.md) identifies the working copies and documentation skill files in the sibling Elastic Runner folder. Learning-stage status is unchanged.
+
+Repository organization follow-up, 2026-10-12: [Task 016](../tracebility-doc/TASK-016-CONSOLIDATE-LEARNING-PREPARATION-FILES.md) consolidates the former cross-project working files.
+Preparation evidence is now inside this repository's archive; current lab entry points and learner checkpoints are unchanged.

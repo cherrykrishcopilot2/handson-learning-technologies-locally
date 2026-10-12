@@ -1,0 +1,44 @@
+# Stage 1: Terraform fundamentals
+
+Updated: 2026-10-11 (Asia/Calcutta). Track: core course.
+Status: Runtime lifecycle complete; learner checkpoint pending.
+
+[Goals index](<../../../../../Goal/0) goals.md>) · [Learning plan](<../../../../../Goal/LEARNING_PLAN.md>) · [Task index](<../../../../../tracebility-doc/0) task.md>)
+
+## Understand
+
+- [ ] Explain provider, resource, variable, output and state.
+- [ ] Explain init, plan, apply and destroy before executing them.
+
+## Hands-on work
+
+- [x] Locate or install Terraform; record the selected version and Kubernetes provider version.
+- [x] Configure the Kubernetes provider with an explicit local context and preserve the provider lock file.
+- [x] Create only the platform-iac-lab sandbox namespace; inspect outputs and local state.
+- [x] Exclude state/credentials from Git and keep the application namespace separate.
+
+## Failure and recovery
+
+- [x] Change a harmless namespace label outside Terraform, inspect drift and restore the declared value.
+
+## Learning checkpoint
+
+- [ ] Explain the plan and state in your own words.
+- [ ] Create and destroy only the sandbox namespace, verifying the result.
+
+## Code explanations
+
+[Task 006](<../../../../../tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md>) adds explanations beside each HCL setting and guide command.
+Use the [comment standard](<../../../../../LEARNING_CODE_STANDARD.md>) for future files.
+The learner checkpoint remains open.
+[Task 007](<../../../../../tracebility-doc/TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md>) adds readable saved-plan views and a commented state copy. See the [state and plan guide](<../../../../../labs/stage-01-terraform/STATE_AND_PLAN_GUIDE.md>).
+
+## Evidence and completion
+
+Runtime evidence: [Task 005](<../../../../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md>), executed 2026-10-11. Terraform 1.16.5/provider 3.3.0: create, state/output inspection, label drift, in-place repair and destroy passed. Sandbox namespace removed; other namespace names preserved. Checked practical items represent agent execution; the learner must still explain and repeat the lifecycle using the [guide](<../../../../../labs/stage-01-terraform/README.md>).
+
+- [ ] Required work, recovery and learner explanation are demonstrated.
+- [ ] Task evidence and handover are updated; this stage and the goals index agree.
+- [ ] Stage complete.
+
+Update this document and the linked task record during relevant learning sessions. Check only observed outcomes; record dates and evidence before marking completion.

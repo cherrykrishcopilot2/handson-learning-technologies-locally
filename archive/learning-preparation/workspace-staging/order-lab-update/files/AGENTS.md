@@ -1,0 +1,60 @@
+# Learning project instructions
+
+## Code comments
+
+The user requested explanations based on ASD-STE100 Simplified Technical English.
+Follow [LEARNING_CODE_STANDARD.md](LEARNING_CODE_STANDARD.md) for code that you create or change.
+
+Explain each meaningful line and block next to the code.
+Define technical terms. Explain values, inputs, outputs, scope, and effects.
+Use short sentences and consistent terms.
+This rule includes HCL, Kubernetes, Kustomize, Argo CD, scripts, and workflows.
+
+Use a field guide for formats that do not permit comments.
+Use a field guide for generated files rather than changing generated output.
+
+## Teaching documents
+
+Create a topic-specific teaching document when implementing each learning stage.
+Use filenames such as Terraform Teacher.md, Terragrunt Teacher.md, and Argo CD Teacher.md.
+Put the lesson beside that stage's README and code.
+Explain where to start, why the topic matters, what each file does, and how to practise.
+Use a study route, defined terms, guided file reading, predictions, expected results, recovery, and understanding checks.
+Use simple English based on ASD-STE100. Explain each code example.
+Keep README concise and link it to the teaching lesson.
+Update the lesson when related code or learning decisions change.
+Add Mermaid flowcharts when they help explain architecture, dependencies, lifecycle, or failure recovery.
+Use clear labels and short explanations based on ASD-STE100 beside each chart.
+Explain arrow meanings and distinguish target architecture from observed deployment.
+Use Order Processing Lab as the project name and order-processing-lab for example lab identifiers.
+Keep observed execution separate from proposed practice.
+
+## Readable generated files
+
+After creating a saved Terraform plan or changing Terraform state during lab work, run inspect-generated-files.ps1.
+Refresh the copies before handing the work back to the user.
+Store plan views in Readable Files beside the stage code.
+Store state views and commented state copies in Readable State Files.
+Create the folders when required and keep their generated contents outside Git.
+Keep the original plans and state unchanged during inspection.
+Handle absent files by inspecting those that are available.
+The user should receive prepared readable copies without requesting or running inspection each time.
+Apply this convention to later stage inspection tools when their generated files need explanations.
+
+## Commit and push preference
+
+The user gave standing permission on 2026-10-11 to commit and push learning work in this repository.
+Repository: https://github.com/cherrykrishcopilot2/handson-learning-technologies-locally
+Review relevant changes and complete the necessary checks, then commit and push to the current intended branch.
+Do not ask for commit or push confirmation each time.
+Record the result in the task documentation and report the commit and push outcome.
+System sandbox permissions still apply.
+
+## Progress records
+
+Update the relevant stage file under Goal and its task record under tracebility-doc.
+Keep [goals index](<../../../../../Goal/0) goals.md>) and [task index](<tracebility-doc/0) task.md>) consistent.
+Agent execution does not prove that the learner completed a checkpoint.
+
+These instructions record the current user requests.
+They do not restore previous project instructions.

@@ -1,0 +1,19 @@
+# Hands-on learning technologies locally
+
+A progressive hands-on course using Docker, Minikube, Terraform, Terragrunt, Kubernetes, Helm, Argo CD, Istio and supporting platform components.
+
+## Start here
+
+- [Stage goals and checklists](<Goal/0) goals.md>): learning progress and completion evidence.
+
+- [Learning plan](<../../../../Goal/LEARNING_PLAN.md>): ordered stages and completion checkpoints.
+- [Stage 1 Terraform lab](labs/stage-01-terraform/README.md): namespace lifecycle, drift repair and learning exercises.
+- [Task index](<tracebility-doc/0) task.md>): implementation evidence and handover.
+- [Source review](<../../../../tracebility-doc/TASK-001-SOURCE-REVIEW-AND-MINIKUBE-LEARNING-PLAN.md>): original planning observations.
+- [Reference materials](<../../../../Knowledge_base>): supplied notes, knowledge base and starter ZIP.
+
+Stage 0 covers workstation tools, the existing Minikube profile, explicit cluster context and cluster readiness. Later stages introduce infrastructure as code, applications, GitOps, routing, identity and operations.
+
+The reference materials describe patterns and historical snapshots; they are not proof of current deployed configuration. Preserve the original starter ZIP and adapt a separate working variant during the appropriate stage.
+
+This is a local learning environment. Follow the learning plan's ownership boundaries and inspect existing workloads before changing cluster resources.
