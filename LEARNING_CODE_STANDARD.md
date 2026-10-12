@@ -1,11 +1,16 @@
-# Comments for learning code
+# Simple English for learning
 
 Date: 2026-10-11. The user requested ASD-STE100 Simplified Technical English for code explanations.
+
+Update: 2026-10-12. The user extended this rule to all project explanations.
 
 ## Scope
 
 Apply this rule to files we create or change for this learning project.
 This includes Terraform HCL, Terragrunt HCL, Kubernetes YAML, Kustomize files, Argo CD files, scripts, and workflows.
+Apply the writing rules to chat replies, task records, teaching documents, guides, and review prompts.
+Apply the rules to new text and text that you change.
+Keep historical evidence, quoted source text, and generated source files unchanged.
 
 Use the writing rules and dictionary in [ASD-STE100](https://www.asd-ste100.org/STE_faq.html).
 Keep code identifiers, command names, and API field names exact.

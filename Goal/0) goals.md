@@ -42,6 +42,11 @@ This is the project convention for active work, not a background watcher. Reasse
 
 ## Teaching lessons
 
+Use English based on ASD-STE100 for all project explanations.
+This includes chat replies, comments, task records, and teaching documents.
+See [writing rules](../LEARNING_CODE_STANDARD.md) and [Task 006](../tracebility-doc/TASK-006-ADD-SIMPLE-CODE-COMMENTS.md).
+This language change does not complete a learning stage.
+
 - [Stage 1: Terraform Teacher](<../labs/stage-01-terraform/Terraform Teacher.md>) — start with Sections 1–4, then follow the study route.
 
 Add each later lesson when its stage starts. Use a topic-specific filename beside the stage code.
