@@ -3,6 +3,8 @@
 Updated: 2026-10-12 (Asia/Calcutta). Track: extension.
 Status: LocalStack and Terraform resource lifecycle verified; application integration and learner checkpoint pending.
 
+Publication, 2026-10-12: the approved Terraform AWS module, lesson and delivery record are pushed to main. [Task 019](../tracebility-doc/TASK-019-TERRAFORM-LOCAL-AWS-RESOURCE-LIFECYCLE.md) records remote verification. Use the [ChatGPT review guide](../labs/terraform-aws/CHATGPT_REVIEW_GUIDE.md) for the separate assessment. Learner completion remains pending.
+
 [Goals index](<0) goals.md>) · [Learning plan](LEARNING_PLAN.md) · [Task index](<../tracebility-doc/0) task.md>)
 
 ## Understand

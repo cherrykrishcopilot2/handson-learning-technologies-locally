@@ -1,6 +1,6 @@
 # Learning goals and progress
 
-Updated: 2026-10-11 (Asia/Calcutta).
+Updated: 2026-10-12 (Asia/Calcutta).
 
 [Learning plan](LEARNING_PLAN.md) defines the course. Stage documents track learning progress; [task records](<../tracebility-doc/0) task.md>) preserve changes, execution evidence and handover.
 
@@ -69,6 +69,8 @@ Teaching mode, 2026-10-12: continuous explanation in Codex, then separate assess
 Current route clarification, 2026-10-12: use Terraform to provision S3, DynamoDB, and SQS in external LocalStack, then connect that same module to Terragrunt while preserving its state. The namespace lab was an introduction, not a replacement for AWS provisioning. [Task 010](../tracebility-doc/TASK-010-APPLICATION-DRIVEN-LEARNING-PROPOSAL.md) records the route. The review prompt now lists actual pushed topic commits; no learner checkpoint is completed by this documentation.
 
 Terraform AWS implementation, 2026-10-12: [Task 019](../tracebility-doc/TASK-019-TERRAFORM-LOCAL-AWS-RESOURCE-LIFECYCLE.md) records provisioning, API checks, drift repair and cleanup/recreation. Start with [Terraform AWS Resources Teacher](<../labs/terraform-aws/Terraform AWS Resources Teacher.md>). Existing state will support the next Terragrunt lesson. Learner assessment remains external and pending.
+
+Terraform AWS publication, 2026-10-12: the approved implementation and delivery record are pushed to main. [ChatGPT review guide](../labs/terraform-aws/CHATGPT_REVIEW_GUIDE.md) explains the generated prompt with actual published commits. Publication does not complete a learner checkpoint.
 
 Repository preference, 2026-10-12: stage and commit checked changes automatically; ask before pushing. [Task 017](../tracebility-doc/TASK-017-STAGE-AND-COMMIT-AUTOMATICALLY-ASK-BEFORE-PUSH.md) records this change. Learning-stage completion is unchanged.
 
