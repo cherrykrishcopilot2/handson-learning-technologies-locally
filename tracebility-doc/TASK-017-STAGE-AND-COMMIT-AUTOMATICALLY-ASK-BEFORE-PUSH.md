@@ -35,3 +35,9 @@ Learning checkpoints remain open.
 - Authorization/dependencies: staging and commits are authorized. Push approval has not been granted for these changes. System sandbox requirements are separate from the repository preference.
 
 Next task: Not assigned.
+
+### Delivery authorization follow-up: 2026-10-12
+
+The user explicitly allowed pushing the continuous teaching update and receiving a ChatGPT review prompt. This authorizes publishing the pending local preference/feedback commits together with Task 018's reviewed teaching changes. Future unrelated pushes still require approval. This note records authorization, not a completed push.
+
+Next task: Not assigned.

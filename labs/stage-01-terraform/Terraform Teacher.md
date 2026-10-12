@@ -11,6 +11,11 @@ Start with understanding, then read the code, then practise.
 Do not run every command before you understand its purpose.
 Use the README as a command reference after this lesson.
 
+Teaching preference, 2026-10-12: read the explanations continuously.
+You do not need to answer questions in the Codex chat between teaching steps.
+Use the completed lesson and [ChatGPT review prompt](<ChatGPT Review Prompt.md>) for a separate review afterward.
+Questions and predictions below are optional review/practice material, not required interruptions during teaching.
+
 | Learning question | What this lesson gives you |
 | --- | --- |
 | Where do I start? | Read Sections 1–4 first. Establish the goal, tools, and three views of the resource. |
@@ -801,6 +806,187 @@ Finish with the understanding questions.
 Use [Stage 1 goals](../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md) to record progress.
 Use [task records](<../../tracebility-doc/0) task.md>) for evidence and handover.
 Stage 1 remains open until you explain and repeat the exercise.
+
+## 13. Continuous walkthrough: what each operation means
+
+This section teaches the complete foundation without asking you to stop and answer.
+Examples describe proposed practice. No new runtime execution is claimed.
+
+### The system and the files
+
+Minikube supplies the existing Kubernetes cluster.
+Terraform does not create that cluster in this lesson.
+Terraform manages one namespace inside it.
+A namespace groups Kubernetes objects. It is not another cluster.
+
+Terraform reads all `.tf` files in this directory as one configuration.
+The filenames help people organize the lesson; they do not define an execution order.
+
+| File | Read it for | Effect |
+| --- | --- | --- |
+| `versions.tf` | Terraform and provider version requirements. | Selects the permitted tools. It does not select the target cluster. |
+| `variables.tf` | The `kubeconfig_path` input. | Supplies a file path, normally `~/.kube/config`. It does not copy credentials. |
+| `main.tf` | Provider settings and the namespace resource. | Selects context `minikube` and declares `platform-iac-lab` with labels. |
+| `outputs.tf` | Values to display after apply. | Reads the namespace name and UID; declares a context text output. It creates no extra objects. |
+| `.terraform.lock.hcl` | Provider selection and package checksums. | Records the chosen provider dependency. Keep it in Git. |
+| `terraform.tfstate` | Managed-object mapping and stored attributes. | Records what this configuration manages. Keep it outside Git. |
+
+The provider is a plugin named `hashicorp/kubernetes`.
+It sends requests to the Kubernetes API, or application programming interface.
+Kubeconfig supplies connection details and a user identity.
+`config_context = "minikube"` selects an entry inside that file.
+It takes precedence over the global current context for this provider.
+Verify the entry still points to the local cluster before practice.
+
+The resource type is `kubernetes_namespace_v1`.
+Its local Terraform name is `lab`.
+Its complete Terraform address is `kubernetes_namespace_v1.lab`.
+Its real Kubernetes name is `platform-iac-lab`.
+These names have different roles; they do not identify two namespaces.
+
+### Initialize and check
+
+`terraform init` prepares the working directory and required provider.
+It does not create this namespace.
+`terraform fmt -check` checks formatting without rewriting files.
+`terraform validate` checks configuration structure and arguments.
+Validation does not prove the cluster is reachable.
+
+The executable is installed in a versioned folder rather than the global PATH.
+The following PowerShell setup prepares a variable for the lesson commands.
+Run from the stage directory only when you begin practice.
+
+```powershell
+# Store the prepared Terraform executable path in a variable named tf.
+# LOCALAPPDATA identifies this Windows user's local application directory.
+# Join-Path combines that directory with the versioned installation path.
+$tf = Join-Path $env:LOCALAPPDATA 'hands-on-learning\tools\terraform\1.16.5\terraform.exe'
+# The ampersand starts the executable whose path is stored in tf.
+# Init prepares this directory and its required provider; it does not create the namespace.
+& $tf init
+# Check formatting without changing the source files.
+& $tf fmt -check
+# Validate the configuration structure; do not treat this as a cluster readiness check.
+& $tf validate
+```
+
+### Plan, inspect, and apply
+
+A normal plan compares configuration, recorded state, and current managed-object attributes read through the provider.
+It proposes operations to reach the desired configuration.
+The plan does not execute those resource changes.
+
+| Plan symbol | Meaning |
+| --- | --- |
+| `+` | Create a resource. |
+| `~` | Update the existing resource in place. |
+| `-` | Destroy a resource. |
+| `-/+` | Destroy and recreate a resource. This is a replacement, not an in-place update. |
+
+If the sandbox is absent and state is empty, the expected creation plan has one addition.
+That is an expectation for practice, not a current cluster observation.
+
+```powershell
+# Save proposed resource operations to create.tfplan without performing them.
+# Quote the entire option so PowerShell passes it as one native argument.
+& $tf plan '-out=create.tfplan'
+# Display the saved plan for review.
+& $tf show create.tfplan
+# Perform the operations from that reviewed saved plan.
+# This creates the namespace if the saved plan proposes its creation and apply succeeds.
+& $tf apply create.tfplan
+```
+
+Saved plans describe a particular proposed change. They are not reusable source configuration.
+A later state-changing operation can make a saved plan stale.
+Create and review a fresh plan when its assumptions no longer hold.
+
+Apply sends the resource operations through the provider.
+Kubernetes assigns a UID, or unique identifier, to the namespace.
+Terraform records the resulting managed-object mapping and attributes in state.
+State is not a backup of the entire cluster or the application's order data.
+
+`terraform state list` displays managed resource addresses.
+`terraform state show kubernetes_namespace_v1.lab` displays that resource's stored attributes.
+`terraform output` displays declared output values stored in state.
+`terraform show create.tfplan` displays a saved plan; these commands serve different purposes.
+
+The `cluster_context` output is declared text. It does not independently verify the actual target cluster.
+A matching configuration and live object should produce a subsequent plan with no resource changes.
+
+### Repair drift or choose a new desired value
+
+Drift means the live object differs from the declared desired result.
+Suppose configuration says `exercise=baseline`, but kubectl changes the live label to another value.
+Terraform does not repair it automatically after the kubectl command.
+The next normal plan proposes an in-place label update back to `baseline`.
+Applying that reviewed plan performs the repair.
+The namespace stays the same object; this label update does not replace it.
+
+Suppose you instead want the label to become `canary`.
+Change the configuration to `exercise=canary`, then review and apply the new plan.
+The desired result has changed, so Terraform now proposes updating the live label to `canary`.
+Both examples update a label; the reason for the update differs.
+Do not change configuration to accept an unwanted manual change when your goal is to restore the declared value.
+
+```mermaid
+flowchart TD
+  C["Configuration: desired label"] --> P["Plan: compare and propose"]
+  S["State: recorded managed object"] --> P
+  L["Kubernetes: live namespace"] --> P
+  P --> R["Read the saved plan"]
+  R --> A["Apply the reviewed operations"]
+  A --> K["Kubernetes changes the namespace"]
+  K --> U["Terraform records the result in state"]
+```
+
+Arrows into Plan show its information sources.
+The later arrows show the proposed review-and-apply sequence.
+This diagram explains the operation. It does not establish current runtime state.
+
+### Delete the sandbox and read the remaining files
+
+A destroy plan proposes deletion of resources managed by this configuration.
+It does not propose deleting the Minikube cluster or unrelated namespaces.
+Deleting a namespace also deletes resources inside it, so keep this exercise namespace empty.
+
+```powershell
+# Save proposed deletion operations for this configuration's managed resources.
+& $tf plan -destroy '-out=destroy.tfplan'
+# Read the deletion plan before performing it.
+& $tf show destroy.tfplan
+# Perform only the operations in that reviewed deletion plan.
+& $tf apply destroy.tfplan
+```
+
+Successful cleanup leaves no managed namespace resource in this local state.
+The `.tf` files still declare the namespace.
+A later normal plan therefore proposes creating it again.
+Source files, provider cache, lock file, saved plans, and an empty state can remain after cleanup.
+Destroying infrastructure does not mean deleting the working directory.
+
+After creating a saved plan or changing state during assistant-run practice, the assistant runs `inspect-generated-files.ps1`.
+It prepares readable views without changing the original plan or state.
+Those generated views remain outside Git.
+This explanation created neither a saved plan nor a state change.
+
+### Common errors and their meaning
+
+A refused connection usually requires checking the cluster, selected context, and endpoint.
+An unsupported version requires checking `versions.tf` and the selected executable/provider.
+An unexpected existing namespace requires checking ownership and state before making changes.
+Do not remove state to hide a mismatch; state connects configuration addresses with managed objects.
+
+For `plan -detailed-exitcode`, 0 means no changes, 2 means proposed changes, and 1 means an error.
+In PowerShell, read `$LASTEXITCODE` immediately after the native command.
+
+### Teaching delivery and separate assessment
+
+This walkthrough completes the written foundational explanation, not the learner checkpoint.
+Use [ChatGPT Review Prompt.md](<ChatGPT Review Prompt.md>) after finishing the lesson.
+The delivery message supplies the exact commit and source paths.
+Ask ChatGPT to assess understanding separately and distinguish explanations from actual practical execution.
+Private-repository access must be established before it claims to have read the files.
 
 ## Official references
 

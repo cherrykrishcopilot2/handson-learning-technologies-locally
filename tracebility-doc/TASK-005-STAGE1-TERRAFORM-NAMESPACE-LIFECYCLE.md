@@ -99,4 +99,8 @@ Execution: documentation review only. No Terraform command, saved plan, state ch
 Results: two concepts were demonstrated in the learner's answer. Command identification and the desired-change versus drift distinction need a follow-up answer. Full concept explanations and independent practice remain pending; no broad checklist item is completed.
 Handover: assume repair restored the live label to `baseline`. The learner now changes configuration to `exercise=canary`. Ask what the next normal plan proposes and why. Continue this record for the same lesson. Stage and commit reviewed documentation locally; obtain approval before pushing.
 
+### Teaching mode correction: 2026-10-12
+
+The user prefers continuous teaching without in-chat quiz interruptions. Codex supplies the complete explanation and a commit-specific prompt; ChatGPT performs later assessment. The earlier interactive handover is superseded by this preference. [Task 018](TASK-018-CONTINUOUS-TEACHING-AND-CHATGPT-REVIEW.md) records the walkthrough and delivery. The first learner answer remains historical evidence; broader assessment and practical repetition remain pending.
+
 Next task: Not assigned.

@@ -64,6 +64,8 @@ Learning resume, 2026-10-12: the guided Terraform explanation checkpoint has sta
 
 First learner answer recorded, 2026-10-12: no automatic Terraform repair and plan's proposed changes were explained. Feedback covers apply and desired configuration versus live drift. Continue Task 005; the full Stage 1 checkpoint remains open.
 
+Teaching mode, 2026-10-12: continuous explanation in Codex, then separate assessment in ChatGPT using the delivered commit. [Task 018](../tracebility-doc/TASK-018-CONTINUOUS-TEACHING-AND-CHATGPT-REVIEW.md) records the complete Terraform walkthrough and review prompt. Learner checkpoints remain open.
+
 Repository preference, 2026-10-12: stage and commit checked changes automatically; ask before pushing. [Task 017](../tracebility-doc/TASK-017-STAGE-AND-COMMIT-AUTOMATICALLY-ASK-BEFORE-PUSH.md) records this change. Learning-stage completion is unchanged.
 
 Repository organization follow-up, 2026-10-12: [Task 016](../tracebility-doc/TASK-016-CONSOLIDATE-LEARNING-PREPARATION-FILES.md) consolidates the former cross-project working files.

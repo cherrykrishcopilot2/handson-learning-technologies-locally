@@ -29,6 +29,15 @@ Explain arrow meanings and distinguish target architecture from observed deploym
 Use Order Processing Lab as the project name and order-processing-lab for example lab identifiers.
 Keep observed execution separate from proposed practice.
 
+### Teaching and review preference
+
+Teach the lesson continuously. Do not interrupt teaching with quiz questions or requests for learner answers.
+Explain examples, commands, results, and recovery directly.
+Keep understanding questions in the completed teaching document for later review.
+After delivering a lesson, provide a copyable ChatGPT review prompt with the exact teaching commit and file paths.
+The user will ask ChatGPT to assess understanding separately.
+Do not mark learner checkpoints complete from teaching delivery or agent execution.
+
 ## Readable generated files
 
 After creating a saved Terraform plan or changing Terraform state during lab work, run inspect-generated-files.ps1.

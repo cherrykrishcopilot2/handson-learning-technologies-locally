@@ -8,6 +8,10 @@ Read [Terraform Teacher.md](<Terraform Teacher.md>) for a guided lesson.
 It explains the tools, each file, the operation sequence, and the learning checkpoints.
 Use this README as a compact command reference afterward.
 
+Teaching continues without in-chat quiz interruptions.
+After reading the lesson, use [ChatGPT Review Prompt.md](<ChatGPT Review Prompt.md>) for a separate review.
+Use the exact teaching commit supplied in the delivery message.
+
 ## How to read the code
 
 The four HCL files contain explanations beside each block and setting.
