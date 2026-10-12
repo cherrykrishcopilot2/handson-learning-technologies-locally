@@ -1,6 +1,6 @@
 # Stage 1: Terraform fundamentals
 
-Updated: 2026-10-11 (Asia/Calcutta). Track: core course.
+Updated: 2026-10-12 (Asia/Calcutta). Track: core course.
 Status: Runtime lifecycle complete; learner checkpoint pending.
 
 [Goals index](<0) goals.md>) · [Learning plan](LEARNING_PLAN.md) · [Task index](<../tracebility-doc/0) task.md>)
@@ -56,3 +56,5 @@ Runtime evidence: [Task 005](../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESP
 - [ ] Stage complete.
 
 Update this document and the linked task record during relevant learning sessions. Check only observed outcomes; record dates and evidence before marking completion.
+
+Guided session, 2026-10-12: resumed the explanation checkpoint in Terraform Teacher Sections 1–4. The first prediction covers a manual label change, plan, and apply. No learner answer or new runtime result is recorded yet. Continue in Task 005; all open learning items remain open.

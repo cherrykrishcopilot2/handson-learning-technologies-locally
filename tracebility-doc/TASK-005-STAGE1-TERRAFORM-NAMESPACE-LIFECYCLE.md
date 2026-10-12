@@ -78,3 +78,15 @@ Understand: configuration declares the desired label. Execute: create, inspect, 
 The tested Stage 1 lab was committed and pushed as `a5cd584a736b219f0456c5f7f2212eb63c0ffc03`. The user requested ASD-STE100 explanations beside code. [Task 006](TASK-006-ADD-SIMPLE-CODE-COMMENTS.md) adds those explanations. The learner checkpoint remains pending.
 
 Next task: 006 - Add simple code comments for learning.
+
+### Guided learning resume: 2026-10-12
+
+Understanding: the user said "let begin" after the agreed resume route: Terraform checkpoint, application request flow, then Docker/Kubernetes together.
+Implementation: added a first guided prediction to [Terraform Teacher](<../labs/stage-01-terraform/Terraform Teacher.md>) and updated stage/index records. Existing HCL is unchanged.
+Verified starting revision: `47ae8823ffd41bf59e7e39f9eb88ed626e2b499b`, branch `main`, clean working tree.
+Execution: read the four HCL files, teacher, README, stage goals, and previous Task 005 evidence. No Terraform command or cluster operation ran. No new plan or state was created, so generated-file inspection is not applicable.
+Results: explanation session started. Learner answers, current cluster readiness, and independent repetition remain pending. The earlier successful runtime exercise is historical evidence.
+Handover: first distinguish desired configuration, the live namespace, and recorded state. Predict the response to changing `exercise` outside Terraform. Explain whether plan repairs it and which command performs the change. Review the learner's answer before proceeding to practice or Docker. Do not mark a checkpoint complete from this explanation alone.
+Validation/publication: review the documentation links and whitespace changes, then use standing commit/push permission. Record the actual publication outcome after execution.
+
+Next task: Not assigned.

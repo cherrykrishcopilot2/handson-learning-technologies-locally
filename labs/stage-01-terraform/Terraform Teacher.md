@@ -1,6 +1,6 @@
 # Stage 1: Terraform Teacher
 
-Updated: 2026-10-11.
+Updated: 2026-10-12.
 Topic: one namespace in local Minikube.
 
 [Stage checklist](../../Goal/STAGE-01-TERRAFORM-FUNDAMENTALS.md) · [Quick guide](README.md) · [Recorded run](../../tracebility-doc/TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md)
@@ -156,6 +156,21 @@ It detects the difference and proposes a repair.
 State is not a copy of the entire cluster.
 It records this configuration's managed objects.
 An empty resource list does not mean the cluster has no resources.
+
+### First guided checkpoint
+
+Resume session: 2026-10-12. This is a prediction exercise, not a new runtime result.
+
+Configuration contains `exercise=baseline`.
+Suppose the namespace exists and its live label becomes `exercise=changed-outside-terraform`.
+No Terraform command runs after this manual change.
+
+Predict whether Terraform repairs the label immediately.
+Then explain what a normal `terraform plan` proposes and whether that plan performs the repair.
+Finally, name the command that performs the reviewed change.
+
+Use configuration, live object, and state as separate terms in your explanation.
+Your answer and later practice are still needed before completing the checkpoint.
 
 ### The connection path
 
