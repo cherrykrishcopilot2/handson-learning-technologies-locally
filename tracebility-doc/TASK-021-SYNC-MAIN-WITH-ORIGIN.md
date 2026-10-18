@@ -24,10 +24,12 @@ Integration: merge `origin/main` into `main` to preserve both branch histories a
 - Added this task record and its index entry to the merge result.
 - Created merge commit `dcf25c5` (`merge: sync main with origin`). It includes local commit `0b93c2e` and remote commits `3f4d561` and `bbf953d`.
 - Pushed `main` to `origin/main`. Git reported `bbf953d..dcf25c5 main -> main`.
-- Pending: publish this completion update and verify that local `main` and `origin/main` match.
+- Committed the completion update and pushed it. Git reported `dcf25c5..24c4ce3 main -> main`.
+- Fetched `origin/main` again. Local `main` and `origin/main` both resolved to `24c4ce3d6d2f8aef4ce31217a4f30f1ce7ec0099`.
+- The final ahead/behind count was `0 0`. No tracked changes remained. The untracked `.codex-remote-attachments/` directory remained untouched.
 
 ## Results
 
-Status: merge and first push complete. The completion update and final remote verification remain.
+Status: complete. The local and remote `main` branches match, and the tracked working tree is clean.
 
 Next task: Not assigned.
