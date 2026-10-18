@@ -96,3 +96,15 @@ Handover: use AGENTS.md and LEARNING_CODE_STANDARD.md for each future explanatio
 The earlier Task 007 remains the historical next task for the original code-comment work.
 
 Next task: Not assigned.
+
+### Publication follow-up: 2026-10-18
+
+Observed: the user requested publication of all local work.
+Before publication, `main` was one commit ahead of `origin/main`.
+The local commit was `3f4d561`, which records the project-wide ASD-STE100 communication rule.
+The working tree had no other changes.
+
+The publication record was added after the commit was verified.
+The two commits will be pushed together.
+
+Next task: Not assigned.
