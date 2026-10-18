@@ -45,6 +45,8 @@ Terraform execution: [Task 019](../tracebility-doc/TASK-019-TERRAFORM-LOCAL-AWS-
 
 Choose one extension at a time; completing every option is not required. LocalStack emulates AWS APIs, not Azure, and is not a prerequisite for Terraform. Verify current service coverage and licensing before selecting it.
 
+Design follow-up, 2026-10-18: the [hybrid OCI learning strategy](HYBRID-OCI-LEARNING-STRATEGY.md) proposes an optional, separate OCI Dev exercise. It preserves this LocalStack extension and its Terraform state. No OCI work or learner checkpoint is complete because of this design.
+
 Update this document and the linked task record during relevant learning sessions. Check only observed outcomes; record dates and evidence before marking completion.
 
 Follow-up, 2026-10-12: [Task 015](../tracebility-doc/TASK-015-EXPLAIN-CROSS-PROJECT-WORKING-FILES.md) explains the LocalStack staging copies found in the separate Elastic Runner project folder. The maintained lab files are here under `labs/localstack`. This investigation did not change runtime configuration or complete a learner checkpoint.

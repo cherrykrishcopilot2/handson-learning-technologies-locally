@@ -1,8 +1,10 @@
 # Learning goals and progress
 
-Updated: 2026-10-12 (Asia/Calcutta).
+Updated: 2026-10-18 (Asia/Calcutta).
 
 [Learning plan](LEARNING_PLAN.md) defines the course. Stage documents track learning progress; [task records](<../tracebility-doc/0) task.md>) preserve changes, execution evidence and handover.
+
+[Hybrid OCI learning strategy](HYBRID-OCI-LEARNING-STRATEGY.md) records an optional Dev design. It does not change stage status or authorize OCI resources. [Task 022](../tracebility-doc/TASK-022-RECORD-HYBRID-OCI-STRATEGY.md) records this research.
 
 ## Core course
 

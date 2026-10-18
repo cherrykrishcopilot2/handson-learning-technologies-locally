@@ -23,3 +23,4 @@
 | 019 | Terraform local AWS resource lifecycle | Lifecycle verified and delivery pushed; resources retained for Terragrunt; learner review pending | 2026-10-12 | [Task 019](TASK-019-TERRAFORM-LOCAL-AWS-RESOURCE-LIFECYCLE.md) |
 | 020 | Apply Codex governance workflow | Governance record added; local commit pending Git safe-directory protection | 2026-10-03 | [Task 020](TASK-020-APPLY-CODEX-GOVERNANCE.md) |
 | 021 | Sync local main with origin/main | Complete; merge and task record pushed | 2026-10-18 | [Task 021](TASK-021-SYNC-MAIN-WITH-ORIGIN.md) |
+| 022 | Record hybrid OCI learning strategy | Design recorded; publication pending | 2026-10-18 | [Task 022](TASK-022-RECORD-HYBRID-OCI-STRATEGY.md) |
