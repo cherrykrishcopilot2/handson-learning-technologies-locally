@@ -21,10 +21,14 @@ The [goals index](<../Goal/0) goals.md>) and [Stage 10 goal](../Goal/STAGE-10-OP
 - Verified that `main` tracked `origin/main`. The only unrelated working-tree item was the untracked `.codex-remote-attachments/` directory. It was left outside this task.
 - Refreshed `origin/main` before editing. No remote update was reported.
 - Added the design and links. No lab runtime command, Terraform plan, state change, cloud action, or learner assessment was performed.
-- Pending: review document links and Git diff, commit these files, push, and verify both branch tips.
+- Checked the document scope, local links, Mermaid node labels, staged paths, and `git diff --cached --check`. No whitespace error was reported.
+- Created commit `617ffb42c91356f825d5d5ac81d1165c7440a1e1` (`docs: record hybrid OCI learning strategy`).
+- Pushed the design. Git reported `d51c9c4..617ffb4 main -> main`.
+- Fetched `origin/main` after the push. Local and remote tips both resolved to `617ffb42c91356f825d5d5ac81d1165c7440a1e1`. Ahead/behind counts were `0 0`.
+- No tracked changes remained after that push. The untracked `.codex-remote-attachments/` directory remained outside the commit.
 
 ## Results
 
-Status: design saved locally for review; publication pending. No stage or learner checkpoint is complete because of this work.
+Status: design committed and published. The design push and remote verification succeeded. This receipt records the verified result. No stage or learner checkpoint is complete because of this work.
 
 Next task: Not assigned. Await the user's decision on the hybrid design before any OCI implementation.
