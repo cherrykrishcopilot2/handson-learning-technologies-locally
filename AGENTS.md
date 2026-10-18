@@ -1,5 +1,18 @@
 # Learning project instructions
 
+## Language for all explanations
+
+Use English based on ASD-STE100 Simplified Technical English for all explanations in this project.
+This rule applies to chat replies, code comments, task records, teaching documents, guides, and review prompts.
+Use short sentences. Give one instruction in each sentence.
+Use active sentences. Use the same term for the same item.
+Define technical terms when you first use them.
+Keep code identifiers, commands, file paths, and quoted source text exact.
+Explain technical names in the text beside them.
+Follow [LEARNING_CODE_STANDARD.md](LEARNING_CODE_STANDARD.md) for the writing rules.
+Apply this rule to new text and text that you change.
+Keep historical evidence and generated source files unchanged.
+
 ## Code comments
 
 The user requested explanations based on ASD-STE100 Simplified Technical English.

@@ -7,7 +7,7 @@
 | 003 | Stage 0 workstation and cluster readiness | Runtime checks complete; learner checkpoint pending | 2026-10-11 | [Task 003](TASK-003-STAGE0-WORKSTATION-AND-CLUSTER.md) |
 | 004 | Add stage goals and checklists | Complete for documentation; learning stages remain in progress/planned | 2026-10-11 | [Task 004](TASK-004-ADD-STAGE-GOALS-AND-CHECKLISTS.md) |
 | 005 | Stage 1 Terraform namespace lifecycle | Runtime lifecycle complete; first learner answer recorded, checkpoint pending | 2026-10-12 | [Task 005](TASK-005-STAGE1-TERRAFORM-NAMESPACE-LIFECYCLE.md) |
-| 006 | Add simple code comments for learning | Complete for comments and configuration validation | 2026-10-11 | [Task 006](TASK-006-ADD-SIMPLE-CODE-COMMENTS.md) |
+| 006 | Simple English for learning explanations | Language rule saved and pushed; learner progress unchanged | 2026-10-18 | [Task 006](TASK-006-ADD-SIMPLE-CODE-COMMENTS.md) |
 | 007 | Read saved plans and explain Terraform state | Complete for readable views; learner checkpoint pending | 2026-10-11 | [Task 007](TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md) |
 | 008 | Add a guided Terraform teaching lesson | Complete for documentation; learner checkpoint pending | 2026-10-11 | [Task 008](TASK-008-ADD-GUIDED-TERRAFORM-LESSON.md) |
 | 009 | Prepare readable plan and state files during lab work | Complete for workflow convention and generated views | 2026-10-11 | [Task 009](TASK-009-PREPARE-READABLE-FILES-AUTOMATICALLY.md) |
@@ -22,3 +22,4 @@
 | 018 | Continuous teaching and ChatGPT review | Teaching published; actual pushed commit history added locally; assessment pending | 2026-10-12 | [Task 018](TASK-018-CONTINUOUS-TEACHING-AND-CHATGPT-REVIEW.md) |
 | 019 | Terraform local AWS resource lifecycle | Lifecycle verified and delivery pushed; resources retained for Terragrunt; learner review pending | 2026-10-12 | [Task 019](TASK-019-TERRAFORM-LOCAL-AWS-RESOURCE-LIFECYCLE.md) |
 | 020 | Apply Codex governance workflow | Governance record added; local commit pending Git safe-directory protection | 2026-10-03 | [Task 020](TASK-020-APPLY-CODEX-GOVERNANCE.md) |
+| 021 | Sync local main with origin/main | Remote history merged; push pending | 2026-10-18 | [Task 021](TASK-021-SYNC-MAIN-WITH-ORIGIN.md) |

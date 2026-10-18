@@ -70,3 +70,41 @@ Comments do not establish that the learner has completed an exercise.
 The code explanations were committed and pushed as `08327fe25dad648a53a1f1c310ceacbe751d67f7`. The user then requested readable saved plans and comments for generated state. [Task 007](TASK-007-READ-PLANS-AND-EXPLAIN-STATE.md) supplies the inspection views and JSONC learning copy.
 
 Next task: 007 - Read saved plans and explain Terraform state.
+
+### Follow-up: 2026-10-12 - Use simple English for all explanations
+
+Understanding: the user requested ASD-STE100 for all future explanations, comments, task records, and teaching documents.
+The purpose is to make learning easier and faster.
+
+Implementation: added this rule to AGENTS.md and expanded LEARNING_CODE_STANDARD.md.
+The rule includes chat replies, guides, and review prompts.
+Use short sentences, active sentences, defined terms, and consistent terms.
+Keep commands, code identifiers, file paths, and quoted source text exact.
+Apply the rule to new text and text that changes.
+Historical records and generated source files keep their original content.
+
+Execution: reviewed the changed instructions and their links.
+No code, infrastructure, saved plan, or Terraform state changed.
+No full check against the ASD-STE100 dictionary was performed.
+
+Results: the broader language rule is saved for this project.
+The task and goals indexes record the change.
+Learner progress is unchanged.
+Save the reviewed changes in a local commit. Push approval is still required for this new change.
+
+Handover: use AGENTS.md and LEARNING_CODE_STANDARD.md for each future explanation.
+The earlier Task 007 remains the historical next task for the original code-comment work.
+
+Next task: Not assigned.
+
+### Publication follow-up: 2026-10-18
+
+Observed: the user requested publication of all local work.
+Before publication, `main` was one commit ahead of `origin/main`.
+The local commit was `3f4d561`, which records the project-wide ASD-STE100 communication rule.
+The working tree had no other changes.
+
+The publication record was added after the commit was verified.
+The two commits will be pushed together.
+
+Next task: Not assigned.
