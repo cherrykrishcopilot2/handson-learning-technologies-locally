@@ -22,10 +22,12 @@ Integration: merge `origin/main` into `main` to preserve both branch histories a
 - Checked the merge tree. It showed no content conflicts. Git merged the histories without stopping for conflicts.
 - Preserved the untracked `.codex-remote-attachments/` directory. It was not added to the merge.
 - Added this task record and its index entry to the merge result.
-- Pending: commit the merge, push with the user's authorization, and verify the remote tip and clean tracked working tree.
+- Created merge commit `dcf25c5` (`merge: sync main with origin`). It includes local commit `0b93c2e` and remote commits `3f4d561` and `bbf953d`.
+- Pushed `main` to `origin/main`. Git reported `bbf953d..dcf25c5 main -> main`.
+- Pending: publish this completion update and verify that local `main` and `origin/main` match.
 
 ## Results
 
-Status: in progress. The merge is prepared, but the push and final remote verification are not complete.
+Status: merge and first push complete. The completion update and final remote verification remain.
 
 Next task: Not assigned.
