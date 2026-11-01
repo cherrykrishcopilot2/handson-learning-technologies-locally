@@ -21,3 +21,4 @@
 | 017 | Stage and commit automatically; ask before push | Project-only preference recorded; direct-commit clarification local, push pending | 2026-10-12 | [Task 017](TASK-017-STAGE-AND-COMMIT-AUTOMATICALLY-ASK-BEFORE-PUSH.md) |
 | 018 | Continuous teaching and ChatGPT review | Teaching published; actual pushed commit history added locally; assessment pending | 2026-10-12 | [Task 018](TASK-018-CONTINUOUS-TEACHING-AND-CHATGPT-REVIEW.md) |
 | 019 | Terraform local AWS resource lifecycle | Lifecycle verified and delivery pushed; resources retained for Terragrunt; learner review pending | 2026-10-12 | [Task 019](TASK-019-TERRAFORM-LOCAL-AWS-RESOURCE-LIFECYCLE.md) |
+| 020 | Terragrunt environments and teacher | Files prepared; Terragrunt validation and dev plan pending | 2026-11-01 | [Task 020](TASK-020-TERRAGRUNT-ENVIRONMENTS-AND-TEACHER.md) |
