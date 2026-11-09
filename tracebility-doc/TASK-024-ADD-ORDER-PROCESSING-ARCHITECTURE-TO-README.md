@@ -24,7 +24,7 @@ No application or infrastructure operation ran.
 
 ## Results
 
-Status: README update complete and checked. Changes remain local and uncommitted.
+Status: README update complete and checked. Commit `20b3bf3` was pushed to `origin/main` on 2026-11-09.
 The diff check passed. All three lesson links and the task record link resolve.
 The Mermaid flow has numbered labels from 1 through 9. Each workload label shows its planned or running status.
 No Mermaid renderer or deployment test ran.
@@ -32,8 +32,8 @@ No Mermaid renderer or deployment test ran.
 ### Handover
 
 - Starting point: repository root `README.md` and this task record.
-- Remaining work: none for this README change. The user may request a commit or push separately.
+- Remaining work: none for this README change.
 - Acceptance: the diagram clearly separates planned Minikube workloads from running LocalStack services and explains all arrows.
-- Authorization: the user requested this README change. No commit or push was requested.
+- Authorization: the user requested this README change. The user later requested the commit and push.
 
 Next task: Not assigned.

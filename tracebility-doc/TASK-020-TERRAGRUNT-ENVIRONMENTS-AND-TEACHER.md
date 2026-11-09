@@ -122,3 +122,12 @@ LocalStack must run before the dev Terragrunt plan can refresh the AWS resources
 Minikube is not required for that plan.
 
 Next task: Not assigned.
+
+### Publication: 2026-11-09
+
+Performed by: Codex. Reviewed and committed the Terragrunt dev validation, lesson updates, and dev provider lock file in `20b3bf3`.
+The staged diff check passed. The user authorized a push, and `git push origin main` published `20b3bf3`.
+The dev resource inspection and no-change plan were reported by the user before this publication.
+Staging and prod remain configuration only. No application integration or Minikube deployment was included.
+
+Next task: Not assigned.

@@ -26,4 +26,4 @@
 | 021 | Sync local main with origin/main | Complete; merge and task record pushed | 2026-10-18 | [Task 021](TASK-021-SYNC-MAIN-WITH-ORIGIN.md) |
 | 022 | Record hybrid OCI learning strategy | Complete; design and receipt published | 2026-10-18 | [Task 022](TASK-022-RECORD-HYBRID-OCI-STRATEGY.md) |
 | 023 | Resolve main merge conflict | Merge resolution prepared; publication verification pending | 2026-11-01 | [Task 023](TASK-023-RESOLVE-MAIN-MERGE-CONFLICT.md) |
-| 024 | Add Order Processing Lab architecture to README | Diagram added; link and diff review pending | 2026-11-09 | [Task 024](TASK-024-ADD-ORDER-PROCESSING-ARCHITECTURE-TO-README.md) |
+| 024 | Add Order Processing Lab architecture to README | Complete; diagram and lesson links pushed in `20b3bf3` | 2026-11-09 | [Task 024](TASK-024-ADD-ORDER-PROCESSING-ARCHITECTURE-TO-README.md) |
