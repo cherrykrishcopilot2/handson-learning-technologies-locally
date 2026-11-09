@@ -21,8 +21,9 @@
 | 017 | Stage and commit automatically; ask before push | Project-only preference recorded; direct-commit clarification local, push pending | 2026-10-12 | [Task 017](TASK-017-STAGE-AND-COMMIT-AUTOMATICALLY-ASK-BEFORE-PUSH.md) |
 | 018 | Continuous teaching and ChatGPT review | Teaching published; actual pushed commit history added locally; assessment pending | 2026-10-12 | [Task 018](TASK-018-CONTINUOUS-TEACHING-AND-CHATGPT-REVIEW.md) |
 | 019 | Terraform local AWS resource lifecycle | Lifecycle verified and delivery pushed; resources retained for Terragrunt; learner review pending | 2026-10-12 | [Task 019](TASK-019-TERRAFORM-LOCAL-AWS-RESOURCE-LIFECYCLE.md) |
-| 020 (Terragrunt) | Terragrunt environments and teacher | Files prepared; Terragrunt validation and dev plan pending | 2026-11-01 | [Terragrunt task 020](TASK-020-TERRAGRUNT-ENVIRONMENTS-AND-TEACHER.md) |
+| 020 (Terragrunt) | Terragrunt environments and teacher | Dev resources verified; no-change plan passed; learner checkpoint pending | 2026-11-09 | [Terragrunt task 020](TASK-020-TERRAGRUNT-ENVIRONMENTS-AND-TEACHER.md) |
 | 020 (governance) | Apply Codex governance workflow | Historical record retained | 2026-10-03 | [Governance task 020](TASK-020-APPLY-CODEX-GOVERNANCE.md) |
 | 021 | Sync local main with origin/main | Complete; merge and task record pushed | 2026-10-18 | [Task 021](TASK-021-SYNC-MAIN-WITH-ORIGIN.md) |
 | 022 | Record hybrid OCI learning strategy | Complete; design and receipt published | 2026-10-18 | [Task 022](TASK-022-RECORD-HYBRID-OCI-STRATEGY.md) |
 | 023 | Resolve main merge conflict | Merge resolution prepared; publication verification pending | 2026-11-01 | [Task 023](TASK-023-RESOLVE-MAIN-MERGE-CONFLICT.md) |
+| 024 | Add Order Processing Lab architecture to README | Diagram added; link and diff review pending | 2026-11-09 | [Task 024](TASK-024-ADD-ORDER-PROCESSING-ARCHITECTURE-TO-README.md) |

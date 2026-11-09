@@ -1,7 +1,7 @@
 # Stage 2: Terragrunt fundamentals
 
-Updated: 2026-10-12 (Asia/Calcutta). Track: core course.
-Status: Environment files and lesson prepared; Terragrunt validation and learner practice pending.
+Updated: 2026-11-09 (Asia/Calcutta). Track: core course.
+Status: Dev initialized and no-change plan verified; learner explanation and later exercises pending.
 
 [Goals index](<0) goals.md>) · [Learning plan](LEARNING_PLAN.md) · [Task index](<../tracebility-doc/0) task.md>)
 
@@ -14,8 +14,8 @@ Application-linked direction, 2026-10-12: first provision local S3, DynamoDB, an
 
 ## Hands-on work
 
-- [ ] Select compatible Terraform/Terragrunt versions and record them.
-- [ ] Wrap the verified local AWS Terraform configuration with a Terragrunt unit, preserving its three resources and existing state.
+- [x] Select compatible Terraform `1.16.5` and Terragrunt `v1.2.1` versions. User execution recorded in [Task 020](../tracebility-doc/TASK-020-TERRAGRUNT-ENVIRONMENTS-AND-TEACHER.md).
+- [x] Wrap the local AWS Terraform configuration with a Terragrunt dev unit. Existing state lineage and three resource addresses were preserved; the final plan showed no changes.
 - [ ] Trace shared inputs and outputs; add a separate dependent unit only when the application requires a real dependency.
 
 ## Failure and recovery
@@ -30,9 +30,9 @@ Application-linked direction, 2026-10-12: first provision local S3, DynamoDB, an
 
 ## Evidence and completion
 
-[Task 020](../tracebility-doc/TASK-020-TERRAGRUNT-ENVIRONMENTS-AND-TEACHER.md) records the prepared files and pending checks. Do not mark planned exercises complete.
+[Task 020](../tracebility-doc/TASK-020-TERRAGRUNT-ENVIRONMENTS-AND-TEACHER.md) records the dev init, state list, resource recreation, live API inspection, and no-change plan. Learner explanation and later exercises remain open.
 
-Terraform prerequisite: [Task 019](../tracebility-doc/TASK-019-TERRAFORM-LOCAL-AWS-RESOURCE-LIFECYCLE.md) provisions S3, DynamoDB and SQS through external LocalStack. The prepared Terragrunt files select its existing root and state for dev. Terragrunt validation and the dev plan remain pending. The earlier namespace/ConfigMap route is replaced for this application-linked lesson; historical tasks remain intact.
+Terraform prerequisite: [Task 019](../tracebility-doc/TASK-019-TERRAFORM-LOCAL-AWS-RESOURCE-LIFECYCLE.md) provisions S3, DynamoDB and SQS through external LocalStack. The dev Terragrunt unit uses its existing root and state. Staging and prod remain prepared only. The earlier namespace/ConfigMap route is replaced for this application-linked lesson; historical tasks remain intact.
 
 - [ ] Required work, recovery and learner explanation are demonstrated.
 - [ ] Task evidence and handover are updated; this stage and the goals index agree.

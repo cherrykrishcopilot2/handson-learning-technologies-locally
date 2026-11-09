@@ -10,7 +10,7 @@ Updated: 2026-10-18 (Asia/Calcutta).
 
 - [ ] [Stage 0: Workstation and cluster](STAGE-00-WORKSTATION-AND-CLUSTER.md) — runtime checks complete; learner checkpoint pending
 - [ ] [Stage 1: Terraform fundamentals](STAGE-01-TERRAFORM-FUNDAMENTALS.md) — runtime lifecycle complete; learner checkpoint pending
-- [ ] [Stage 2: Terragrunt fundamentals](STAGE-02-TERRAGRUNT-FUNDAMENTALS.md) — environment files and lesson prepared; validation and learner practice pending
+- [ ] [Stage 2: Terragrunt fundamentals](STAGE-02-TERRAGRUNT-FUNDAMENTALS.md) — dev no-change plan passed; learner explanation and later exercises pending
 - [ ] [Stage 3: Docker and Kubernetes apps](STAGE-03-DOCKER-AND-KUBERNETES-APPS.md) — application source verified locally; Docker/Kubernetes deferred
 - [ ] [Stage 4: Kustomize and configuration](STAGE-04-KUSTOMIZE-AND-CONFIGURATION.md) — not started
 - [ ] [Stage 5: Helm basics](STAGE-05-HELM-BASICS.md) — not started

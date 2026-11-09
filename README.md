@@ -39,3 +39,46 @@ The laptop preview uses Python only. Dockerfiles, images, Kubernetes manifests a
 Use labs, apps and Goal for current learning work. Archive scripts are historical records, not the next lesson's commands.
 [Documentation skill source](docs/skills/README.md) and the imported workspace audit are versioned here.
 [Task 016](tracebility-doc/TASK-016-CONSOLIDATE-LEARNING-PREPARATION-FILES.md) records the consolidation.
+
+## Order Processing Lab architecture
+
+This diagram shows the planned application path. The frontend, API, worker, and Istio connections are not deployed yet.
+The S3 bucket, DynamoDB table, and SQS queue are running in the external LocalStack container.
+LocalStack emulates the AWS service APIs on the laptop. It runs outside Minikube.
+
+```mermaid
+flowchart LR
+  B["1. Laptop browser"]
+  I["2. Istio ingress gateway<br/>Planned"]
+  F["3. Frontend Deployment and Service<br/>Planned"]
+  A["4. Python API Deployment and Service<br/>Planned"]
+  W["5. Python worker Deployment<br/>Planned"]
+  C["6. Istio control plane<br/>Planned"]
+  D["7. DynamoDB orders API<br/>Running in LocalStack"]
+  Q["8. SQS jobs API<br/>Running in LocalStack"]
+  S["9. S3 receipts API<br/>Running in LocalStack"]
+
+  B -->|"Open the application"| I
+  I -->|"Route web requests"| F
+  F -->|"Return web files"| B
+  B -->|"Submit order or check status"| I
+  I -->|"Route API requests"| A
+  A -->|"Create or read order"| D
+  A -->|"Send processing job"| Q
+  Q -->|"Worker receives job"| W
+  W -->|"Update order status"| D
+  W -->|"Save receipt file"| S
+  W -->|"Delete completed job"| Q
+  C -.->|"Configure service proxies"| F
+  C -.->|"Configure service proxies"| A
+  C -.->|"Configure service proxies"| W
+```
+
+Solid arrows show requests, responses, or job flow.
+Dotted arrows show planned Istio proxy configuration.
+The browser sends an order through the gateway to the API.
+The API stores order data in DynamoDB and sends a job to SQS.
+The worker reads the job, updates DynamoDB, saves a receipt in S3, then deletes the job.
+The current application source uses temporary memory. It does not yet use these LocalStack services.
+
+Start with [the application architecture lesson](<Goal/Application Architecture Teacher.md>), then follow the [Terraform AWS lesson](<labs/terraform-aws/Terraform AWS Resources Teacher.md>) and [Terragrunt lesson](labs/terragrunt/terragrunt-teacher.md).

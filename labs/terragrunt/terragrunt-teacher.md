@@ -40,7 +40,7 @@ Git ignores these state files. Keep them private and keep backups safe.
 
 | Unit | Resource prefix | State file | Status |
 | --- | --- | --- | --- |
-| dev | `order-processing-lab-tf` | `labs/terraform-aws/terraform.tfstate` | Existing Terraform resources; Terragrunt adoption is not verified. |
+| dev | `order-processing-lab-tf` | `labs/terraform-aws/terraform.tfstate` | Initialized and checked with a no-change plan on 2026-11-09. |
 | staging | `order-processing-lab-tf-staging` | `labs/terragrunt/staging/terraform.tfstate` | Prepared, not deployed. |
 | prod | `order-processing-lab-tf-prod` | `labs/terragrunt/prod/terraform.tfstate` | Prepared, not deployed. |
 
@@ -51,7 +51,9 @@ Do not run two Terraform or Terragrunt operations on the same state at once.
 
 ## 4. First practice: inspect before apply
 
-These are planned steps. They are not evidence that Terragrunt has run.
+These are the practice steps. The user ran steps 1 through 6 for dev on 2026-11-09.
+LocalStack had lost its resources after its container stopped. The user reviewed a three-create plan and recreated them with Terragrunt.
+The later dev plan showed no changes. Staging and prod were not deployed.
 
 1. Check that LocalStack is running and that Terraform is version `1.16.5`.
 2. Install Terragrunt using the [official installation guide](https://docs.terragrunt.com/getting-started/install/). Record its exact version.
